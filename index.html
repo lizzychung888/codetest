@@ -488,9 +488,7 @@
           <div class="penguin-stage grid-bg">
             <svg id="penguin-svg" width="96" height="72" viewBox="0 0 96 72" style="transition: all 0.25s ease;">
               <rect x="2" y="2" width="92" height="68" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
-              <!-- Snow ground -->
               <rect x="2" y="54" width="92" height="16" fill="#f8fafc"/>
-              <!-- 3 Penguins -->
               <g transform="translate(18,16)">
                 <ellipse cx="10" cy="24" rx="8" ry="15" fill="#1e293b"/>
                 <ellipse cx="11" cy="25" rx="5" ry="11" fill="#ffffff"/>
@@ -664,44 +662,31 @@
       </div>
 
       <div class="map-container" id="taitung-map-box">
-        <!-- SVG Taitung Map (1 cm = 40 px; 8 cm = 320 px between School and Forest Park) -->
         <svg width="680" height="310" viewBox="0 0 680 310">
-          <!-- Ocean -->
           <rect x="520" y="0" width="160" height="310" fill="#bae6fd"/>
           <text x="565" y="160" fill="#0369a1" font-weight="bold" font-size="16">太平洋</text>
-          <!-- Land -->
           <path d="M0,0 L540,0 L515,130 L535,240 L495,310 L0,310 Z" fill="#dcfce7"/>
-          <!-- Beinan River -->
           <path d="M360,0 Q420,85 525,115" fill="none" stroke="#38bdf8" stroke-width="14"/>
           <text x="415" y="65" fill="#0284c7" font-size="12" font-weight="bold">卑南溪</text>
-          <!-- Forest Park Green Area -->
           <ellipse cx="440" cy="150" rx="55" ry="38" fill="#86efac" stroke="#16a34a" stroke-width="2"/>
           <text x="405" y="128" fill="#14532d" font-size="13" font-weight="bold">臺東森林公園</text>
-          <!-- Roads -->
           <line x1="120" y1="150" x2="440" y2="150" stroke="#94a3b8" stroke-width="6" stroke-dasharray="8,6"/>
           <line x1="120" y1="150" x2="220" y2="55" stroke="#cbd5e1" stroke-width="5"/>
           <line x1="120" y1="150" x2="280" y2="250" stroke="#cbd5e1" stroke-width="5"/>
-          <!-- Landmarks -->
-          <!-- School at (120, 150) -->
           <circle cx="120" cy="150" r="8" fill="#dc2626" stroke="#fff" stroke-width="2"/>
           <text x="88" y="135" fill="#991b1b" font-size="14" font-weight="bold">🏫 學校</text>
-          <!-- Forest Park Gate at (440, 150) -> Distance = 320px = 8.0 cm -->
           <circle cx="440" cy="150" r="8" fill="#dc2626" stroke="#fff" stroke-width="2"/>
-          <!-- Station -->
           <circle cx="220" cy="55" r="6" fill="#475569"/>
           <text x="185" y="42" fill="#334155" font-size="12" font-weight="bold">🚉 臺東火車站</text>
-          <!-- Tiehua -->
           <circle cx="280" cy="250" r="6" fill="#475569"/>
           <text x="255" y="272" fill="#334155" font-size="12" font-weight="bold">🎵 鐵花村</text>
 
-          <!-- Google Maps Verification Line (hidden initially) -->
           <g id="gmap-verify-group" style="display:none;">
             <line x1="120" y1="150" x2="440" y2="150" stroke="#ef4444" stroke-width="4"/>
             <rect x="200" y="160" width="165" height="30" rx="6" fill="#1e293b"/>
             <text x="210" y="180" fill="#fbbf24" font-size="13" font-weight="bold">Google 實測：2.00 公里</text>
           </g>
 
-          <!-- Scale Bar at Bottom Left: 1 cm = 40px -> 250m -->
           <g transform="translate(20, 265)">
             <rect x="-6" y="-14" width="185" height="42" rx="6" fill="rgba(255,255,255,0.9)" stroke="#64748b"/>
             <text x="0" y="0" font-size="11" font-weight="bold" fill="#0f172a">比例尺 1：25000</text>
@@ -719,7 +704,6 @@
           </g>
         </svg>
 
-        <!-- Draggable Digital Ruler (40px = 1cm, 0 mark at x=20px) -->
         <div id="digital-ruler" class="digital-ruler">
           <svg width="480" height="54" viewBox="0 0 480 54">
             <g id="ruler-ticks"></g>
@@ -766,10 +750,8 @@
           <p>• 用「比值」表示：<strong>1 / <input type="number" id="p136-diy-frac" style="width:85px;"></strong></p>
           <button class="btn amber" onclick="checkP136Diy()">送出做做看</button>
 
-          <!-- 三層錯題鷹架顯示區 -->
           <div id="scaffold-box" class="feedback-box"></div>
 
-          <!-- 第 3 層鷹架：視覺比例線段圖解 + 小組手寫計算板 -->
           <div id="scaffold-tier3" style="display:none; margin-top:12px; background:#fff; padding:12px; border-radius:10px; border:2px dashed #d97706;">
             <strong>🪜 第 3 層視覺圖解鷹架：</strong>
             <div style="background:#fef3c7; padding:8px; border-radius:8px; margin:6px 0; font-size:0.9rem;">
@@ -803,18 +785,14 @@
       <div class="grid-2">
         <div>
           <svg width="100%" viewBox="0 0 420 260" style="border:2px solid #64748b; border-radius:12px; background:#ecfdf5;">
-            <!-- Track -->
             <rect x="25" y="35" width="170" height="85" rx="40" fill="#fed7aa" stroke="#ea580c" stroke-width="3"/>
             <rect x="45" y="52" width="130" height="51" rx="24" fill="#86efac"/>
             <text x="95" y="82" font-size="13" font-weight="bold" fill="#14532d">操場</text>
-            <!-- Activity Center -->
             <rect x="290" y="25" width="105" height="65" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
             <text x="315" y="62" font-size="13" font-weight="bold" fill="#0369a1">活動中心</text>
-            <!-- Zhongxiao Building: 4cm x 2cm -> 160px x 80px -->
             <rect x="140" y="135" width="160" height="80" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5"/>
             <text x="195" y="172" font-size="14" font-weight="bold" fill="#854d0e">忠孝樓</text>
             <text x="180" y="190" font-size="11" fill="#a16207">(圖上長 4cm、寬 2cm)</text>
-            <!-- Scale Bar: 1 grid (40px = 1cm) = 10m -->
             <g transform="translate(260, 228)">
               <line x1="0" y1="12" x2="120" y2="12" stroke="#0f172a" stroke-width="2.5"/>
               <line x1="0" y1="5" x2="0" y2="12" stroke="#0f172a" stroke-width="2.5"/>
@@ -849,7 +827,6 @@
         </div>
       </div>
 
-      <!-- Quiz Q1 -->
       <div style="margin-bottom:18px; padding-bottom:14px; border-bottom:1px solid #e2e8f0;">
         <p><strong>第 1 題（圖示法判讀）：</strong>在地圖上，一條筆直道路長 3 公分，實際長度是 1.5 公里。圖上 1 公分代表實際幾公里？</p>
         <div class="option-group" id="q1-opts">
@@ -858,7 +835,6 @@
           <button class="opt-btn" onclick="answerQuiz(1, 'C', this)">(C) 0.5 公里</button>
         </div>
         <div id="q1-fb" class="feedback-box"></div>
-        <!-- Remedial Q1 -->
         <div id="q1-rem" style="display:none; margin-top:10px; background:#fefce8; padding:12px; border-radius:10px; border:1px solid #facc15;">
           <strong>🪜 蘇格拉底引導提問：</strong>3 公分代表 1.5 公里，那把 1.5 公里平分成 3 份（`1.5 ÷ 3`），1 公分是多少公里呢？<br/>
           <strong>👉 習作 P104 同型類題：</strong>路線圖比例尺 `1:200000`（圖上 1 公分＝實際 2 公里），公園到學校圖上長 4 公分，實際是
@@ -868,7 +844,6 @@
         </div>
       </div>
 
-      <!-- Quiz Q2 -->
       <div style="margin-bottom:18px;">
         <p><strong>第 2 題（比例尺比與比值轉換）：</strong>比例尺 `1 : 5000` 代表縮圖上的 1 公分，實際長度是多少公尺？</p>
         <div class="option-group" id="q2-opts">
@@ -877,7 +852,6 @@
           <button class="opt-btn" onclick="answerQuiz(2, 'C', this)">(C) 50 公尺</button>
         </div>
         <div id="q2-fb" class="feedback-box"></div>
-        <!-- Remedial Q2 -->
         <div id="q2-rem" style="display:none; margin-top:10px; background:#fefce8; padding:12px; border-radius:10px; border:1px solid #facc15;">
           <strong>🪜 蘇格拉底引導提問：</strong>比例尺前後項單位都是「公分」，所以 `1:5000` 是「1 公分：5000 公分」。100 公分＝1 公尺，5000 公分去掉 2 個 0 是幾公尺？<br/>
           <strong>👉 同型類題：</strong>比例尺 `1:8000` 代表圖上 1 公分，實際是
@@ -887,7 +861,6 @@
         </div>
       </div>
 
-      <!-- Mastery Dashboard -->
       <div style="background:#f1f5f9; padding:16px; border-radius:12px;">
         <h3>📊 本節學習成效即時診斷儀表板</h3>
         <div class="prog-row">
@@ -933,7 +906,6 @@
 </div>
 
 <script>
-  // --- Tab Navigation ---
   function switchTab(idx) {
     document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
     document.querySelectorAll('.lesson-panel').forEach((p, i) => p.classList.toggle('active', i === idx));
@@ -943,7 +915,6 @@
     document.getElementById('helper-modal').classList.toggle('open', open);
   }
 
-  // --- Lesson 1: Penguin Lab ---
   function setPenguin(w, h) {
     document.getElementById('w-slider').value = w;
     document.getElementById('h-slider').value = h;
@@ -1000,7 +971,6 @@
     }
   }
 
-  // --- Lesson 2: Grid Canvas ---
   const gridCanvas = document.getElementById('grid-canvas');
   const gCtx = gridCanvas.getContext('2d');
   const cell = 24;
@@ -1009,7 +979,6 @@
 
   function drawGridBase() {
     gCtx.clearRect(0, 0, gridCanvas.width, gridCanvas.height);
-    // Grid lines
     gCtx.strokeStyle = '#cbd5e1';
     gCtx.lineWidth = 1;
     for (let x = 0; x <= gridCanvas.width; x += cell) {
@@ -1020,18 +989,13 @@
     }
 
     if (currentGridTask === 'trap3') {
-      // Original Trapezoid: A(2,6), B(5,6), C(5,5), D(3,5) in grid coords
       drawPoly([[2,6],[5,6],[5,5],[3,5]], '#2563eb', 'rgba(37,99,235,0.15)');
-      // Target start point A'(8,11)
       drawDot(8, 11, '#dc2626');
     } else {
-      // Original Right Triangle: A(2,9), B(4,9), C(2,8)
       drawPoly([[2,9],[4,9],[2,8]], '#0f766e', 'rgba(15,118,110,0.15)');
-      // Target start point A'(7,11)
       drawDot(7, 11, '#dc2626');
     }
 
-    // Draw user lines
     if (userPoints.length > 0) {
       gCtx.strokeStyle = '#dc2626';
       gCtx.lineWidth = 3;
@@ -1111,7 +1075,6 @@
     }
   }
 
-  // --- Lesson 3 ---
   function checkL3Q1() {
     const a = parseFloat(document.getElementById('l3-q1a').value);
     const b = parseFloat(document.getElementById('l3-q1b').value);
@@ -1140,7 +1103,6 @@
     }
   }
 
-  // --- Lesson 4: Draggable Ruler ---
   function initRuler() {
     const g = document.getElementById('ruler-ticks');
     let html = '';
@@ -1201,161 +1163,4 @@
     const fb = document.getElementById('tt-fb');
     if (Math.abs(cm - 8) <= 0.2 && Math.abs(m - 2000) <= 50 && Math.abs(km - 2) <= 0.05) {
       fb.className = 'feedback-box ok';
-      fb.textContent = '🎉 量測超精準！圖上 8 公分 × 250 公尺 ＝ 2000 公尺 ＝ 2 公里，與 Google Maps 實測完全吻合！';
-      updateMastery(1, 70);
-    } else {
-      fb.className = 'feedback-box err';
-      fb.textContent = '💡 再量一次看看：把直尺 0 刻度對準學校紅點，臺東森林公園剛好在刻度 8 公分處（8 × 250 = 2000 公尺 = 2 公里）！';
-    }
-  }
-
-  // --- Lesson 4: P136 & 3-tier Scaffolding ---
-  function checkP136Ex1() {
-    const cm = parseFloat(document.getElementById('p136-cm').value);
-    const ratio = document.getElementById('p136-ratio').value;
-    const colon = parseFloat(document.getElementById('p136-colon').value);
-    const fb = document.getElementById('p136-fb1');
-    if (cm === 400 && ratio === '1/50' && colon === 50) {
-      fb.className = 'feedback-box ok';
-      fb.textContent = '🎉 完全正確！4 公尺＝400 公分，8 ÷ 400 ＝ 1/50，比例尺記成 1：50！';
-      updateMastery(3, 70);
-    } else {
-      fb.className = 'feedback-box err';
-      fb.textContent = '💡 提示：4 公尺 ＝ 400 公分；8 ÷ 400 約分後是 1/50，也就是 1：50。';
-    }
-  }
-
-  let diyAttempts = 0;
-  function checkP136Diy() {
-    const colon = parseFloat(document.getElementById('p136-diy-colon').value);
-    const frac = parseFloat(document.getElementById('p136-diy-frac').value);
-    const fb = document.getElementById('scaffold-box');
-
-    if (colon === 2400 && frac === 2400) {
-      fb.className = 'feedback-box ok';
-      fb.textContent = '🎉 太厲害了！120 公尺 ＝ 12000 公分，5：12000 化簡為 1：2400，比值是 1/2400！';
-      updateMastery(2, 85);
-      updateMastery(3, 90);
-      return;
-    }
-
-    diyAttempts++;
-    if (colon === 24 || frac === 24) {
-      // Tier 2 Scaffold: Forgot unit conversion
-      fb.className = 'feedback-box warn';
-      fb.innerHTML = '🪜 <strong>【第 2 層鷹架：單位換算提醒】</strong>你已經算出 120 ÷ 5 ＝ 24 了，方向完全正確！但題目給的是「120 <strong>公尺</strong>」，比例尺前後項都要換成「<strong>公分</strong>」，請把 120 公尺補上 2 個 0（變成 12000 公分）再除以 5！';
-    } else if (diyAttempts === 1) {
-      // Tier 1 Scaffold: Ratio direction
-      fb.className = 'feedback-box warn';
-      fb.innerHTML = '🪜 <strong>【第 1 層鷹架：列式引導】</strong>比例尺是「圖上距離：實際距離」＝ 5 公分：120 公尺。先把 120 公尺換成公分，再把前項和後項同時除以 5 化簡喔！';
-    } else {
-      // Tier 3 Scaffold: Visual diagram + Whiteboard
-      fb.className = 'feedback-box err';
-      fb.innerHTML = '🪜 <strong>【第 3 層鷹架：視覺圖解＋小組手寫白板已開啟】</strong>請看下方線段圖解，並在白板與組員一起寫出計算過程！';
-      document.getElementById('scaffold-tier3').style.display = 'block';
-    }
-  }
-
-  // --- Whiteboard ---
-  const wbCanvas = document.getElementById('wb-canvas');
-  const wbCtx = wbCanvas.getContext('2d');
-  let wbDrawing = false;
-  wbCtx.lineWidth = 3;
-  wbCtx.lineCap = 'round';
-  wbCtx.strokeStyle = '#1e293b';
-
-  wbCanvas.addEventListener('pointerdown', (e) => {
-    wbDrawing = true;
-    const r = wbCanvas.getBoundingClientRect();
-    wbCtx.beginPath();
-    wbCtx.moveTo((e.clientX - r.left) * (wbCanvas.width / r.width), (e.clientY - r.top) * (wbCanvas.height / r.height));
-  });
-  wbCanvas.addEventListener('pointermove', (e) => {
-    if (!wbDrawing) return;
-    const r = wbCanvas.getBoundingClientRect();
-    wbCtx.lineTo((e.clientX - r.left) * (wbCanvas.width / r.width), (e.clientY - r.top) * (wbCanvas.height / r.height));
-    wbCtx.stroke();
-  });
-  wbCanvas.addEventListener('pointerup', () => { wbDrawing = false; });
-
-  function setPenColor(c) { wbCtx.strokeStyle = c; }
-  function clearWb() { wbCtx.clearRect(0, 0, wbCanvas.width, wbCanvas.height); }
-  function toggleWbFullscreen() {
-    document.getElementById('wb-container').classList.toggle('fullscreen');
-  }
-
-  // --- Lesson 4: Hongye Elementary ---
-  function checkHongye() {
-    const q1 = parseFloat(document.getElementById('hy-q1').value);
-    const q2a = parseFloat(document.getElementById('hy-q2a').value);
-    const q2b = parseFloat(document.getElementById('hy-q2b').value);
-    const q3a = parseFloat(document.getElementById('hy-q3a').value);
-    const q3b = document.getElementById('hy-q3b').value;
-    const q4 = parseFloat(document.getElementById('hy-q4').value);
-    const fb = document.getElementById('hy-fb');
-
-    if (q1 === 10 && q2a === 40 && q2b === 20 && q3a === 1000 && q3b === '1/1000' && q4 === 1000) {
-      fb.className = 'feedback-box ok';
-      fb.textContent = '🎉 全部答對！你已經完全學會看圖示比例尺求實際長度，並轉換成比 1：1000 了！';
-      updateMastery(1, 90);
-      updateMastery(2, 95);
-    } else {
-      fb.className = 'feedback-box err';
-      fb.textContent = '💡 檢查提示：① 1 格＝10 公尺；② 忠孝樓長 4×10=40m、寬 2×10=20m；③ 10 公尺＝1000 公分，所以是 1/1000 倍縮圖（1：1000）。';
-    }
-  }
-
-  // --- Activity 4: Quiz & Remediation ---
-  function answerQuiz(qNum, choice, btn) {
-    const group = document.getElementById(`q${qNum}-opts`);
-    group.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
-    btn.classList.add('selected');
-
-    const fb = document.getElementById(`q${qNum}-fb`);
-    const rem = document.getElementById(`q${qNum}-rem`);
-
-    if (choice === 'C') {
-      fb.className = 'feedback-box ok';
-      fb.textContent = qNum === 1
-        ? '🎉 答對了！1.5 ÷ 3 ＝ 0.5 公里，圖上 1 公分代表實際 0.5 公里！'
-        : '🎉 答對了！5000 公分去掉 2 個 0 就是 50 公尺！';
-      rem.style.display = 'none';
-      if (qNum === 1) updateMastery(1, 100);
-      if (qNum === 2) { updateMastery(2, 100); updateMastery(3, 100); }
-    } else {
-      fb.className = 'feedback-box err';
-      fb.textContent = '⚠️ 這裡有點小迷思喔！請看下方的「蘇格拉底引導提問」並完成同型類題補救：';
-      rem.style.display = 'block';
-    }
-  }
-
-  function checkRem(num, expected) {
-    const val = parseFloat(document.getElementById(`rem${num}-ans`).value);
-    const fb = document.getElementById(`rem${num}-fb`);
-    if (val === expected) {
-      fb.className = 'feedback-box ok';
-      fb.textContent = '🌟 太棒了！你成功突破迷思並答對類題，能力進度條已補滿！';
-      if (num === 1) updateMastery(1, 100);
-      if (num === 2) { updateMastery(2, 100); updateMastery(3, 100); }
-    } else {
-      fb.className = 'feedback-box err';
-      fb.textContent = num === 1 ? '💡 再試試：1 公分代表 2 公里，4 公分就是 2 × 4 ＝ 8 公里喔！' : '💡 再試試：8000 公分去掉 2 個 0 ＝ 80 公尺喔！';
-    }
-  }
-
-  function updateMastery(idx, pct) {
-    const bar = document.getElementById(`m${idx}-bar`);
-    const txt = document.getElementById(`m${idx}-txt`);
-    const curr = parseInt(bar.style.width);
-    if (pct > curr) {
-      bar.style.width = pct + '%';
-      txt.textContent = pct + '%';
-    }
-  }
-
-  // Initialize
-  drawGridBase();
-  initRuler();
-</script>
-</body>
-</html>
+      fb.
