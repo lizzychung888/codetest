@@ -450,6 +450,9 @@
     .stepper button{width:44px;height:44px;border-radius:50%;border:2px solid #134e4a;background:#fff;font-size:1.3rem;cursor:pointer}
     .grid-2>*{min-width:0}
     @media(max-width:820px){.nav-tabs{grid-template-columns:repeat(2,1fr)}}
+    .fig{display:block;width:100%;margin:8px auto}
+    .canvas-wrap{display:block;width:fit-content;margin:0 auto}
+    .board svg{display:block;width:100%;max-width:600px;margin:8px auto;background:#fff;border:2px solid #134e4a;touch-action:manipulation;cursor:crosshair}
   </style>
 </head>
 <body>
@@ -458,7 +461,7 @@
   <div class="header-inner">
     <div class="brand">
       <h1>📐 康軒六上數學 第9單元｜放大圖、縮圖與比例尺</h1>
-      <p>4 堂課全系列數位探究平台（12/17 暖身啟航 → 12/22 公開觀課）</p>
+      <p>4 堂課數位探究平台</p>
     </div>
     <button class="helper-btn" onclick="bigText()">🔍 投影大字</button>
     <button class="helper-btn" onclick="toggleHelper(true)">📏 單位換算小幫手</button>
@@ -479,8 +482,8 @@
       第 3 堂 (12/21)
       <small>9-2 繪製縮圖與換算 (P134-135)</small>
     </button>
-    <button class="tab-btn obs-tab" onclick="switchTab(3)">
-      ⭐ 第 4 堂【12/22 觀課】
+    <button class="tab-btn" onclick="switchTab(3)">
+      第 4 堂 (12/22)
       <small>9-3 比例尺實測 (P136-137)</small>
     </button>
     <button class="tab-btn" onclick="switchTab(4)">延伸挑戰<small>9-3 應用 (P138-139)</small></button>
@@ -488,9 +491,7 @@
 </nav>
 
 <main>
-  <!-- =========================================================
-       第 1 堂：9-1 放大圖和縮圖 (P128-131)
-       ========================================================= -->
+  
   <section id="panel-0" class="lesson-panel active">
     <div class="card">
       <div class="card-header">
@@ -513,9 +514,9 @@
 <defs><pattern id="pg" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#94a3b8"/></pattern></defs>
 <svg id="penguin-svg" preserveAspectRatio="none" width="96" height="72" viewBox="0 0 96 72" x="24" y="24">
               <rect x="2" y="2" width="92" height="68" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
-              <!-- Snow ground -->
+              
               <rect x="2" y="54" width="92" height="16" fill="#f8fafc"/>
-              <!-- 3 Penguins -->
+              
               <g transform="translate(18,16)">
                 <ellipse cx="10" cy="24" rx="8" ry="15" fill="#1e293b"/>
                 <ellipse cx="11" cy="25" rx="5" ry="11" fill="#ffffff"/>
@@ -572,7 +573,7 @@
           <h2>探究二：梯形 EFGH 是梯形 ABCD 的縮圖</h2>
         </div>
       </div>
-      <p>已知梯形 ABCD 中，線段 AB 長 12 公分，線段 AD 長 9 公分，∠B ＝ 60°，∠A ＝ 120°；縮圖 EFGH 的對應邊 EF 長 4 公分。</p>
+      <svg class="fig" viewBox="0 0 390 165" style="max-width:390px"><polygon points="82,18 10,143 250,143 190,18" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/><polygon points="314,101 290,143 370,143 350,101" fill="#ffe4e6" stroke="#0f766e" stroke-width="2"/><text x="76" y="13" font-size="13" fill="#134e4a">A</text><text x="2" y="158" font-size="13" fill="#134e4a">B</text><text x="250" y="158" font-size="13" fill="#134e4a">C</text><text x="192" y="13" font-size="13" fill="#134e4a">D</text><text x="10" y="80" font-size="13" fill="#134e4a">12公分</text><text x="115" y="13" font-size="13" fill="#134e4a">9公分</text><text x="28" y="138" font-size="13" fill="#134e4a">60°</text><text x="310" y="95" font-size="13" fill="#134e4a">E</text><text x="282" y="158" font-size="13" fill="#134e4a">F</text><text x="370" y="158" font-size="13" fill="#134e4a">G</text><text x="352" y="95" font-size="13" fill="#134e4a">H</text><text x="268" y="118" font-size="13" fill="#134e4a">4公分</text></svg><p>已知梯形 ABCD 中，線段 AB 長 12 公分，線段 AD 長 9 公分，∠B ＝ 60°，∠A ＝ 120°；縮圖 EFGH 的對應邊 EF 長 4 公分。</p>
       <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:center;">
         <span>① 梯形 EFGH 是原圖的 <select id="l1-trap1"><option value="">選擇</option><option value="1/3">1/3</option><option value="1/4">1/4</option><option value="3">3</option></select> 倍縮圖</span>
         <span>② 對應邊 EH ＝ <input type="number" id="l1-trap2" style="width:70px;"> 公分</span>
@@ -584,9 +585,7 @@
     </div>
   </section>
 
-  <!-- =========================================================
-       第 2 堂：9-2 繪製放大圖 (P132-133)
-       ========================================================= -->
+  
   <section id="panel-1" class="lesson-panel">
     <div class="card">
       <div class="card-header">
@@ -631,9 +630,7 @@
     </div>
   </section>
 
-  <!-- =========================================================
-       第 3 堂：9-2 繪製縮圖與換算 (P134-135)
-       ========================================================= -->
+  
   <section id="panel-2" class="lesson-panel">
     <div class="card">
       <div class="card-header">
@@ -646,7 +643,7 @@
       <div class="grid-2">
         <div style="background:#f8fafc; padding:16px; border-radius:12px; border:1px solid #cbd5e1;">
           <h3>1️⃣ 課本 P134：三角形 1/2 倍縮圖</h3>
-          <p>原直角三角形底 6 格、高 4 格（面積 12 cm²）。畫出 <strong>1/2 倍縮圖</strong> 後：</p>
+          <svg class="fig" viewBox="0 0 230 120" style="max-width:230px"><polygon points="10,100 154,100 154,4" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/><text x="70" y="116" font-size="13" fill="#134e4a">6 格</text><text x="162" y="56" font-size="13" fill="#134e4a">4 格</text></svg><p>原直角三角形底 6 格、高 4 格（面積 12 cm²）。畫出 <strong>1/2 倍縮圖</strong> 後：</p>
           <p>• 縮圖的底是 <input type="number" id="l3-q1a" style="width:65px;"> 格，高是 <input type="number" id="l3-q1b" style="width:65px;"> 格。</p>
           <p>• 縮圖面積是原圖面積的 <select id="l3-q1c"><option value="">請選擇</option><option value="1/2">1/2</option><option value="1/4">1/4</option><option value="1/8">1/8</option></select> 倍。</p>
           <button class="btn" onclick="checkL3Q1()">檢查第 1 題</button>
@@ -654,8 +651,8 @@
         </div>
 
         <div style="background:#fffbeb; padding:16px; border-radius:12px; border:1px solid #fcd34d;">
-          <h3>2️⃣ 課本 P135 例題 5：正方形花圃（明天觀課關鍵先備！）</h3>
-          <p>有一個邊長 <strong>5 公尺</strong> 的正方形花圃，要畫出它的 <strong>1/100 倍縮圖</strong>：</p>
+          <h3>2️⃣ 課本 P135 例題 5：正方形花圃</h3>
+          <svg class="fig" viewBox="0 0 230 140" style="max-width:230px"><polygon points="50,10 160,10 160,120 50,120" fill="#dcfce7" stroke="#0f766e" stroke-width="2"/><text x="90" y="70" font-size="13" fill="#134e4a">花圃</text><text x="85" y="136" font-size="13" fill="#134e4a">5 公尺</text><text x="170" y="70" font-size="13" fill="#134e4a">5 公尺</text></svg><p>有一個邊長 <strong>5 公尺</strong> 的正方形花圃，要畫出它的 <strong>1/100 倍縮圖</strong>：</p>
           <p>• 先換單位：5 公尺 ＝ <input type="number" id="l3-q2a" style="width:85px;"> 公分</p>
           <p>• 縮圖的邊長是 <input type="number" id="l3-q2b" style="width:70px;"> 公分</p>
           <p>• 縮圖面積是實際面積的 <select id="l3-q2c"><option value="">請選擇</option><option value="1/100">1/100</option><option value="1/1000">1/1000</option><option value="1/10000">1/10000</option></select> 倍</p>
@@ -664,18 +661,17 @@
         </div>
       </div>
     </div>
-  </section>
+  <div class="card"><div class="card-header"><h2>畫圖練習：畫出縮圖</h2></div><p>從紅點開始，依序點格點，最後點回紅點。卡住了就按「給我提示」，一次多一點。</p><div class="board" data-o="1,7 7,7 7,3" data-a="12,7 15,7 15,5" data-t="1/2 倍縮圖（P134）" data-h="先數原圖：底 6 格、高 4 格。|底和高都乘 1/2：底 3 格、高 2 格。"></div><div class="board" data-o="1,8 9,8 13,4 5,4" data-a="17,8 19,8 20,7 18,7" data-t="平行四邊形的 1/4 倍縮圖（練習）" data-h="先數原圖：底 8 格、高 4 格，上邊往右移 4 格。|每個格數都乘 1/4：底 2 格、高 1 格、右移 1 格。"></div></div>
+</section>
 
-  <!-- =========================================================
-       ⭐ 第 4 堂【12/22 公開觀課】：9-3 比例尺 (P136-137)
-       ========================================================= -->
+  
   <section id="panel-3" class="lesson-panel">
 
-    <!-- 階段 0：引起動機（臺東在地地圖＋虛擬直尺） -->
+    
     <div class="card" style="border: 2px solid #2563eb;">
       <div class="card-header">
         <div>
-          <span class="badge">活動一｜引起動機（5 min）</span>
+          <span class="badge">活動一｜引起動機</span>
           <h2>🗺️ 臺東市區導覽圖實測：用虛擬直尺量距離</h2>
         </div>
         <span class="badge amber">比例尺 1：25000</span>
@@ -692,44 +688,44 @@
       </div>
 
       <div class="map-container" id="taitung-map-box">
-        <!-- SVG Taitung Map (1 cm = 40 px; 8 cm = 320 px between School and Forest Park) -->
+        
         <svg width="680" height="310" viewBox="0 0 680 310">
-          <!-- Ocean -->
+          
           <rect x="520" y="0" width="160" height="310" fill="#bae6fd"/>
           <text x="565" y="160" fill="#0369a1" font-weight="bold" font-size="16">太平洋</text>
-          <!-- Land -->
+          
           <path d="M0,0 L540,0 L515,130 L535,240 L495,310 L0,310 Z" fill="#dcfce7"/>
-          <!-- Beinan River -->
+          
           <path d="M360,0 Q420,85 525,115" fill="none" stroke="#38bdf8" stroke-width="14"/>
           <text x="415" y="65" fill="#0284c7" font-size="12" font-weight="bold">卑南溪</text>
-          <!-- Forest Park Green Area -->
+          
           <ellipse cx="440" cy="150" rx="55" ry="38" fill="#86efac" stroke="#16a34a" stroke-width="2"/>
           <text x="405" y="128" fill="#14532d" font-size="13" font-weight="bold">臺東森林公園</text>
-          <!-- Roads -->
+          
           <line x1="120" y1="150" x2="440" y2="150" stroke="#94a3b8" stroke-width="6" stroke-dasharray="8,6"/>
           <line x1="120" y1="150" x2="220" y2="55" stroke="#cbd5e1" stroke-width="5"/>
           <line x1="120" y1="150" x2="280" y2="250" stroke="#cbd5e1" stroke-width="5"/>
-          <!-- Landmarks -->
-          <!-- School at (120, 150) -->
+          
+          
           <circle cx="120" cy="150" r="8" fill="#dc2626" stroke="#fff" stroke-width="2"/>
           <text x="88" y="135" fill="#991b1b" font-size="14" font-weight="bold">🏫 學校</text>
-          <!-- Forest Park Gate at (440, 150) -> Distance = 320px = 8.0 cm -->
+          
           <circle cx="440" cy="150" r="8" fill="#dc2626" stroke="#fff" stroke-width="2"/>
-          <!-- Station -->
+          
           <circle cx="220" cy="55" r="6" fill="#475569"/>
           <text x="185" y="42" fill="#334155" font-size="12" font-weight="bold">🚉 臺東火車站</text>
-          <!-- Tiehua -->
+          
           <circle cx="280" cy="250" r="6" fill="#475569"/>
           <text x="255" y="272" fill="#334155" font-size="12" font-weight="bold">🎵 鐵花村</text>
 
-          <!-- Google Maps Verification Line (hidden initially) -->
+          
           <g id="gmap-verify-group" style="display:none;">
             <line x1="120" y1="150" x2="440" y2="150" stroke="#ef4444" stroke-width="4"/>
             <rect x="200" y="160" width="165" height="30" rx="6" fill="#1e293b"/>
             <text x="210" y="180" fill="#fbbf24" font-size="13" font-weight="bold">直線距離：2 公里</text>
           </g>
 
-          <!-- Scale Bar at Bottom Left: 1 cm = 40px -> 250m -->
+          
           <g transform="translate(20, 265)">
             <rect x="-6" y="-14" width="185" height="42" rx="6" fill="rgba(255,255,255,0.9)" stroke="#64748b"/>
             <text x="0" y="0" font-size="11" font-weight="bold" fill="#0f172a">比例尺 1：25000</text>
@@ -747,7 +743,7 @@
           </g>
         </svg>
 
-        <!-- Draggable Digital Ruler (40px = 1cm, 0 mark at x=20px) -->
+        
         <div id="digital-ruler" class="digital-ruler">
           <svg width="480" height="54" viewBox="0 0 480 54">
             <g id="ruler-ticks"></g>
@@ -767,11 +763,11 @@
       </div>
     </div>
 
-    <!-- 活動二：課本 P136 例題 1 ＆ 做做看（三層自動錯題鷹架） -->
+    
     <div class="card">
       <div class="card-header">
         <div>
-          <span class="badge teal">活動二｜課本 P136 例題 1 ＆ 做做看（12 min）</span>
+          <span class="badge teal">活動二｜課本 P136 例題 1 ＆ 做做看</span>
           <h2>認識比例尺的意義與表示法（比、比值、圖示）</h2>
         </div>
       </div>
@@ -779,7 +775,7 @@
       <div class="grid-2">
         <div style="background:#f8fafc; padding:16px; border-radius:12px; border:1px solid #cbd5e1;">
           <h3>🏠 課本 P136 例題 1：妙妙的房間平面圖</h3>
-          <p>妙妙的房間實際長 <strong>4 公尺</strong>、寬 <strong>3 公尺</strong>。平面圖量出長 <strong>8 公分</strong>、寬 <strong>6 公分</strong>。</p>
+          <svg class="fig" viewBox="0 0 230 160" style="max-width:230px"><polygon points="15,10 175,10 175,130 15,130" fill="#fef9c3" stroke="#0f766e" stroke-width="2"/><rect x="110" y="18" width="55" height="40" fill="#fda4af"/><rect x="25" y="90" width="45" height="30" fill="#93c5fd"/><text x="65" y="150" font-size="13" fill="#134e4a">圖上 8 公分</text><text x="180" y="75" font-size="13" fill="#134e4a">6公分</text></svg><p>妙妙的房間實際長 <strong>4 公尺</strong>、寬 <strong>3 公尺</strong>。平面圖量出長 <strong>8 公分</strong>、寬 <strong>6 公分</strong>。</p>
           <p>• 先統一單位：4 公尺 ＝ <input type="number" id="p136-cm" style="width:80px;"> 公分</p>
           <p>• 縮圖長 ÷ 實際長 ＝ 8 ÷ 400 ＝ <select id="p136-ratio"><option value="">請選擇</option><option value="1/50">1/50</option><option value="1/500">1/500</option><option value="1/40">1/40</option></select></p>
           <p>• 用「比」表示這張縮圖的比例尺：<strong>1 ： <input type="number" id="p136-colon" style="width:75px;"></strong></p>
@@ -788,16 +784,16 @@
         </div>
 
         <div style="background:#fffbeb; padding:16px; border-radius:12px; border:2px solid #f59e0b;">
-          <h3>📮 課本 P136 做做看：希望鎮平面圖（含三層錯題鷹架）</h3>
-          <p>希望鎮平面圖上，圖書館到郵局的直線距離是 <strong>5 公分</strong>，實際長度是 <strong>120 公尺</strong>。分別用「比」和「比值」表示比例尺：</p>
+          <h3>📮 課本 P136 做做看：希望鎮平面圖</h3>
+          <svg class="fig" viewBox="0 0 300 90" style="max-width:300px"><path d="M50 45H250" stroke="#be123c" stroke-width="3" stroke-dasharray="7 5"/><text x="30" y="52" font-size="13" fill="#134e4a">📚</text><text x="252" y="52" font-size="13" fill="#134e4a">📮</text><text x="25" y="75" font-size="13" fill="#134e4a">圖書館</text><text x="245" y="75" font-size="13" fill="#134e4a">郵局</text><text x="90" y="30" font-size="13" fill="#134e4a">圖上 5 公分（實際 120 公尺）</text></svg><p>希望鎮平面圖上，圖書館到郵局的直線距離是 <strong>5 公分</strong>，實際長度是 <strong>120 公尺</strong>。分別用「比」和「比值」表示比例尺：</p>
           <p>• 用「比」表示：<strong>1 ： <input type="number" id="p136-diy-colon" style="width:85px;"></strong></p>
           <p>• 用「比值」表示：<strong>1 / <input type="number" id="p136-diy-frac" style="width:85px;"></strong></p>
           <button class="btn amber" onclick="checkP136Diy()">送出做做看</button>
 
-          <!-- 三層錯題鷹架顯示區 -->
+          
           <div id="scaffold-box" class="feedback-box"></div>
 
-          <!-- 第 3 層鷹架：視覺比例線段圖解 + 小組手寫計算板 -->
+          
           <div id="scaffold-tier3" style="display:none; margin-top:12px; background:#fff; padding:12px; border-radius:10px; border:2px dashed #d97706;">
             <strong>🪜 第 3 層視覺圖解鷹架：</strong>
             <div style="background:#fef3c7; padding:8px; border-radius:8px; margin:6px 0; font-size:0.9rem;">
@@ -819,11 +815,11 @@
       </div>
     </div>
 
-    <!-- 活動三：課本 P137 例題 2（紅葉國小校園平面圖） -->
+    
     <div class="card">
       <div class="card-header">
         <div>
-          <span class="badge">活動三｜課本 P137 例題 2（14 min）</span>
+          <span class="badge">活動三｜課本 P137 例題 2</span>
           <h2>🏫 紅葉國小校園平面圖：看線段圖示算實際長度</h2>
         </div>
       </div>
@@ -831,18 +827,18 @@
       <div class="grid-2">
         <div>
           <svg width="100%" viewBox="0 0 420 260" style="border:2px solid #64748b; border-radius:12px; background:#ecfdf5;">
-            <!-- Track -->
+            
             <rect x="25" y="35" width="170" height="85" rx="40" fill="#fed7aa" stroke="#ea580c" stroke-width="3"/>
             <rect x="45" y="52" width="130" height="51" rx="24" fill="#86efac"/>
             <text x="95" y="82" font-size="13" font-weight="bold" fill="#14532d">操場</text>
-            <!-- Activity Center -->
+            
             <rect x="290" y="25" width="105" height="65" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
             <text x="315" y="62" font-size="13" font-weight="bold" fill="#0369a1">活動中心</text>
-            <!-- Zhongxiao Building: 4cm x 2cm -> 160px x 80px -->
+            
             <rect x="140" y="135" width="160" height="80" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5"/>
             <text x="195" y="172" font-size="14" font-weight="bold" fill="#854d0e">忠孝樓</text>
             <text x="180" y="190" font-size="11" fill="#a16207">(圖上長 4cm、寬 2cm)</text>
-            <!-- Scale Bar: 1 grid (40px = 1cm) = 10m -->
+            
             <g transform="translate(260, 228)">
               <line x1="0" y1="12" x2="120" y2="12" stroke="#0f172a" stroke-width="2.5"/>
               <line x1="0" y1="5" x2="0" y2="12" stroke="#0f172a" stroke-width="2.5"/>
@@ -868,16 +864,16 @@
       </div>
     </div>
 
-    <!-- 活動四：即時迷思診斷與類題補救（9 min） -->
+    
     <div class="card" style="border: 2px solid #0f766e;">
       <div class="card-header">
         <div>
-          <span class="badge teal">活動四｜即時迷思診斷與類題補救（9 min）</span>
-          <h2>🧠 比例尺觀念快問快答（答錯自動啟動蘇格拉底鷹架）</h2>
+          <span class="badge teal">活動四｜即時迷思診斷與類題補救</span>
+          <h2>🧠 比例尺觀念快問快答</h2>
         </div>
       </div>
 
-      <!-- Quiz Q1 -->
+      
       <div style="margin-bottom:18px; padding-bottom:14px; border-bottom:1px solid #e2e8f0;">
         <p><strong>第 1 題（圖示法判讀）：</strong>在地圖上，一條筆直道路長 3 公分，實際長度是 1.5 公里。圖上 1 公分代表實際幾公里？</p>
         <div class="option-group" id="q1-opts">
@@ -886,9 +882,9 @@
           <button class="opt-btn" onclick="answerQuiz(1, 'C', this)">(C) 0.5 公里</button>
         </div>
         <div id="q1-fb" class="feedback-box"></div>
-        <!-- Remedial Q1 -->
+        
         <div id="q1-rem" style="display:none; margin-top:10px; background:#fefce8; padding:12px; border-radius:10px; border:1px solid #facc15;">
-          <strong>🪜 蘇格拉底引導提問：</strong>3 公分代表 1.5 公里，那把 1.5 公里平分成 3 份（<strong>1.5 ÷ 3</strong>），1 公分是多少公里呢？<br/>
+          <strong>🪜 想一想：</strong>3 公分代表 1.5 公里，那把 1.5 公里平分成 3 份（<strong>1.5 ÷ 3</strong>），1 公分是多少公里呢？<br/>
           <strong>👉 習作 P104 同型類題：</strong>路線圖比例尺 <strong>1:200000</strong>（圖上 1 公分＝實際 2 公里），公園到學校圖上長 4 公分，實際是
           <input type="number" id="rem1-ans" style="width:70px;"> 公里？
           <button class="btn amber" onclick="checkRem(1, 8)">送出類題</button>
@@ -896,7 +892,7 @@
         </div>
       </div>
 
-      <!-- Quiz Q2 -->
+      
       <div style="margin-bottom:18px;">
         <p><strong>第 2 題（比例尺比與比值轉換）：</strong>比例尺 <strong>1 : 5000</strong> 代表縮圖上的 1 公分，實際長度是多少公尺？</p>
         <div class="option-group" id="q2-opts">
@@ -905,9 +901,9 @@
           <button class="opt-btn" onclick="answerQuiz(2, 'C', this)">(C) 5000 公尺</button>
         </div>
         <div id="q2-fb" class="feedback-box"></div>
-        <!-- Remedial Q2 -->
+        
         <div id="q2-rem" style="display:none; margin-top:10px; background:#fefce8; padding:12px; border-radius:10px; border:1px solid #facc15;">
-          <strong>🪜 蘇格拉底引導提問：</strong>比例尺前後項單位都是「公分」，所以 <strong>1:5000</strong> 是「1 公分：5000 公分」。100 公分＝1 公尺，5000 公分去掉 2 個 0 是幾公尺？<br/>
+          <strong>🪜 想一想：</strong>比例尺前後項單位都是「公分」，所以 <strong>1:5000</strong> 是「1 公分：5000 公分」。100 公分＝1 公尺，5000 公分去掉 2 個 0 是幾公尺？<br/>
           <strong>👉 同型類題：</strong>比例尺 <strong>1:8000</strong> 代表圖上 1 公分，實際是
           <input type="number" id="rem2-ans" style="width:70px;"> 公尺？
           <button class="btn amber" onclick="checkRem(2, 80)">送出類題</button>
@@ -915,7 +911,7 @@
         </div>
       </div>
 
-      <!-- Mastery Dashboard -->
+      
       <div style="background:#f1f5f9; padding:16px; border-radius:12px;">
         <h3>📊 本節學習成效即時診斷儀表板</h3>
         <div class="prog-row">
@@ -936,10 +932,10 @@
       </div>
     </div>
   </section>
-<section class="lesson-panel"><div class="card"><div class="card-header"><div><span class="badge">P138 例題 3</span><h2>臺北 101 有多高？比例尺 1：6000</h2></div></div><svg viewBox="0 0 160 230" width="150" style="float:right"><g fill="#5eead4" stroke="#0f766e"><path d="M52 60h36l-6 20h-24z"/><path d="M52 80h36l-6 20h-24z"/><path d="M52 100h36l-6 20h-24z"/><path d="M52 120h36l-6 20h-24z"/><path d="M52 140h36l-6 20h-24z"/><path d="M52 160h36l-6 20h-24z"/><path d="M55 180h30l8 30H47z"/><path d="M68 40h4v20h-4z"/></g><path d="M112 40V210M104 40h16M104 210h16M47 220h46M47 214v12M93 214v12" stroke="#334155" fill="none"/><text x="117" y="128" font-size="13">8.5</text><text x="58" y="230" font-size="11">1.6 公分</text></svg><p>縮圖高 8.5 公分，實際高約 <input type="text" inputmode="decimal" data-a="510"> 公尺</p><p>縮圖寬 1.6 公分，實際寬約 <input type="text" inputmode="decimal" data-a="96"> 公尺</p><p>圖示比例尺：圖上 1 公分代表實際 <input type="text" inputmode="decimal" data-a="60"> 公尺</p><button class="btn" onclick="checkCard(this)">檢查答案</button><div class="feedback-box"></div></div><div class="card"><div class="card-header"><div><span class="badge">P139 例題 4</span><h2>澎湖跨海大橋：兩張地圖比一比</h2></div></div><p>甲圖比例尺 1：50000，乙圖比例尺 1：250000。</p><p>甲圖上大橋長 5 公分，實際長 <input type="text" inputmode="decimal" data-a="250000"> 公分</p><p>乙圖上大橋長 <input type="text" inputmode="decimal" data-a="1"> 公分</p><p>哪一張範圍較小、較詳細？ <select data-a="甲"><option>請選擇</option><option>甲</option><option>乙</option></select> 圖</p><button class="btn" onclick="checkCard(this)">檢查答案</button><div class="feedback-box"></div></div><div class="card"><div class="card-header"><div><span class="badge">P138 做做看</span><h2>晴空塔與筆直道路</h2></div></div><p>晴空塔模型 1：2400、高 26.5 公分，實際高約 <input type="text" inputmode="decimal" data-a="636"> 公尺</p><p>道路圖上長 3 公分、實際 1.5 公里，圖上 1 公分代表 <input type="text" inputmode="decimal" data-a="0.5"> 公里</p><button class="btn" onclick="checkCard(this)">檢查答案</button><div class="feedback-box"></div></div><div class="card"><div class="card-header"><div><span class="badge">P139 動動腦</span><h2>手機地圖放大縮小（原本 1：400）</h2></div></div><p>想看範圍較小、較詳細，調整成 <select data-a="1：200"><option>請選擇</option><option>1：200</option><option>1：800</option></select></p><p>想看範圍較大、較簡略，調整成 <select data-a="1：800"><option>請選擇</option><option>1：200</option><option>1：800</option></select></p><button class="btn" onclick="checkCard(this)">檢查答案</button><div class="feedback-box"></div></div></section>
+<section class="lesson-panel"><div class="card"><div class="card-header"><div><span class="badge">P138 例題 3</span><h2>臺北 101 有多高？比例尺 1：6000</h2></div></div><svg viewBox="0 0 160 230" width="150" style="float:right"><g fill="#5eead4" stroke="#0f766e"><path d="M52 60h36l-6 20h-24z"/><path d="M52 80h36l-6 20h-24z"/><path d="M52 100h36l-6 20h-24z"/><path d="M52 120h36l-6 20h-24z"/><path d="M52 140h36l-6 20h-24z"/><path d="M52 160h36l-6 20h-24z"/><path d="M55 180h30l8 30H47z"/><path d="M68 40h4v20h-4z"/></g><path d="M112 40V210M104 40h16M104 210h16M47 220h46M47 214v12M93 214v12" stroke="#334155" fill="none"/><text x="117" y="128" font-size="13">8.5</text><text x="58" y="230" font-size="11">1.6 公分</text></svg><p>縮圖高 8.5 公分，實際高約 <input type="text" inputmode="decimal" data-a="510"> 公尺</p><p>縮圖寬 1.6 公分，實際寬約 <input type="text" inputmode="decimal" data-a="96"> 公尺</p><p>圖示比例尺：圖上 1 公分代表實際 <input type="text" inputmode="decimal" data-a="60"> 公尺</p><button class="btn" onclick="checkCard(this)">檢查答案</button><div class="feedback-box"></div></div><div class="card"><div class="card-header"><div><span class="badge">P139 例題 4</span><h2>澎湖跨海大橋：兩張地圖比一比</h2></div></div><svg class="fig" viewBox="0 0 390 140" style="max-width:390px"><rect x="5" y="5" width="180" height="110" fill="#bae6fd"/><path d="M5 115L5 80L45 85V115Z M185 5V45L145 25V5Z" fill="#bbf7d0"/><path d="M45 85L145 25" stroke="#b45309" stroke-width="4"/><text x="10" y="22" font-size="13" fill="#134e4a">甲圖</text><text x="40" y="133" font-size="13" fill="#134e4a">1：50000</text><rect x="205" y="5" width="180" height="110" fill="#bae6fd"/><path d="M205 115L205 80L280 65V115Z M385 5V45L310 45V5Z" fill="#bbf7d0"/><path d="M280 65L310 45" stroke="#b45309" stroke-width="4"/><text x="210" y="22" font-size="13" fill="#134e4a">乙圖</text><text x="240" y="133" font-size="13" fill="#134e4a">1：250000</text></svg><p>甲圖比例尺 1：50000，乙圖比例尺 1：250000。</p><p>甲圖上大橋長 5 公分，實際長 <input type="text" inputmode="decimal" data-a="250000"> 公分</p><p>乙圖上大橋長 <input type="text" inputmode="decimal" data-a="1"> 公分</p><p>哪一張範圍較小、較詳細？ <select data-a="甲"><option>請選擇</option><option>甲</option><option>乙</option></select> 圖</p><button class="btn" onclick="checkCard(this)">檢查答案</button><div class="feedback-box"></div></div><div class="card"><div class="card-header"><div><span class="badge">P138 做做看</span><h2>晴空塔與筆直道路</h2></div></div><p>晴空塔模型 1：2400、高 26.5 公分，實際高約 <input type="text" inputmode="decimal" data-a="636"> 公尺</p><svg class="fig" viewBox="0 0 260 70" style="max-width:260px"><path d="M30 30H210M30 20v20M90 24v12M150 24v12M210 20v20" stroke="#134e4a" stroke-width="3" fill="none"/><text x="80" y="15" font-size="13" fill="#134e4a">實際 1.5 公里</text><text x="90" y="60" font-size="13" fill="#134e4a">圖上 3 公分</text></svg><p>道路圖上長 3 公分、實際 1.5 公里，圖上 1 公分代表 <input type="text" inputmode="decimal" data-a="0.5"> 公里</p><button class="btn" onclick="checkCard(this)">檢查答案</button><div class="feedback-box"></div></div><div class="card"><div class="card-header"><div><span class="badge">P139 動動腦</span><h2>手機地圖放大縮小（原本 1：400）</h2></div></div><svg class="fig" viewBox="0 0 260 158" style="max-width:260px"><rect x="20" y="5" width="90" height="130" rx="14" fill="#fff" stroke="#334155" stroke-width="4"/><path d="M27 70h76M65 32v76" stroke="#94a3b8" stroke-width="9.5"/><circle cx="65" cy="70" r="7.6" fill="#be123c"/><text x="42" y="152" font-size="13" fill="#134e4a">1：200</text><rect x="150" y="5" width="90" height="130" rx="14" fill="#fff" stroke="#334155" stroke-width="4"/><path d="M179 70h32M195 54v32" stroke="#94a3b8" stroke-width="4.0"/><circle cx="195" cy="70" r="3.2" fill="#be123c"/><text x="172" y="152" font-size="13" fill="#134e4a">1：800</text></svg><p>想看範圍較小、較詳細，調整成 <select data-a="1：200"><option>請選擇</option><option>1：200</option><option>1：800</option></select></p><p>想看範圍較大、較簡略，調整成 <select data-a="1：800"><option>請選擇</option><option>1：200</option><option>1：800</option></select></p><button class="btn" onclick="checkCard(this)">檢查答案</button><div class="feedback-box"></div></div></section>
 </main>
 
-<!-- Unit Conversion Helper Modal -->
+
 <div id="helper-modal" class="modal-backdrop" onclick="if(event.target===this) toggleHelper(false)">
   <div class="modal-card">
     <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -1050,14 +1046,14 @@
 
     if (currentGridTask === 'trap3') {
       // Original Trapezoid: A(2,6), B(5,6), C(5,5), D(3,5) in grid coords
-      drawPoly([[2,6],[5,6],[5,5],[3,5]], '#2563eb', 'rgba(37,99,235,0.15)');
+      drawPoly([[5,8],[8,8],[8,7],[6,7]], '#2563eb', 'rgba(37,99,235,0.15)');
       // Target start point A'(8,11)
-      drawDot(8, 11, '#dc2626');
+      drawDot(14, 10, '#dc2626');
     } else {
       // Original Right Triangle: A(2,9), B(4,9), C(2,8)
-      drawPoly([[2,9],[4,9],[2,8]], '#0f766e', 'rgba(15,118,110,0.15)');
+      drawPoly([[5,8],[7,8],[5,7]], '#0f766e', 'rgba(15,118,110,0.15)');
       // Target start point A'(7,11)
-      drawDot(7, 11, '#dc2626');
+      drawDot(14, 10, '#dc2626');
     }
 
     // Draw user lines
@@ -1354,7 +1350,7 @@
       if (qNum === 2) { updateMastery(2, 100); updateMastery(3, 100); }
     } else {
       fb.className = 'feedback-box err';
-      fb.textContent = '⚠️ 這裡有點小迷思喔！請看下方的「蘇格拉底引導提問」並完成同型類題補救：';
+      fb.textContent = '⚠️ 這裡有點小迷思喔！請看下方的「想一想」並完成同型類題補救：';
       rem.style.display = 'block';
     }
   }
@@ -1389,8 +1385,8 @@
   }
   function checkDrawing() {
     const ans = currentGridTask === 'trap3'
-      ? [[8,11],[17,11],[17,8],[11,8]]
-      : [[7,11],[15,11],[7,7]];
+      ? [[14,10],[23,10],[23,7],[17,7]]
+      : [[14,10],[22,10],[14,6]];
     const edges = (pts, close) => {
       const out = new Set();
       const n = close ? pts.length : pts.length - 1;
@@ -1400,7 +1396,8 @@
       }
       return out;
     };
-    const want = edges(ans, true), got = edges(userPoints, false);
+    const move = pts => { const x = Math.min(...pts.map(p => p[0])), y = Math.min(...pts.map(p => p[1])); return pts.map(p => [p[0] - x, p[1] - y]); };
+    const want = edges(move(ans), true), got = edges(userPoints.length ? move(userPoints) : [], false);
     const ok = want.size === got.size && [...want].every(e => got.has(e));
     const fb = document.getElementById('draw-fb');
     fb.className = 'feedback-box ' + (ok ? 'ok' : 'err');
@@ -1431,6 +1428,41 @@
     fb.className = 'feedback-box ' + (wrong ? 'err' : 'ok');
     fb.textContent = wrong ? `還有 ${wrong} 格要再想想（紅框）。注意單位！` : '🎉 全部答對！';
   }
+
+  document.querySelectorAll('.board').forEach((box, n) => {
+    const P = s => s.split(' ').map(p => p.split(',').map(Number));
+    const O = P(box.dataset.o), A = P(box.dataset.a), H = box.dataset.h.split('|');
+    const str = l => l.map(p => p[0] * 24 + ',' + p[1] * 24).join(' ');
+    box.innerHTML = `<h3>${box.dataset.t}</h3><svg viewBox="0 0 576 240"></svg><button class="btn">檢查答案</button> <button class="btn amber">給我提示</button> <button class="btn secondary">復原</button><div class="feedback-box"></div>`;
+    const v = box.querySelector('svg'), fb = box.querySelector('.feedback-box'), [check, hint, undo] = box.querySelectorAll('button');
+    let pts = [], level = 0;
+    const draw = () => {
+      let g = `<defs><pattern id="b${n}" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#cbd5e1"/></pattern></defs><rect width="576" height="240" fill="url(#b${n})"/><polygon points="${str(O)}" fill="#ccfbf1" stroke="#0f766e" stroke-width="3"/>`;
+      if (level > H.length) g += `<polygon points="${str(A)}" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="6 5"/>`;
+      g += `<polyline points="${str(pts)}" fill="none" stroke="#be123c" stroke-width="3"/>`;
+      [A[0], ...pts].forEach(p => g += `<circle cx="${p[0] * 24}" cy="${p[1] * 24}" r="5" fill="#be123c"/>`);
+      v.innerHTML = g;
+    };
+    v.onclick = e => {
+      const b = v.getBoundingClientRect();
+      pts.push([Math.round((e.clientX - b.left - v.clientLeft) / v.clientWidth * 24), Math.round((e.clientY - b.top - v.clientTop) / v.clientHeight * 10)]);
+      draw();
+    };
+    const edges = (l, close) => l.slice(0, close ? l.length : -1).map((p, i) => [String(p), String(l[(i + 1) % l.length])].sort().join('|')).sort().join();
+    check.onclick = () => {
+      const ok = edges(pts, false) === edges(A, true);
+      fb.className = 'feedback-box ' + (ok ? 'ok' : 'err');
+      fb.textContent = ok ? '🎉 畫對了！' : '再看看每條邊的格數，記得從紅點開始、最後回到紅點。';
+    };
+    hint.onclick = () => {
+      level = Math.min(level + 1, H.length + 1);
+      fb.className = 'feedback-box warn';
+      fb.textContent = level > H.length ? '沿著灰色虛線描描看。' : H[level - 1];
+      draw();
+    };
+    undo.onclick = () => { pts.pop(); draw(); };
+    draw();
+  });
 
   // Initialize
   drawGridBase();
