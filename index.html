@@ -457,6 +457,10 @@
     .split>.work{flex:1 1 380px}
     .split>.pad{flex:1 1 320px}
     .pad canvas{width:100%;background:#fff;border:2px dashed #0f766e;border-radius:12px;touch-action:none;cursor:crosshair}
+    .lesson-panel.locked>*:not(.lock){display:none!important}
+    .lock{display:none;text-align:center;padding:48px 20px}
+    .locked>.lock{display:block}
+    .lock input{font-size:1.6rem;width:8em;text-align:center;padding:8px;margin:12px;border:2px solid #0f766e;border-radius:12px}
   </style>
 </head>
 <body>
@@ -1316,6 +1320,35 @@
     cv.onpointermove = e => { if (on) { x.lineTo(...at(e)); x.stroke(); } };
     cv.onpointerup = cv.onpointercancel = () => { on = false; };
     pad.querySelector('button').onclick = () => x.clearRect(0, 0, cv.width, cv.height);
+  });
+
+  // 上課碼：要更換請改這裡（依分頁順序）
+  const CODES = ['3814', '5926', '7053', '2468', '9137'];
+  const TEACHER = '604217';  // 老師用：一次全部開啟
+  const panels = [...document.querySelectorAll('.lesson-panel')];
+  let opened = [];
+  try { opened = JSON.parse(sessionStorage.getItem('opened')) || []; } catch (e) {}
+  panels.forEach((p, i) => {
+    if (new Date() >= new Date(2026, 11, 23) || opened.includes(i)) return; // 12/23 起全部開放
+    p.classList.add('locked');
+    const box = document.createElement('div');
+    box.className = 'card lock';
+    box.innerHTML = '<h2>🔒 這個單元還沒開放</h2><p>等老師公布上課碼再輸入</p><input inputmode="numeric" autocomplete="off" aria-label="上課碼"><button type="button" class="btn">開啟</button><p role="status"></p>';
+    p.prepend(box);
+    const input = box.querySelector('input');
+    const open = n => {
+      panels[n].classList.remove('locked');
+      if (!opened.includes(n)) opened.push(n);
+    };
+    const tryCode = () => {
+      const v = input.value.trim();
+      if (v === TEACHER) panels.forEach((_, n) => open(n));
+      else if (v === CODES[i]) open(i);
+      else { box.querySelector('[role=status]').textContent = '上課碼不對喔'; return; }
+      try { sessionStorage.setItem('opened', JSON.stringify(opened)); } catch (e) {}
+    };
+    box.querySelector('button').onclick = tryCode;
+    input.onkeydown = e => { if (e.key === 'Enter') tryCode(); };
   });
 
   // Initialize
