@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>臺東比例尺探險家｜六上數學 9-3 認識比例尺</title>
+  <title>臺東比例尺探險家｜六上數學 9-3 認識比例尺（P136～139 完整探究版）</title>
   <!-- 載入 Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- 載入 Google Fonts: Noto Sans TC 與 Inter -->
+  <!-- 載入 Google Fonts: Noto Sans TC 與 JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <!-- 載入 Font Awesome 圖示庫 -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
@@ -18,17 +18,8 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Noto Sans TC"', '"Inter"', 'sans-serif'],
-          },
-          colors: {
-            taitung: {
-              teal: '#0d9488',
-              deep: '#115e59',
-              sky: '#0284c7',
-              sand: '#fef3c7',
-              amber: '#f59e0b',
-              bg: '#f0fdfa',
-            }
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
           }
         }
       }
@@ -36,98 +27,120 @@
   </script>
 
   <style>
+    /* 溫暖明亮的紙張教育風格背景 */
     body {
-      font-family: 'Noto Sans TC', 'Inter', sans-serif;
-      background-color: #f0fdfa;
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: #fdfbf7;
+      background-image: radial-gradient(#e7e2d5 1px, transparent 1px);
+      background-size: 20px 20px;
       color: #1e293b;
       overscroll-behavior: none;
     }
 
-    /* 自訂捲軸美化 */
+    .font-math {
+      font-family: 'JetBrains Mono', 'Noto Sans TC', monospace;
+    }
+
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
     }
     ::-webkit-scrollbar-track {
-      background: #e6fffa;
+      background: #f5f0e6;
     }
     ::-webkit-scrollbar-thumb {
-      background: #5eead4;
+      background: #cbd5e1;
       border-radius: 9999px;
     }
 
-    /* 數位直尺樣式與觸控優化 */
+    /* 數位直尺拖曳與半透明質感 */
     #digital-ruler {
       touch-action: none;
-      user-select: none;
-      -webkit-user-select: none;
       cursor: grab;
-      transform-origin: 20px 28px; /* 旋轉軸心精準對齊 0 cm 刻度點 */
-      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.25), 0 4px 10px -2px rgba(15, 23, 42, 0.12);
+      user-select: none;
+      transform-origin: 20px 26px;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.25), 0 4px 10px -2px rgba(15, 23, 42, 0.1);
     }
     #digital-ruler:active {
       cursor: grabbing;
     }
 
     /* 手寫白板觸控防護 */
-    #whiteboard-canvas {
+    .wb-canvas {
       touch-action: none;
       cursor: crosshair;
     }
 
-    /* 標籤按鈕切換過渡 */
+    /* 導覽頁籤狀態 */
     .tab-btn {
       transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     }
     .tab-btn.active {
-      background: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
+      background: linear-gradient(135deg, #0f766e 0%, #0369a1 100%);
       color: #ffffff;
-      box-shadow: 0 4px 14px rgba(13, 148, 136, 0.35);
+      box-shadow: 0 4px 14px rgba(15, 118, 110, 0.35);
       transform: translateY(-1px);
     }
 
-    /* 全螢幕放大檢視白板遮罩 */
+    /* 全螢幕放大白板遮罩 */
     .fullscreen-board {
       position: fixed !important;
       inset: 1rem !important;
       z-index: 60 !important;
       background: #ffffff !important;
       border-radius: 1.5rem !important;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5) !important;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55) !important;
       display: flex !important;
       flex-direction: column !important;
     }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .scaffold-box {
+      animation: slideDown 0.3s ease-out forwards;
+    }
+
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -24; }
+    }
+    .google-verify-line {
+      animation: dashFlow 0.8s linear infinite;
+    }
   </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-teal-200 selection:text-teal-900">
+<body class="min-h-screen flex flex-col selection:bg-amber-200 selection:text-teal-950">
 
-  <!-- 頂部導覽與標題列 -->
-  <header class="bg-gradient-to-r from-teal-700 via-teal-600 to-sky-700 text-white shadow-lg sticky top-0 z-40">
+  <!-- =========================================================
+       1. 頂部固定工具列（單元標題、四階段頁籤、懸浮單位換算小幫手）
+  ========================================================== -->
+  <header class="bg-gradient-to-r from-teal-800 via-teal-700 to-sky-800 text-white shadow-lg sticky top-0 z-40">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-      <!-- 網站標題 -->
+      <!-- 網站與課本單元標題 -->
       <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-2xl bg-white/20 backdrop-blur flex items-center justify-center text-amber-300 text-2xl shadow-inner border border-white/30">
+        <div class="w-11 h-11 rounded-2xl bg-amber-400/20 backdrop-blur flex items-center justify-center text-amber-300 text-2xl shadow-inner border border-amber-300/40">
           <i class="fa-solid fa-compass"></i>
         </div>
         <div>
-          <div class="flex items-center gap-2">
-            <h1 class="text-lg sm:text-2xl font-black tracking-wide">臺東比例尺探險家</h1>
-            <span class="hidden md:inline-block bg-amber-400 text-teal-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full">康軒六上 9-3</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-base sm:text-xl lg:text-2xl font-black tracking-wide">康軒六上數學 9-3 比例尺（P136～139 探究任務）</h1>
+            <span class="hidden xl:inline-block bg-amber-400 text-teal-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full">臺東在地實測 × 課本延伸</span>
           </div>
-          <p class="text-xs sm:text-sm text-teal-100 font-medium">認識比例尺・數位地圖實測與比例推算互動網</p>
+          <p class="text-xs sm:text-sm text-teal-100 font-medium">臺東比例尺探險家｜從舊經驗概念架構到列式與雙地圖縮放</p>
         </div>
       </div>
 
-      <!-- 右側功能按鈕：單位換算小幫手 + 進度徽章 -->
+      <!-- 右側功能：完成進度 + 懸浮「單位換算小幫手」按鈕 -->
       <div class="flex items-center gap-2 sm:gap-3">
-        <div id="badge-counter" class="hidden sm:flex items-center gap-1.5 bg-teal-900/50 border border-teal-400/40 px-3 py-2 rounded-xl text-sm font-bold text-amber-200">
+        <div class="hidden sm:flex items-center gap-1.5 bg-teal-950/50 border border-teal-400/40 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold text-amber-200">
           <i class="fa-solid fa-medal text-amber-400"></i>
-          <span>闖關進度：<span id="completed-count">0</span> / 3 關</span>
+          <span>完成進度：<span id="completed-count" class="font-math">0</span> / 4 階段</span>
         </div>
         <button
           id="toggle-helper-btn"
           onclick="toggleHelperCard()"
-          class="flex items-center gap-2 bg-amber-400 hover:bg-amber-300 active:scale-95 text-teal-950 font-extrabold px-3.5 py-2.5 rounded-xl shadow-md transition text-sm sm:text-base"
+          class="flex items-center gap-2 bg-amber-400 hover:bg-amber-300 active:scale-95 text-teal-950 font-extrabold px-3.5 py-2.5 rounded-xl shadow-md transition text-xs sm:text-base"
         >
           <i class="fa-solid fa-ruler-combined"></i>
           <span>單位換算小幫手</span>
@@ -136,35 +149,35 @@
       </div>
     </div>
 
-    <!-- 四大主題導覽頁籤 -->
-    <nav class="bg-teal-950/30 border-t border-white/15">
+    <!-- 四個連貫教學階段快速切換標籤 -->
+    <nav class="bg-teal-950/40 border-t border-white/15">
       <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 grid grid-cols-2 lg:grid-cols-4 gap-2">
-        <button onclick="switchTab('demo')" id="tab-demo" class="tab-btn active flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-bold text-sm sm:text-base text-teal-100 hover:bg-white/10">
-          <i class="fa-solid fa-display"></i>
-          <span>教師示範：動態模擬器</span>
+        <button onclick="switchTab('stage0')" id="tab-stage0" class="tab-btn active flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm text-teal-100 hover:bg-white/10">
+          <span class="w-5 h-5 rounded-full bg-white/20 text-xs flex items-center justify-center font-black shrink-0">0</span>
+          <span class="truncate">引起動機：臺東實測 (P136-137)</span>
         </button>
-        <button onclick="switchTab('stage1')" id="tab-stage1" class="tab-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-bold text-sm sm:text-base text-teal-100 hover:bg-white/10">
-          <span class="w-6 h-6 rounded-full bg-white/20 text-xs flex items-center justify-center font-black">1</span>
-          <span>關卡一：數位直尺實測</span>
+        <button onclick="switchTab('stage1')" id="tab-stage1" class="tab-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm text-teal-100 hover:bg-white/10">
+          <span class="w-5 h-5 rounded-full bg-white/20 text-xs flex items-center justify-center font-black shrink-0">1</span>
+          <span class="truncate">關卡一：P138 比例式計算</span>
         </button>
-        <button onclick="switchTab('stage2')" id="tab-stage2" class="tab-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-bold text-sm sm:text-base text-teal-100 hover:bg-white/10">
-          <span class="w-6 h-6 rounded-full bg-white/20 text-xs flex items-center justify-center font-black">2</span>
-          <span>關卡二：逆推與手寫板</span>
+        <button onclick="switchTab('stage2')" id="tab-stage2" class="tab-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm text-teal-100 hover:bg-white/10">
+          <span class="w-5 h-5 rounded-full bg-white/20 text-xs flex items-center justify-center font-black shrink-0">2</span>
+          <span class="truncate">關卡二：P139 雙地圖比較</span>
         </button>
-        <button onclick="switchTab('stage3')" id="tab-stage3" class="tab-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-bold text-sm sm:text-base text-teal-100 hover:bg-white/10">
-          <span class="w-6 h-6 rounded-full bg-white/20 text-xs flex items-center justify-center font-black">3</span>
-          <span>關卡三：迷思快問快答</span>
+        <button onclick="switchTab('stage3')" id="tab-stage3" class="tab-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm text-teal-100 hover:bg-white/10">
+          <span class="w-5 h-5 rounded-full bg-white/20 text-xs flex items-center justify-center font-black shrink-0">3</span>
+          <span class="truncate">關卡三：迷思診斷與類題補救</span>
         </button>
       </div>
     </nav>
   </header>
 
-  <!-- 懸浮可展開／收合「單位換算小幫手」提示卡 -->
-  <div id="helper-card" class="hidden fixed top-32 right-3 sm:right-6 z-50 w-[92vw] max-w-md bg-white border-4 border-amber-400 rounded-3xl shadow-2xl p-5 transition-all">
+  <!-- 懸浮「單位換算小幫手」換算階梯卡 -->
+  <div id="helper-card" class="hidden fixed top-32 right-3 sm:right-6 z-50 w-[92vw] max-w-md bg-[#fffdf9] border-4 border-amber-400 rounded-3xl shadow-2xl p-5 transition-all">
     <div class="flex items-center justify-between border-b-2 border-amber-100 pb-3 mb-3">
-      <div class="flex items-center gap-2 text-amber-700 font-black text-lg">
-        <i class="fa-solid fa-lightbulb text-amber-500 text-xl"></i>
-        <span>比例尺單位換算小幫手</span>
+      <div class="flex items-center gap-2 text-amber-800 font-black text-lg">
+        <i class="fa-solid fa-stairs text-amber-500 text-xl"></i>
+        <span>單位換算階梯小幫手</span>
       </div>
       <button onclick="toggleHelperCard()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
         <i class="fa-solid fa-xmark"></i>
@@ -172,39 +185,33 @@
     </div>
 
     <div class="space-y-3 text-sm sm:text-base">
-      <div class="bg-amber-50 rounded-2xl p-3.5 border border-amber-200 text-center">
-        <p class="font-black text-teal-900 text-base sm:text-lg">
+      <div class="bg-amber-50 rounded-2xl p-3.5 border-2 border-amber-200 text-center">
+        <p class="font-math font-extrabold text-teal-900 text-sm sm:text-base">
           1 公里 (km) ＝ 1,000 公尺 (m) ＝ 100,000 公分 (cm)
         </p>
       </div>
 
-      <div class="grid grid-cols-2 gap-2.5">
-        <div class="bg-teal-50 rounded-2xl p-3 border border-teal-200">
-          <div class="font-extrabold text-teal-800 mb-1 flex items-center gap-1.5">
-            <i class="fa-solid fa-arrow-right text-teal-600"></i>
-            <span>公里 換 公分</span>
-          </div>
-          <p class="text-slate-700 text-xs sm:text-sm font-bold">往右 <span class="text-rose-600 font-black underline">加 5 個 0</span>（× 100,000）</p>
-          <p class="text-xs text-slate-500 mt-1">例：1.5 公里 ＝ 150,000 公分</p>
+      <div class="grid grid-cols-2 gap-2.5 text-xs sm:text-sm">
+        <div class="bg-teal-50 rounded-2xl p-3 border border-teal-200 space-y-1">
+          <div class="font-black text-teal-800">大單位 ➔ 小單位（變多）</div>
+          <p class="font-bold text-slate-700">• 公里換公分：<span class="text-rose-600 font-black">加 5 個 0</span></p>
+          <p class="font-bold text-slate-700">• 公尺換公分：<span class="text-rose-600 font-black">加 2 個 0</span></p>
         </div>
-        <div class="bg-sky-50 rounded-2xl p-3 border border-sky-200">
-          <div class="font-extrabold text-sky-800 mb-1 flex items-center gap-1.5">
-            <i class="fa-solid fa-arrow-left text-sky-600"></i>
-            <span>公分 換 公里</span>
-          </div>
-          <p class="text-slate-700 text-xs sm:text-sm font-bold">往左 <span class="text-rose-600 font-black underline">去 5 個 0</span>（÷ 100,000）</p>
-          <p class="text-xs text-slate-500 mt-1">例：300,000 公分 ＝ 3 公里</p>
+        <div class="bg-sky-50 rounded-2xl p-3 border border-sky-200 space-y-1">
+          <div class="font-black text-sky-800">小單位 ➔ 大單位（變少）</div>
+          <p class="font-bold text-slate-700">• 公分換公尺：<span class="text-rose-600 font-black">去 2 個 0</span></p>
+          <p class="font-bold text-slate-700">• 公分換公里：<span class="text-rose-600 font-black">去 5 個 0</span></p>
         </div>
       </div>
 
-      <div class="bg-rose-50 rounded-2xl p-3 border border-rose-200 flex items-start gap-2.5 text-xs sm:text-sm text-rose-900 font-bold">
-        <i class="fa-solid fa-triangle-exclamation text-rose-500 mt-0.5 text-base"></i>
-        <span>核心通則：比例尺的前項（圖上）和後項（實際），單位必須先統一成「公分」才能乘除！</span>
+      <div class="bg-rose-50 rounded-2xl p-3 border border-rose-200 flex items-start gap-2 text-xs sm:text-sm text-rose-900 font-bold">
+        <i class="fa-solid fa-lightbulb text-amber-500 mt-0.5 text-base"></i>
+        <span>比例尺前項與後項單位一定要統一（都是公分）！算完後再依題目要求去掉 2 個 0（公尺）或 5 個 0（公里）。</span>
       </div>
     </div>
   </div>
 
-  <!-- 通用訊息提示 Toast（取代 alert） -->
+  <!-- 通用 Toast 提示（取代 alert） -->
   <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden max-w-md w-[90vw] bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-3 text-sm sm:text-base font-bold">
     <i id="toast-icon" class="fa-solid fa-circle-info text-amber-400 text-xl"></i>
     <span id="toast-msg">提示訊息</span>
@@ -214,592 +221,769 @@
   <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5">
 
     <!-- =========================================================
-         頁籤 0：【教師示範：動態比例尺模擬器】
+         階段零：【引起動機與舊經驗連結｜臺東在地地圖實測（銜接 P136～137 概念架構）】
     ========================================================== -->
-    <section id="panel-demo" class="space-y-5">
-      <div class="bg-white rounded-3xl shadow-md border border-teal-100 p-4 sm:p-6">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-5">
-          <div>
-            <span class="inline-block bg-teal-100 text-teal-800 text-xs font-black px-3 py-1 rounded-full mb-1">大屏教學示範區</span>
-            <h2 class="text-xl sm:text-2xl font-black text-slate-800">同一座校園，在不同比例尺下會怎麼變？</h2>
-            <p class="text-sm sm:text-base text-slate-600 mt-1">點擊下方四種比例尺按鈕，觀察畫面中「學校操場」的大小與右下角線段比例尺的變化！</p>
+    <section id="panel-stage0" class="space-y-6">
+      <div class="bg-white rounded-3xl shadow-md border-2 border-teal-100 p-4 sm:p-6">
+        <!-- 情境導入橫幅 -->
+        <div class="bg-gradient-to-r from-amber-50 via-orange-50 to-teal-50 rounded-2xl border-2 border-amber-200 p-4 mb-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="bg-amber-500 text-white text-xs font-black px-3 py-1 rounded-full">階段零｜引起動機 × 銜接課本 P136～137</span>
+              <span class="text-xs font-extrabold text-teal-800">臺東校外教學路線規劃</span>
+            </div>
+            <h2 class="text-lg sm:text-2xl font-black text-slate-800">下個月校外教學要從「學校」前往「臺東森林公園」，實際有多遠？</h2>
+            <p class="text-xs sm:text-sm text-slate-600 font-bold">請拖曳下方半透明 15 cm 數位直尺量一量地圖距離，並運用昨天學過的 P136～137 概念架構完成三步驟推理！</p>
           </div>
-
-          <!-- 比例尺切換按鈕組 -->
-          <div class="flex flex-wrap gap-2" id="scale-selector-group">
-            <button onclick="setDemoScale(5000)" data-scale="5000" class="demo-scale-btn px-4 py-3 rounded-2xl font-black text-sm sm:text-base border-2 border-teal-600 bg-teal-600 text-white shadow-md transition">
-              1 : 5,000
-            </button>
-            <button onclick="setDemoScale(25000)" data-scale="25000" class="demo-scale-btn px-4 py-3 rounded-2xl font-black text-sm sm:text-base border-2 border-slate-200 bg-slate-50 text-slate-700 hover:border-teal-400 transition">
-              1 : 25,000
-            </button>
-            <button onclick="setDemoScale(50000)" data-scale="50000" class="demo-scale-btn px-4 py-3 rounded-2xl font-black text-sm sm:text-base border-2 border-slate-200 bg-slate-50 text-slate-700 hover:border-teal-400 transition">
-              1 : 50,000
-            </button>
-            <button onclick="setDemoScale(100000)" data-scale="100000" class="demo-scale-btn px-4 py-3 rounded-2xl font-black text-sm sm:text-base border-2 border-slate-200 bg-slate-50 text-slate-700 hover:border-teal-400 transition">
-              1 : 100,000
-            </button>
+          <div class="bg-white px-4 py-2.5 rounded-2xl border-2 border-teal-300 shadow-sm shrink-0 text-center">
+            <div class="text-xs font-bold text-slate-500">臺東市區導覽圖比例尺</div>
+            <div class="font-math text-xl font-black text-teal-700">1 : 25,000</div>
           </div>
         </div>
 
-        <!-- 模擬器視覺主畫布 + 觀察提問卡 -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
-          <!-- 左側 2 欄：動態 SVG 校園地圖視窗 -->
-          <div class="lg:col-span-2 relative bg-emerald-50 rounded-3xl border-4 border-teal-200 overflow-hidden h-[360px] sm:h-[420px] shadow-inner">
-            <!-- 左上角比例尺狀態徽章 -->
-            <div class="absolute top-3 left-3 z-10 bg-white/95 backdrop-blur px-4 py-2.5 rounded-2xl shadow-md border border-teal-200">
-              <div class="text-xs font-bold text-slate-500">目前地圖比例尺</div>
-              <div class="text-xl sm:text-2xl font-black text-teal-700" id="demo-scale-label">1 : 5,000</div>
-              <div class="text-xs font-bold text-sky-700" id="demo-ratio-label">比值：1 / 5000（圖上 1 cm ＝ 實際 50 m）</div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- 左側 7 欄：臺東市區向量地圖 + 可拖曳旋轉的 15 cm 半透明數位直尺 -->
+          <div class="lg:col-span-7 space-y-3">
+            <!-- 數位直尺控制列 -->
+            <div class="bg-slate-100 rounded-2xl p-3 border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 flex-1 min-w-[210px]">
+                <i class="fa-solid fa-rotate text-teal-700"></i>
+                <span class="text-xs sm:text-sm font-black text-slate-700 shrink-0">直尺角度：</span>
+                <input id="ruler-angle-slider" type="range" min="0" max="360" value="0" oninput="setRulerAngle(this.value)" class="flex-1 accent-teal-600 cursor-pointer" />
+                <span id="ruler-angle-label" class="font-math text-xs sm:text-sm font-black text-teal-800 w-11 text-right">0°</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="resetRulerHorizontal()" class="px-3 py-1.5 bg-white hover:bg-teal-50 border border-slate-300 rounded-xl text-xs font-black text-slate-700 shadow-sm transition">
+                  <i class="fa-solid fa-arrows-left-right text-teal-600 mr-1"></i>水平歸零
+                </button>
+                <button onclick="snapRulerToForest()" class="px-3 py-1.5 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-black shadow-sm transition">
+                  <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>對齊「學校➔森林公園」
+                </button>
+              </div>
             </div>
 
-            <!-- SVG 動態縮放地圖 -->
-            <svg id="demo-svg" viewBox="0 0 600 400" class="w-full h-full">
-              <!-- 背景網格 -->
-              <defs>
-                <pattern id="demo-grid" width="30" height="30" patternUnits="userSpaceOnUse">
-                  <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#a7f3d0" stroke-width="1" />
-                </pattern>
-              </defs>
-              <rect width="600" height="400" fill="url(#demo-grid)" />
-
-              <!-- 隨比例尺縮放的地圖圖層（以中心點 300, 200 進行縮放） -->
-              <g id="demo-zoom-group" transform="translate(300, 200) scale(1) translate(-300, -200)" style="transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);">
-                <!-- 外圍臺東海岸線與山脈（比例尺變小、範圍變廣時會看見） -->
-                <path d="M -600 -400 L 1200 -400 L 1200 800 L -600 800 Z" fill="#ecfdf5" />
+            <!-- 地圖與數位直尺畫布容器（固定 1 cm = 36 px 精準比例：8 cm = 288 px, 12 cm = 432 px） -->
+            <div id="taitung-map-container" class="relative w-full h-[380px] sm:h-[420px] bg-[#e6f4ea] rounded-3xl border-4 border-teal-300 overflow-hidden shadow-inner select-none">
+              <svg viewBox="0 0 600 420" class="w-full h-full">
                 <!-- 太平洋海域（右側） -->
-                <path d="M 750 -500 Q 680 200 720 900 L 1500 900 L 1500 -500 Z" fill="#bae6fd" />
-                <text x="860" y="210" font-size="36" font-weight="900" fill="#0369a1">太平洋</text>
+                <path d="M 485 0 L 600 0 L 600 420 L 455 420 Q 475 210 485 0 Z" fill="#bae6fd" />
+                <text x="538" y="210" text-anchor="middle" font-size="16" font-weight="900" fill="#0369a1" writing-mode="tb">太平洋</text>
 
-                <!-- 卑南溪（上方） -->
-                <path d="M -500 -180 Q 250 -140 730 -100" fill="none" stroke="#7dd3fc" stroke-width="45" stroke-linecap="round" />
-                <text x="120" y="-150" font-size="26" font-weight="800" fill="#0284c7">卑南溪</text>
+                <!-- 卑南溪河流 -->
+                <path d="M 350 0 Q 390 80 480 125" fill="none" stroke="#7dd3fc" stroke-width="18" stroke-linecap="round" />
+                <text x="415" y="68" font-size="12" font-weight="800" fill="#0284c7" transform="rotate(25 415 68)">卑南溪</text>
 
-                <!-- 中華路與主要幹道 -->
-                <line x1="-500" y1="200" x2="1100" y2="200" stroke="#cbd5e1" stroke-width="26" />
-                <line x1="-500" y1="200" x2="1100" y2="200" stroke="#ffffff" stroke-width="3" stroke-dasharray="14,14" />
-                <line x1="300" y1="-400" x2="300" y2="800" stroke="#cbd5e1" stroke-width="22" />
+                <!-- 臺東森林公園綠地區塊 -->
+                <ellipse cx="425" cy="185" rx="52" ry="42" fill="#86efac" stroke="#22c55e" stroke-width="2.5" stroke-dasharray="6,4" />
+                <text x="425" y="158" text-anchor="middle" font-size="13" font-weight="900" fill="#14532d">臺東森林公園</text>
+                <text x="425" y="173" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">（琵琶湖）</text>
 
-                <!-- 遠處地標：臺東森林公園 -->
-                <circle cx="520" cy="40" r="55" fill="#86efac" stroke="#22c55e" stroke-width="4" />
-                <text x="520" y="46" text-anchor="middle" font-size="20" font-weight="900" fill="#14532d">森林公園</text>
+                <!-- 主要道路網 -->
+                <line x1="60" y1="310" x2="460" y2="310" stroke="#ffffff" stroke-width="12" />
+                <line x1="120" y1="80" x2="120" y2="380" stroke="#ffffff" stroke-width="10" />
+                <line x1="120" y1="185" x2="430" y2="185" stroke="#fef08a" stroke-width="8" />
+                <text x="275" y="177" text-anchor="middle" font-size="11" font-weight="800" fill="#a16207">馬亨亨大道</text>
 
-                <!-- 遠處地標：臺東火車站 -->
-                <rect x="-120" y="-40" width="110" height="65" rx="12" fill="#fed7aa" stroke="#f97316" stroke-width="4" />
-                <text x="-65" y="0" text-anchor="middle" font-size="18" font-weight="900" fill="#9a3412">臺東火車站</text>
+                <!-- 測量基準輔助細虛線（方便學生對齊直尺） -->
+                <!-- 學校 (132, 185) 到 臺東森林公園 (420, 185)：距離 288 px = 8.0 cm -->
+                <line x1="132" y1="185" x2="420" y2="185" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,4" />
 
-                <!-- 核心標的：我們的學校與操場（實際長 200m x 120m） -->
-                <g id="school-campus">
-                  <!-- 校地外框 -->
-                  <rect x="170" y="110" width="260" height="170" rx="20" fill="#fef08a" stroke="#eab308" stroke-width="5" />
-                  <!-- 教學大樓 -->
-                  <rect x="190" y="125" width="220" height="36" rx="8" fill="#f97316" />
-                  <text x="300" y="149" text-anchor="middle" font-size="18" font-weight="900" fill="#ffffff">教學大樓</text>
-                  <!-- 紅色 PU 跑道操場 -->
-                  <rect x="200" y="175" width="200" height="90" rx="45" fill="#fb7185" stroke="#e11d48" stroke-width="4" />
-                  <rect x="225" y="192" width="150" height="56" rx="28" fill="#4ade80" />
-                  <text x="300" y="226" text-anchor="middle" font-size="18" font-weight="900" fill="#064e3b">學校操場 (200m)</text>
+                <!-- Google Maps 實測驗證動畫線（預設隱藏，點擊驗證按鈕後亮起） -->
+                <g id="google-verify-overlay" class="hidden">
+                  <line x1="132" y1="185" x2="420" y2="185" stroke="#2563eb" stroke-width="6" stroke-dasharray="8,6" class="google-verify-line" />
+                  <rect x="196" y="142" width="160" height="32" rx="10" fill="#1d4ed8" />
+                  <text x="276" y="163" text-anchor="middle" font-size="13" font-weight="900" fill="#ffffff">Google 實測：2.0 公里</text>
                 </g>
-              </g>
 
-              <!-- 右下角固定線段比例尺（100px = 圖上 2 cm 代表距離） -->
-              <g transform="translate(410, 342)">
-                <rect x="-10" y="-12" width="190" height="58" rx="12" fill="rgba(255,255,255,0.95)" stroke="#0d9488" stroke-width="2" />
-                <text x="0" y="5" font-size="12" font-weight="800" fill="#0f766e">線段比例尺（圖上 2 cm）</text>
-                <!-- 黑白相間線段尺 (0 - 50px - 100px) -->
-                <rect x="0" y="14" width="50" height="10" fill="#0f172a" stroke="#0f172a" />
-                <rect x="50" y="14" width="50" height="10" fill="#ffffff" stroke="#0f172a" />
-                <text x="0" y="38" font-size="11" font-weight="700" fill="#334155">0</text>
-                <text x="50" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="#334155" id="demo-bar-mid">50m</text>
-                <text x="105" y="38" font-size="12" font-weight="900" fill="#be123c" id="demo-bar-max">100 公尺</text>
-              </g>
-            </svg>
-          </div>
+                <!-- 地標 1：學校（臺東市區）座標 (132, 185) -->
+                <g transform="translate(132, 185)">
+                  <circle cx="0" cy="0" r="10" fill="#ef4444" stroke="#ffffff" stroke-width="3" />
+                  <rect x="-42" y="14" width="84" height="24" rx="8" fill="#dc2626" />
+                  <text x="0" y="30" text-anchor="middle" font-size="12" font-weight="900" fill="#ffffff">🏫 學校起點</text>
+                </g>
 
-          <!-- 右側 1 欄：概念引導與通則歸納 -->
-          <div class="bg-gradient-to-b from-teal-50 to-sky-50 rounded-3xl border-2 border-teal-200 p-5 flex flex-col justify-between">
-            <div class="space-y-4">
-              <div class="flex items-center gap-2 text-teal-900 font-black text-lg">
-                <i class="fa-solid fa-magnifying-glass-chart text-teal-600"></i>
-                <span>師生共學觀察重點</span>
-              </div>
+                <!-- 地標 2：臺東森林公園 座標 (420, 185) -> 與學校水平距離剛好 288px = 8 cm -->
+                <g transform="translate(420, 185)">
+                  <circle cx="0" cy="0" r="10" fill="#16a34a" stroke="#ffffff" stroke-width="3" />
+                  <rect x="-46" y="14" width="92" height="24" rx="8" fill="#15803d" />
+                  <text x="0" y="30" text-anchor="middle" font-size="12" font-weight="900" fill="#ffffff">🌲 森林公園</text>
+                </g>
 
-              <div class="bg-white rounded-2xl p-4 shadow-sm border border-teal-100 space-y-2">
-                <p class="font-extrabold text-slate-800 text-sm sm:text-base">1. 觀察「學校操場」大小：</p>
-                <p class="text-slate-600 text-sm leading-relaxed">
-                  當比例尺從 <span class="font-bold text-teal-700">1 : 5,000</span> 變成 <span class="font-bold text-rose-600">1 : 100,000</span> 時，分母變大了 20 倍，學校操場在畫面上反而<span class="font-black text-rose-600 underline">縮小成一個小點</span>！
-                </p>
-              </div>
+                <!-- 地標 3：臺東火車站（左上延伸點，供進階探索：與學校距離 12 cm = 3 km） -->
+                <g transform="translate(132, 340)">
+                  <circle cx="0" cy="0" r="8" fill="#0284c7" stroke="#ffffff" stroke-width="2.5" />
+                  <rect x="-46" y="12" width="92" height="22" rx="7" fill="#0369a1" />
+                  <text x="0" y="27" text-anchor="middle" font-size="11" font-weight="900" fill="#ffffff">🚄 臺東火車站</text>
+                </g>
 
-              <div class="bg-white rounded-2xl p-4 shadow-sm border border-teal-100 space-y-2">
-                <p class="font-extrabold text-slate-800 text-sm sm:text-base">2. 觀察「可見範圍」變化：</p>
-                <p class="text-slate-600 text-sm leading-relaxed">
-                  比例尺分母越大，圖上 1 公分代表的實際距離越長，因此一張地圖能裝進的範圍就越廣（連太平洋、臺東火車站都看得到了）。
-                </p>
-              </div>
-            </div>
+                <!-- 左下角線段圖示比例尺（1 cm = 36 px 代表 250 公尺） -->
+                <g transform="translate(20, 355)">
+                  <rect x="-8" y="-12" width="175" height="58" rx="12" fill="rgba(255,255,255,0.95)" stroke="#0f766e" stroke-width="2" />
+                  <text x="0" y="4" font-size="11" font-weight="900" fill="#0f766e">圖示比例尺（1 格＝1 cm）</text>
+                  <rect x="0" y="13" width="36" height="9" fill="#0f172a" stroke="#0f172a" />
+                  <rect x="36" y="13" width="36" height="9" fill="#ffffff" stroke="#0f172a" />
+                  <rect x="72" y="13" width="36" height="9" fill="#0f172a" stroke="#0f172a" />
+                  <text x="0" y="36" text-anchor="middle" font-size="11" font-weight="800">0</text>
+                  <text x="36" y="36" text-anchor="middle" font-size="11" font-weight="900" fill="#be123c">250</text>
+                  <text x="72" y="36" text-anchor="middle" font-size="11" font-weight="800">500</text>
+                  <text x="118" y="36" font-size="11" font-weight="900" fill="#0f766e">750(公尺)</text>
+                </g>
+              </svg>
 
-            <div class="mt-4 bg-amber-100 border-2 border-amber-300 rounded-2xl p-3.5 text-amber-950 font-black text-sm sm:text-base text-center">
-              💡 口訣：「分母越大縮越多，圖形反而變越小！」
-            </div>
-          </div>
-        </div>
-
-        <div class="mt-5 flex justify-end">
-          <button onclick="switchTab('stage1')" class="bg-teal-600 hover:bg-teal-700 text-white font-black px-6 py-3 rounded-2xl shadow-md flex items-center gap-2 text-base transition">
-            <span>準備好了！進入關卡一實測</span>
-            <i class="fa-solid fa-arrow-right"></i>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         頁籤 1：【關卡一：數位直尺地圖實測（圖上 → 實際）】
-    ========================================================== -->
-    <section id="panel-stage1" class="hidden space-y-5">
-      <div class="bg-white rounded-3xl shadow-md border border-teal-100 p-4 sm:p-6">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-4">
-          <div>
-            <span class="inline-block bg-sky-100 text-sky-800 text-xs font-black px-3 py-1 rounded-full mb-1">關卡一｜圖上距離 $\rightarrow$ 實際距離</span>
-            <h2 class="text-xl sm:text-2xl font-black text-slate-800">臺東市區在地導覽圖實測（比例尺 1 : 25,000）</h2>
-          </div>
-
-          <!-- 數位直尺旋轉與歸位控制列 -->
-          <div class="flex flex-wrap items-center gap-2 bg-amber-50 border-2 border-amber-300 px-3.5 py-2 rounded-2xl">
-            <span class="text-xs sm:text-sm font-black text-amber-900 flex items-center gap-1">
-              <i class="fa-solid fa-ruler text-amber-600"></i> 直尺控制：
-            </span>
-            <button onclick="rotateRuler(-5)" class="px-2.5 py-1.5 bg-white hover:bg-amber-100 border border-amber-300 rounded-xl font-black text-xs sm:text-sm text-slate-700" title="逆時針轉 5 度">
-              <i class="fa-solid fa-rotate-left"></i> -5°
-            </button>
-            <input id="ruler-angle-slider" type="range" min="-180" max="180" value="0" oninput="setRulerAngle(this.value)" class="w-24 sm:w-32 accent-teal-600 cursor-pointer" />
-            <button onclick="rotateRuler(5)" class="px-2.5 py-1.5 bg-white hover:bg-amber-100 border border-amber-300 rounded-xl font-black text-xs sm:text-sm text-slate-700" title="順時針轉 5 度">
-              <i class="fa-solid fa-rotate-right"></i> +5°
-            </button>
-            <span id="ruler-angle-text" class="text-xs font-extrabold text-teal-800 w-10 text-center">0°</span>
-            <button onclick="resetRuler()" class="px-2.5 py-1.5 bg-teal-600 hover:bg-teal-700 text-white rounded-xl font-bold text-xs">
-              歸位
-            </button>
-          </div>
-        </div>
-
-        <p class="text-sm sm:text-base text-slate-600 mb-3 bg-teal-50/70 px-4 py-2.5 rounded-xl border border-teal-100">
-          <i class="fa-solid fa-hand-pointer text-teal-600 mr-1"></i>
-          <strong>操作提示：</strong>用手指或滑鼠<strong>按住數位直尺拖曳</strong>，將直尺最左端的 <span class="text-rose-600 font-black">紅色「0 cm」準心</span> 對準「我們的學校」中心紅點，再拖動上方旋轉拉桿對準目標地標！
-        </p>
-
-        <!-- 地圖與可拖曳數位直尺畫布容器（固定比例尺基準：1 cm = 40 SVG 單位） -->
-        <!--
-          座標精算設計（1 cm = 40 px）：
-          - 我們的學校：(120, 260)
-          - 臺東森林公園：(376, 68) -> dx = 256, dy = -192 -> 距離 = sqrt(256^2 + 192^2) = 320 px = 8.0 cm! (實際 8 * 250m = 2000m = 2 公里)
-          - 臺東火車站：(563.1, 83.2) -> 精準設定 dx = 480 * cos(-20°)=451.05, dy = 480 * sin(-20°)=-164.17 -> 距離 = 480 px = 12.0 cm! (實際 12 * 250m = 3000m = 3 公里)
-          - 鐵花村音樂聚落：(351.8, 322.1) -> 精準設定 dx = 240 * cos(15°)=231.82, dy = 240 * sin(15°)=62.12 -> 距離 = 240 px = 6.0 cm! (實際 6 * 250m = 1500m = 1.5 公里)
-        -->
-        <div id="map-playground" class="relative w-full overflow-x-auto bg-sky-50 rounded-3xl border-4 border-teal-300 shadow-inner select-none">
-          <div class="relative min-w-[760px] h-[420px] mx-auto" id="map-stage">
-            <!-- 臺東市區 SVG 地圖 -->
-            <svg id="taitung-map-svg" viewBox="0 0 760 420" class="w-full h-full">
-              <!-- 底色與水域 -->
-              <rect width="760" height="420" fill="#f0fdf4" />
-              <!-- 太平洋（右下側） -->
-              <path d="M 620 420 Q 650 260 760 180 L 760 420 Z" fill="#bae6fd" />
-              <text x="705" y="340" font-size="16" font-weight="900" fill="#0369a1" text-anchor="middle">太平洋</text>
-
-              <!-- 卑南溪（上方斜向） -->
-              <path d="M 180 0 Q 420 50 760 110" fill="none" stroke="#7dd3fc" stroke-width="28" stroke-linecap="round" />
-              <text x="640" y="75" font-size="14" font-weight="800" fill="#0284c7">卑南溪</text>
-
-              <!-- 活水湖（森林公園旁） -->
-              <ellipse cx="430" cy="95" rx="34" ry="12" transform="rotate(-15 430 95)" fill="#38bdf8" />
-              <text x="430" y="120" font-size="11" font-weight="700" fill="#0369a1" text-anchor="middle">活水湖</text>
-
-              <!-- 道路網 -->
-              <path d="M 40 310 L 352 322 L 580 240" fill="none" stroke="#e2e8f0" stroke-width="14" stroke-linecap="round" />
-              <path d="M 120 260 L 376 68 L 571 96" fill="none" stroke="#e2e8f0" stroke-width="12" stroke-linecap="round" />
-              <path d="M 120 260 L 571 96" fill="none" stroke="#cbd5e1" stroke-width="10" stroke-dasharray="8,6" />
-
-              <!-- 輔助測量虛線（淡色提示連線，方便對齊） -->
-              <line x1="120" y1="260" x2="376" y2="68" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="5,5" opacity="0.5" />
-              <line x1="120" y1="260" x2="571" y2="96" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="5,5" opacity="0.5" />
-              <line x1="120" y1="260" x2="352" y2="322" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5,5" opacity="0.5" />
-
-              <!-- 地標 1：我們的學校 (120, 260) -->
-              <g transform="translate(120, 260)">
-                <circle r="18" fill="#fecdd3" opacity="0.7" />
-                <circle r="7" fill="#e11d48" stroke="#ffffff" stroke-width="2.5" />
-                <rect x="-52" y="14" width="104" height="26" rx="8" fill="#be123c" />
-                <text x="0" y="31" text-anchor="middle" font-size="13" font-weight="900" fill="#ffffff">我們的學校</text>
-              </g>
-
-              <!-- 地標 2：臺東森林公園 (376, 68) -> 距離 8 cm -->
-              <g transform="translate(376, 68)">
-                <circle r="16" fill="#bbf7d0" opacity="0.8" />
-                <circle r="7" fill="#16a34a" stroke="#ffffff" stroke-width="2.5" />
-                <rect x="-58" y="-38" width="116" height="26" rx="8" fill="#15803d" />
-                <text x="0" y="-21" text-anchor="middle" font-size="13" font-weight="900" fill="#ffffff">臺東森林公園</text>
-              </g>
-
-              <!-- 地標 3：臺東火車站 (571, 96) -> 距離 12 cm -->
-              <g transform="translate(571, 96)">
-                <circle r="16" fill="#bae6fd" opacity="0.8" />
-                <circle r="7" fill="#0284c7" stroke="#ffffff" stroke-width="2.5" />
-                <rect x="-50" y="14" width="100" height="26" rx="8" fill="#0369a1" />
-                <text x="0" y="31" text-anchor="middle" font-size="13" font-weight="900" fill="#ffffff">臺東火車站</text>
-              </g>
-
-              <!-- 地標 4：鐵花村音樂聚落 (352, 322) -> 距離 6 cm -->
-              <g transform="translate(352, 322)">
-                <circle r="15" fill="#fde68a" opacity="0.8" />
-                <circle r="7" fill="#d97706" stroke="#ffffff" stroke-width="2.5" />
-                <rect x="-64" y="14" width="128" height="26" rx="8" fill="#b45309" />
-                <text x="0" y="31" text-anchor="middle" font-size="13" font-weight="900" fill="#ffffff">鐵花村音樂聚落</text>
-              </g>
-
-              <!-- 右下角圖例與線段比例尺（精準 1 cm = 40 px） -->
-              <g transform="translate(495, 345)">
-                <rect x="0" y="0" width="245" height="62" rx="12" fill="rgba(255,255,255,0.96)" stroke="#0d9488" stroke-width="2" />
-                <text x="12" y="18" font-size="12" font-weight="900" fill="#0f766e">比例尺 1 : 25,000（1 cm ＝ 250 m）</text>
-                <!-- 0 - 1cm(40px) - 2cm(80px) - 4cm(160px) -->
-                <rect x="14" y="26" width="40" height="9" fill="#0f172a" stroke="#0f172a" />
-                <rect x="54" y="26" width="40" height="9" fill="#ffffff" stroke="#0f172a" />
-                <rect x="94" y="26" width="80" height="9" fill="#0f172a" stroke="#0f172a" />
-                <text x="14" y="50" font-size="11" font-weight="700" fill="#334155" text-anchor="middle">0</text>
-                <text x="54" y="50" font-size="11" font-weight="700" fill="#334155" text-anchor="middle">250m</text>
-                <text x="94" y="50" font-size="11" font-weight="700" fill="#334155" text-anchor="middle">500m</text>
-                <text x="174" y="50" font-size="11" font-weight="900" fill="#be123c" text-anchor="middle">1000m (1km)</text>
-              </g>
-            </svg>
-
-            <!-- 可拖曳旋轉的半透明數位直尺 (0 ~ 15 cm，每 1 cm = 40 px，總寬 640 px) -->
-            <div
-              id="digital-ruler"
-              style="left: 60px; top: 330px; width: 640px; height: 56px;"
-              class="absolute bg-amber-200/80 backdrop-blur-[2px] border-2 border-amber-600 rounded-xl flex flex-col justify-between"
-            >
-              <!-- 0 cm 紅色旋轉準心標記 -->
-              <div class="absolute left-[14px] top-[22px] w-3 h-3 rounded-full bg-rose-600 border-2 border-white shadow pointer-events-none z-10"></div>
-              <!-- SVG 精細毫米刻度 -->
-              <svg id="ruler-ticks-svg" viewBox="0 0 640 56" class="w-full h-full pointer-events-none"></svg>
-            </div>
-          </div>
-        </div>
-
-        <!-- 關卡一：兩題階梯式填空任務 -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mt-6">
-          <!-- 題目 1：學校 -> 臺東森林公園 -->
-          <div class="bg-emerald-50/70 rounded-3xl border-2 border-emerald-200 p-5 space-y-4">
-            <div class="flex items-center justify-between">
-              <span class="bg-emerald-600 text-white text-xs font-black px-3 py-1 rounded-full">實測任務 1</span>
-              <span id="q1-status" class="text-xs font-black text-slate-400">尚未完成</span>
-            </div>
-            <h3 class="text-lg font-black text-slate-800">
-              路線一：「我們的學校」到「臺東森林公園」
-            </h3>
-
-            <div class="space-y-3 text-sm sm:text-base">
-              <div class="bg-white p-3.5 rounded-2xl border border-emerald-200 flex flex-wrap items-center gap-2">
-                <span class="font-extrabold text-emerald-800">步驟 1｜直尺量出圖上距離：</span>
-                <input id="q1-cm" type="number" step="0.1" placeholder="?" class="w-20 text-center font-black text-lg border-2 border-emerald-300 rounded-xl py-1 focus:outline-none focus:border-emerald-600" />
-                <span class="font-bold text-slate-700">公分 (cm)</span>
-              </div>
-
-              <div class="bg-white p-3.5 rounded-2xl border border-emerald-200 flex flex-wrap items-center gap-2">
-                <span class="font-extrabold text-emerald-800">步驟 2｜乘以比例尺後項：</span>
-                <span class="font-bold text-slate-600">圖上距離 × 25,000 ＝</span>
-                <input id="q1-actual-cm" type="number" placeholder="?" class="w-32 text-center font-black text-lg border-2 border-emerald-300 rounded-xl py-1 focus:outline-none focus:border-emerald-600" />
-                <span class="font-bold text-slate-700">公分 (cm)</span>
-              </div>
-
-              <div class="bg-white p-3.5 rounded-2xl border border-emerald-200 flex flex-wrap items-center gap-2">
-                <span class="font-extrabold text-emerald-800">步驟 3｜換算成公里（去 5 個 0）：</span>
-                <input id="q1-km" type="number" step="0.1" placeholder="?" class="w-24 text-center font-black text-lg border-2 border-emerald-300 rounded-xl py-1 focus:outline-none focus:border-emerald-600" />
-                <span class="font-bold text-slate-700">公里 (km)</span>
-              </div>
-            </div>
-
-            <div id="q1-feedback" class="hidden rounded-2xl p-3.5 text-sm font-bold"></div>
-
-            <button onclick="checkStage1Q1()" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-black rounded-2xl shadow transition text-base">
-              <i class="fa-solid fa-check-circle mr-1"></i> 送出檢查路線一
-            </button>
-          </div>
-
-          <!-- 題目 2：學校 -> 臺東火車站 -->
-          <div class="bg-sky-50/70 rounded-3xl border-2 border-sky-200 p-5 space-y-4">
-            <div class="flex items-center justify-between">
-              <span class="bg-sky-600 text-white text-xs font-black px-3 py-1 rounded-full">實測任務 2</span>
-              <span id="q2-status" class="text-xs font-black text-slate-400">尚未完成</span>
-            </div>
-            <h3 class="text-lg font-black text-slate-800">
-              路線二：「我們的學校」到「臺東火車站」
-            </h3>
-
-            <div class="space-y-3 text-sm sm:text-base">
-              <div class="bg-white p-3.5 rounded-2xl border border-sky-200 flex flex-wrap items-center gap-2">
-                <span class="font-extrabold text-sky-800">步驟 1｜直尺量出圖上距離：</span>
-                <input id="q2-cm" type="number" step="0.1" placeholder="?" class="w-20 text-center font-black text-lg border-2 border-sky-300 rounded-xl py-1 focus:outline-none focus:border-sky-600" />
-                <span class="font-bold text-slate-700">公分 (cm)</span>
-              </div>
-
-              <div class="bg-white p-3.5 rounded-2xl border border-sky-200 flex flex-wrap items-center gap-2">
-                <span class="font-extrabold text-sky-800">步驟 2｜乘以比例尺後項：</span>
-                <span class="font-bold text-slate-600">圖上距離 × 25,000 ＝</span>
-                <input id="q2-actual-cm" type="number" placeholder="?" class="w-32 text-center font-black text-lg border-2 border-sky-300 rounded-xl py-1 focus:outline-none focus:border-sky-600" />
-                <span class="font-bold text-slate-700">公分 (cm)</span>
-              </div>
-
-              <div class="bg-white p-3.5 rounded-2xl border border-sky-200 flex flex-wrap items-center gap-2">
-                <span class="font-extrabold text-sky-800">步驟 3｜換算成公里（去 5 個 0）：</span>
-                <input id="q2-km" type="number" step="0.1" placeholder="?" class="w-24 text-center font-black text-lg border-2 border-sky-300 rounded-xl py-1 focus:outline-none focus:border-sky-600" />
-                <span class="font-bold text-slate-700">公里 (km)</span>
-              </div>
-            </div>
-
-            <div id="q2-feedback" class="hidden rounded-2xl p-3.5 text-sm font-bold"></div>
-
-            <button onclick="checkStage1Q2()" class="w-full py-3 bg-sky-600 hover:bg-sky-700 active:scale-[0.99] text-white font-black rounded-2xl shadow transition text-base">
-              <i class="fa-solid fa-check-circle mr-1"></i> 送出檢查路線二
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         頁籤 2：【關卡二：逆推計算與小組手寫白板（實際 → 圖上）】
-    ========================================================== -->
-    <section id="panel-stage2" class="hidden space-y-5">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <!-- 左側 6 欄：階梯式填空鷹架題組 -->
-        <div class="lg:col-span-6 space-y-5">
-          <!-- 基礎任務 -->
-          <div class="bg-white rounded-3xl shadow-md border border-teal-100 p-5 space-y-4">
-            <div class="flex items-center justify-between">
-              <span class="bg-teal-600 text-white text-xs font-black px-3 py-1 rounded-full">關卡二｜基礎挑戰</span>
-              <span id="s2-q1-status" class="text-xs font-black text-slate-400">尚未完成</span>
-            </div>
-
-            <div class="bg-amber-50 border-l-4 border-amber-400 p-4 rounded-r-2xl">
-              <p class="font-black text-slate-800 text-base sm:text-lg leading-relaxed">
-                臺東縣政府規劃一條新的自行車道，實際全長為 <span class="text-rose-600 underline">1.5 公里</span>，若要印製在比例尺 <span class="text-teal-700 underline">1 : 30,000</span> 的旅遊導覽地圖上，這條車道在圖上應該畫幾公分？
-              </p>
-            </div>
-
-            <div class="space-y-3 text-sm sm:text-base">
-              <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 flex flex-wrap items-center gap-2">
-                <span class="font-black text-teal-800">步驟 1｜先統一單位（加 5 個 0）：</span>
-                <span class="font-bold">1.5 公里 ＝</span>
-                <input id="s2-q1-cm" type="number" placeholder="?" class="w-32 text-center font-black text-lg border-2 border-teal-300 rounded-xl py-1 bg-white focus:outline-none focus:border-teal-600" />
-                <span class="font-bold">公分</span>
-              </div>
-
-              <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 flex flex-wrap items-center gap-2">
-                <span class="font-black text-teal-800">步驟 2｜除以比例尺後項：</span>
-                <span class="font-bold">實際公分 ÷ 30,000 ＝</span>
-                <input id="s2-q1-ans" type="number" step="0.1" placeholder="?" class="w-24 text-center font-black text-lg border-2 border-teal-300 rounded-xl py-1 bg-white focus:outline-none focus:border-teal-600" />
-                <span class="font-bold">公分</span>
-              </div>
-            </div>
-
-            <div id="s2-q1-feedback" class="hidden rounded-2xl p-3.5 text-sm font-bold"></div>
-
-            <button onclick="checkStage2Q1()" class="w-full py-3 bg-teal-600 hover:bg-teal-700 text-white font-black rounded-2xl shadow transition text-base">
-              <i class="fa-solid fa-check mr-1"></i> 檢查基礎挑戰答案
-            </button>
-          </div>
-
-          <!-- 進階任務 -->
-          <div class="bg-white rounded-3xl shadow-md border border-sky-100 p-5 space-y-4">
-            <div class="flex items-center justify-between">
-              <span class="bg-sky-600 text-white text-xs font-black px-3 py-1 rounded-full">關卡二｜進階挑戰</span>
-              <span id="s2-q2-status" class="text-xs font-black text-slate-400">尚未完成</span>
-            </div>
-
-            <div class="bg-sky-50 border-l-4 border-sky-500 p-4 rounded-r-2xl">
-              <p class="font-black text-slate-800 text-base sm:text-lg leading-relaxed">
-                知本溫泉區到太麻里曙光園區的直線實際距離為 <span class="text-rose-600 underline">2.4 公里</span>，在比例尺 <span class="text-sky-700 underline">1 : 40,000</span> 的地圖上，圖上距離是多少公分？
-              </p>
-            </div>
-
-            <div class="space-y-3 text-sm sm:text-base">
-              <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 flex flex-wrap items-center gap-2">
-                <span class="font-black text-sky-800">步驟 1｜先統一單位：</span>
-                <span class="font-bold">2.4 公里 ＝</span>
-                <input id="s2-q2-cm" type="number" placeholder="?" class="w-32 text-center font-black text-lg border-2 border-sky-300 rounded-xl py-1 bg-white focus:outline-none focus:border-sky-600" />
-                <span class="font-bold">公分</span>
-              </div>
-
-              <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 flex flex-wrap items-center gap-2">
-                <span class="font-black text-sky-800">步驟 2｜計算圖上距離：</span>
-                <span class="font-bold">實際公分 ÷ 40,000 ＝</span>
-                <input id="s2-q2-ans" type="number" step="0.1" placeholder="?" class="w-24 text-center font-black text-lg border-2 border-sky-300 rounded-xl py-1 bg-white focus:outline-none focus:border-sky-600" />
-                <span class="font-bold">公分</span>
-              </div>
-            </div>
-
-            <div id="s2-q2-feedback" class="hidden rounded-2xl p-3.5 text-sm font-bold"></div>
-
-            <button onclick="checkStage2Q2()" class="w-full py-3 bg-sky-600 hover:bg-sky-700 text-white font-black rounded-2xl shadow transition text-base">
-              <i class="fa-solid fa-check mr-1"></i> 檢查進階挑戰答案
-            </button>
-          </div>
-        </div>
-
-        <!-- 右側 6 欄：小組手寫計算白板（支援全螢幕放大投影發表） -->
-        <div id="whiteboard-card" class="lg:col-span-6 bg-white rounded-3xl shadow-md border-2 border-teal-200 p-4 sm:p-5 flex flex-col justify-between">
-          <div>
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
-              <div class="flex items-center gap-2">
-                <div class="w-9 h-9 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center font-black">
-                  <i class="fa-solid fa-pen-nib"></i>
-                </div>
-                <div>
-                  <h3 class="font-black text-slate-800 text-base sm:text-lg">小組手寫算式白板</h3>
-                  <p class="text-xs text-slate-500">寫下橫式或直式過程，點擊「放大檢視」可上台發表！</p>
-                </div>
-              </div>
-
-              <!-- 放大檢視（全螢幕投影模式）按鈕 -->
-              <button
-                id="expand-board-btn"
-                onclick="toggleFullscreenBoard()"
-                class="bg-amber-400 hover:bg-amber-300 text-teal-950 font-black px-3.5 py-2 rounded-xl text-xs sm:text-sm shadow-sm flex items-center gap-1.5 transition"
+              <!-- 可拖曳與旋轉的 15 公分半透明數位直尺（1 cm = 36 px，總長 540 px + 兩端留白 40 px = 580 px） -->
+              <div
+                id="digital-ruler"
+                style="left: 25px; top: 55px; width: 560px; height: 54px;"
+                class="absolute z-20 rounded-xl bg-amber-200/75 backdrop-blur-[2px] border-2 border-amber-500 flex items-center"
               >
-                <i id="expand-board-icon" class="fa-solid fa-up-right-and-down-left-from-center"></i>
-                <span id="expand-board-text">放大檢視算式</span>
-              </button>
+                <svg id="ruler-svg" viewBox="0 0 560 54" class="w-full h-full pointer-events-none"></svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右側 5 欄：緊扣 P136～137 概念架構的三步驟鷹架引導 -->
+          <div class="lg:col-span-5 bg-[#fffdf9] rounded-3xl border-2 border-teal-200 p-5 space-y-4 shadow-sm">
+            <div class="flex items-center justify-between border-b border-teal-100 pb-2.5">
+              <h3 class="font-black text-teal-900 text-base sm:text-lg flex items-center gap-2">
+                <i class="fa-solid fa-list-check text-teal-600"></i>
+                <span>P136～137 舊經驗概念架構引導</span>
+              </h3>
+              <span id="stage0-badge" class="text-xs font-black text-slate-400">探究中</span>
             </div>
 
-            <!-- 畫筆工具列 -->
-            <div class="flex flex-wrap items-center justify-between gap-2 my-3 bg-slate-50 p-2.5 rounded-2xl border border-slate-200">
-              <div class="flex items-center gap-2">
-                <button onclick="setPenColor('#0f172a', this)" class="pen-tool-btn w-9 h-9 rounded-full bg-slate-900 ring-4 ring-teal-400 transition" title="黑色畫筆"></button>
-                <button onclick="setPenColor('#e11d48', this)" class="pen-tool-btn w-9 h-9 rounded-full bg-rose-600 opacity-80 hover:opacity-100 transition" title="紅色畫筆"></button>
-                <button onclick="setPenColor('#0284c7', this)" class="pen-tool-btn w-9 h-9 rounded-full bg-sky-600 opacity-80 hover:opacity-100 transition" title="藍色畫筆"></button>
-                <button onclick="setEraser(this)" class="pen-tool-btn px-3 h-9 rounded-xl bg-white border border-slate-300 text-slate-700 font-bold text-xs sm:text-sm flex items-center gap-1 hover:bg-slate-100" title="橡皮擦">
-                  <i class="fa-solid fa-eraser"></i> 橡皮擦
+            <!-- 步驟 ① 觀察圖示法 -->
+            <div class="bg-teal-50/70 rounded-2xl p-3.5 border border-teal-200 space-y-2 text-sm">
+              <div class="font-black text-teal-900">① 觀察圖示法（呼應 P137 第①小題）：</div>
+              <p class="font-bold text-slate-700 leading-relaxed">
+                圖示中的 1 格長 1 公分，表示實際長度是
+                <input id="s0-m" type="number" placeholder="?" class="font-math w-20 text-center font-black border-2 border-teal-400 rounded-lg py-0.5 bg-white mx-1" />
+                公尺，也就是
+                <input id="s0-cm" type="number" placeholder="?" class="font-math w-24 text-center font-black border-2 border-teal-400 rounded-lg py-0.5 bg-white mx-1" />
+                公分。
+              </p>
+            </div>
+
+            <!-- 步驟 ② 寫出比例尺三種表示法 -->
+            <div class="bg-sky-50/70 rounded-2xl p-3.5 border border-sky-200 space-y-2 text-sm">
+              <div class="font-black text-sky-900">② 寫出比例尺三種表示法（呼應 P137 第③④小題）：</div>
+              <div class="space-y-1.5 font-bold text-slate-700">
+                <p>
+                  • 這張地圖是
+                  <select id="s0-frac" class="font-math font-black border-2 border-sky-400 rounded-lg px-2 py-0.5 bg-white mx-1">
+                    <option value="">請選擇</option>
+                    <option value="1/250">1 / 250</option>
+                    <option value="1/2500">1 / 2500</option>
+                    <option value="1/25000">1 / 25000</option>
+                  </select>
+                  倍縮圖。
+                </p>
+                <p>
+                  • 用「比」表示是 <span class="font-math font-black">1 :</span>
+                  <input id="s0-ratio" type="number" placeholder="?" class="font-math w-24 text-center font-black border-2 border-sky-400 rounded-lg py-0.5 bg-white mx-1" />
+                  ；用「比值」表示是 <span class="font-math font-black">1 /</span>
+                  <input id="s0-val" type="number" placeholder="?" class="font-math w-24 text-center font-black border-2 border-sky-400 rounded-lg py-0.5 bg-white mx-1" />。
+                </p>
+              </div>
+            </div>
+
+            <!-- 步驟 ③ 量一量、算一算 -->
+            <div class="bg-amber-50/80 rounded-2xl p-3.5 border border-amber-200 space-y-2 text-sm">
+              <div class="font-black text-amber-950">③ 量一量、算一算（學校 ➔ 臺東森林公園）：</div>
+              <p class="font-bold text-slate-700 leading-relaxed">
+                用數位直尺量出圖上距離是
+                <input id="s0-dist-cm" type="number" step="0.5" placeholder="?" class="font-math w-16 text-center font-black border-2 border-amber-400 rounded-lg py-0.5 bg-white mx-1" />
+                公分，所以實際距離是
+                <input id="s0-dist-m" type="number" placeholder="?" class="font-math w-24 text-center font-black border-2 border-amber-400 rounded-lg py-0.5 bg-white mx-1" />
+                公尺，也就是
+                <input id="s0-dist-km" type="number" step="0.1" placeholder="?" class="font-math w-16 text-center font-black border-2 border-amber-400 rounded-lg py-0.5 bg-white mx-1" />
+                公里！
+              </p>
+            </div>
+
+            <!-- 驗證按鈕 -->
+            <button onclick="verifyStage0()" class="w-full py-3.5 bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700 text-white font-black rounded-2xl shadow-md text-sm sm:text-base transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-location-dot"></i>
+              <span>驗證與體驗 Google 地圖實測</span>
+            </button>
+
+            <!-- 驗證回饋與前往課本 P138 銜接按鈕 -->
+            <div id="stage0-feedback" class="hidden rounded-2xl p-3.5 text-xs sm:text-sm font-bold space-y-2.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         關卡一：【課本 P138 延伸挑戰｜列相等的比求實際長度（臺北 101 ＆ 東京晴空塔）】
+    ========================================================== -->
+    <section id="panel-stage1" class="hidden space-y-6">
+
+      <!-- 第一部分：課本 P138 例題 3 互動引導（臺北 101 縮圖） -->
+      <div class="bg-white rounded-3xl shadow-md border-2 border-teal-100 p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-4">
+          <div class="flex items-center gap-2">
+            <span class="bg-teal-700 text-white text-xs sm:text-sm font-black px-3 py-1 rounded-full">課本 P138 例題 3 互動引導</span>
+            <h2 class="text-lg sm:text-2xl font-black text-slate-800">臺灣最高的大樓「臺北 101」縮圖列式推算</h2>
+          </div>
+          <span class="font-math text-xs sm:text-sm font-extrabold text-teal-800 bg-teal-50 px-3 py-1.5 rounded-xl border border-teal-200">
+            比例尺 1 : 6000
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <!-- 左側 4 欄：臺北 101 向量建築插圖 -->
+          <div class="lg:col-span-4 bg-gradient-to-b from-sky-50 to-teal-50 rounded-3xl border-2 border-teal-200 p-4 flex flex-col items-center justify-center">
+            <svg viewBox="0 0 220 265" class="w-48 h-56">
+              <line x1="20" y1="225" x2="200" y2="225" stroke="#0f766e" stroke-width="3" />
+              <!-- 101 節節高升竹節塔身 -->
+              <rect x="82" y="185" width="56" height="40" fill="#0d9488" stroke="#115e59" stroke-width="2" />
+              <polygon points="85,185 135,185 140,162 80,162" fill="#14b8a6" stroke="#115e59" stroke-width="2" />
+              <polygon points="85,162 135,162 140,139 80,139" fill="#0d9488" stroke="#115e59" stroke-width="2" />
+              <polygon points="85,139 135,139 140,116 80,116" fill="#14b8a6" stroke="#115e59" stroke-width="2" />
+              <polygon points="85,116 135,116 140,93 80,93" fill="#0d9488" stroke="#115e59" stroke-width="2" />
+              <polygon points="85,93 135,93 140,70 80,70" fill="#14b8a6" stroke="#115e59" stroke-width="2" />
+              <rect x="96" y="52" width="28" height="18" fill="#0f766e" />
+              <line x1="110" y1="20" x2="110" y2="52" stroke="#0f766e" stroke-width="4" stroke-linecap="round" />
+
+              <!-- 高度標示 8.5 公分 -->
+              <line x1="158" y1="20" x2="158" y2="225" stroke="#e11d48" stroke-width="2" stroke-dasharray="4,3" />
+              <line x1="152" y1="20" x2="164" y2="20" stroke="#e11d48" stroke-width="2" />
+              <line x1="152" y1="225" x2="164" y2="225" stroke="#e11d48" stroke-width="2" />
+              <text x="172" y="118" font-size="14" font-weight="900" fill="#be123c">8.5</text>
+              <text x="172" y="136" font-size="13" font-weight="800" fill="#be123c">公分</text>
+
+              <!-- 寬度標示 1.6 公分 -->
+              <line x1="82" y1="238" x2="138" y2="238" stroke="#e11d48" stroke-width="2" />
+              <text x="110" y="255" text-anchor="middle" font-size="13" font-weight="900" fill="#be123c">1.6 公分</text>
+            </svg>
+          </div>
+
+          <!-- 右側 8 欄：跟著課本 P138 的列式架構填空 -->
+          <div class="lg:col-span-8 space-y-3.5 text-sm sm:text-base">
+            <p class="font-bold text-slate-700">
+              右圖是臺北 101 的縮圖，比例尺是 <span class="font-math font-black text-teal-700">1 : 6000</span>，量出縮圖上高 <span class="font-math font-black text-rose-600">8.5 公分</span>、寬 <span class="font-math font-black text-rose-600">1.6 公分</span>。請跟著課本列式填空：
+            </p>
+
+            <!-- 填空 1：求實際高度 -->
+            <div class="bg-slate-50 rounded-2xl p-4 border-2 border-slate-200 space-y-2">
+              <div class="font-black text-teal-800">① 用 □ 表示 101 實際的高（列相等的比）：</div>
+              <div class="flex flex-wrap items-center gap-2 font-bold text-slate-800">
+                <span class="font-math bg-white px-2.5 py-1 rounded-lg border font-black">1 : 6000 ＝ 8.5 : □</span>
+                <span>➔</span>
+                <span class="font-math">□ ＝ 6000 ×</span>
+                <input id="p138-101-mul" type="number" step="0.1" placeholder="?" class="font-math w-20 text-center font-black border-2 border-teal-400 rounded-lg py-1 bg-white" />
+                <span>＝</span>
+                <input id="p138-101-cm" type="number" placeholder="?" class="font-math w-24 text-center font-black border-2 border-teal-400 rounded-lg py-1 bg-white" />
+                <span>公分 ＝</span>
+                <input id="p138-101-m" type="number" placeholder="?" class="font-math w-20 text-center font-black border-2 border-teal-400 rounded-lg py-1 bg-white" />
+                <span>公尺</span>
+              </div>
+            </div>
+
+            <!-- 填空 2：P138 第④小題 轉化圖示比例尺 -->
+            <div class="bg-amber-50/80 rounded-2xl p-4 border-2 border-amber-200 space-y-2.5">
+              <div class="font-black text-amber-950">② 轉化圖示比例尺（課本 P138 第④小題）：</div>
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="font-bold text-slate-800">
+                  因為 <span class="font-math font-black">6000 公分 ＝</span>
+                  <input id="p138-101-unit" type="number" placeholder="?" class="font-math w-16 text-center font-black border-2 border-amber-400 rounded-lg py-0.5 bg-white mx-1" />
+                  公尺，請填入下方圖示刻度：
+                </div>
+
+                <!-- 互動刻度輸入與線段圖示 -->
+                <div class="bg-white px-3 py-2 rounded-2xl border border-amber-300">
+                  <svg viewBox="0 0 210 18" class="w-48 h-4">
+                    <rect x="15" y="4" width="55" height="9" fill="#0f172a" stroke="#0f172a" />
+                    <rect x="70" y="4" width="55" height="9" fill="#ffffff" stroke="#0f172a" />
+                    <rect x="125" y="4" width="55" height="9" fill="#0f172a" stroke="#0f172a" />
+                  </svg>
+                  <div class="flex items-center gap-1.5 mt-1 font-math text-xs font-black">
+                    <span class="w-8 text-center">0</span>
+                    <input id="p138-bar-1" type="number" placeholder="?" class="w-12 text-center border border-amber-400 rounded py-0.5" />
+                    <input id="p138-bar-2" type="number" placeholder="?" class="w-12 text-center border border-amber-400 rounded py-0.5" />
+                    <input id="p138-bar-3" type="number" placeholder="?" class="w-12 text-center border border-amber-400 rounded py-0.5" />
+                    <span class="text-teal-800">(公尺)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <button onclick="checkTaipei101()" class="px-6 py-2.5 bg-teal-600 hover:bg-teal-700 text-white font-black rounded-xl shadow text-sm sm:text-base transition">
+                <i class="fa-solid fa-check mr-1.5"></i>檢查臺北 101 練習
+              </button>
+              <div id="p138-101-fb" class="hidden text-xs sm:text-sm font-black"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 第二部分：P138 做做看① 實戰練功＋「三層自動錯題鷹架系統」（東京晴空塔模型） -->
+      <div class="bg-white rounded-3xl shadow-md border-2 border-amber-300 p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="bg-amber-500 text-white text-xs sm:text-sm font-black px-3 py-1 rounded-full">P138 做做看 ① 實戰練功｜三層自動錯題鷹架</span>
+            <h3 class="text-lg sm:text-xl font-black text-slate-800">東京晴空塔模型實際高度計算</h3>
+          </div>
+          <span id="skytree-status" class="text-xs font-black text-slate-400">尚未完成</span>
+        </div>
+
+        <div class="bg-amber-50/70 p-4 rounded-2xl border border-amber-200">
+          <p class="font-black text-slate-800 text-base sm:text-lg leading-relaxed">
+            羽彤買了東京晴空塔模型，比例尺 <span class="font-math text-rose-600 underline">1 : 2400</span>，高 <span class="font-math text-rose-600 underline">26.5 公分</span>，它的<strong>實際高度</strong>大約是多少公尺？
+          </p>
+        </div>
+
+        <!-- 列相等的比輸入框 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm sm:text-base">
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 flex flex-wrap items-center gap-2">
+            <span class="font-black text-teal-800">列式（相等的比）：</span>
+            <span class="font-math font-black text-slate-800 bg-white px-2.5 py-1 rounded-lg border">1 : 2400 ＝ 26.5 : □</span>
+          </div>
+
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 flex flex-wrap items-center gap-2">
+            <span class="font-black text-teal-800">實際高度 ＝</span>
+            <input id="skytree-actual-m" type="number" step="0.1" placeholder="請輸入公尺" class="font-math w-36 text-center font-black text-lg border-2 border-teal-500 rounded-xl py-1.5 bg-white focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            <span class="font-black text-slate-800">公尺</span>
+          </div>
+        </div>
+
+        <button onclick="checkSkytreeAnswer()" class="w-full py-3.5 bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 active:scale-[0.99] text-white font-black rounded-2xl shadow-md text-base sm:text-lg transition">
+          <i class="fa-solid fa-paper-plane mr-1.5"></i> 送出答案（系統精準診斷錯誤類型）
+        </button>
+
+        <!-- 三層錯題自動鷹架動態彈出區 -->
+        <div id="skytree-scaffold-container" class="hidden space-y-4">
+          <div id="skytree-scaffold-msg" class="scaffold-box rounded-2xl p-4 border-2 text-sm sm:text-base font-bold"></div>
+
+          <!-- 第 2、3 層鷹架（連續答錯 2 次自動展開）：視覺比例倍數圖解卡 ＋ 小組手寫直式計算白板 -->
+          <div id="skytree-tier3-panel" class="hidden scaffold-box grid grid-cols-1 lg:grid-cols-12 gap-4 bg-amber-50 rounded-3xl border-2 border-amber-300 p-4">
+            <!-- 左側 6 欄：視覺比例倍數圖解卡 -->
+            <div class="lg:col-span-6 bg-white rounded-2xl p-4 border border-amber-200 flex flex-col justify-between space-y-2">
+              <div class="flex items-center gap-2 text-amber-900 font-black text-sm sm:text-base">
+                <i class="fa-solid fa-diagram-project text-amber-600"></i>
+                <span>第 2 層鷹架｜視覺比例倍數圖解卡</span>
+              </div>
+              <svg viewBox="0 0 460 155" class="w-full h-40">
+                <text x="8" y="25" font-size="13" font-weight="900" fill="#0f766e">① 模型縮圖（圖上）：</text>
+                <rect x="148" y="8" width="38" height="24" rx="5" fill="#5eead4" stroke="#0d9488" stroke-width="2" />
+                <text x="167" y="24" text-anchor="middle" font-size="11" font-weight="900" fill="#115e59">1 cm</text>
+                <text x="198" y="24" font-size="13" font-weight="900" fill="#be123c">× 26.5 倍 ➔ 共 26.5 公分</text>
+
+                <line x1="167" y1="36" x2="167" y2="62" stroke="#f59e0b" stroke-width="3" />
+                <polygon points="161,58 173,58 167,67" fill="#f59e0b" />
+                <text x="180" y="54" font-size="12" font-weight="900" fill="#b45309">比例尺 1 : 2400（放大 2400 倍變實際！）</text>
+
+                <text x="8" y="88" font-size="13" font-weight="900" fill="#0369a1">② 晴空塔實際高度：</text>
+                <rect x="148" y="70" width="300" height="26" rx="6" fill="#bae6fd" stroke="#0284c7" stroke-width="2" />
+                <text x="298" y="88" text-anchor="middle" font-size="13" font-weight="900" fill="#0c4a6e">2400 × 26.5 ＝ 63,600（公分）</text>
+
+                <text x="8" y="132" font-size="13" font-weight="900" fill="#be123c">③ 換算成公尺：</text>
+                <rect x="148" y="114" width="300" height="26" rx="6" fill="#fecdd3" stroke="#e11d48" stroke-width="2" />
+                <text x="298" y="132" text-anchor="middle" font-size="13" font-weight="900" fill="#881337">63,600 公分（去掉 2 個 0）＝ 636 公尺</text>
+              </svg>
+            </div>
+
+            <!-- 右側 6 欄：第 3 層鷹架 小組手寫直式計算白板（可全螢幕放大投影） -->
+            <div id="skytree-wb-card" class="lg:col-span-6 bg-white rounded-2xl p-4 border border-amber-200 flex flex-col justify-between space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-teal-900 font-black text-sm sm:text-base">
+                  <i class="fa-solid fa-pen-nib text-teal-600 mr-1"></i>第 3 層鷹架｜小組手寫直式計算白板
+                </span>
+                <button onclick="toggleFullscreenBoard('skytree-wb-card', 'skytree-wb-canvas', 'skytree-wb-wrap')" class="bg-amber-400 hover:bg-amber-300 text-teal-950 font-black px-2.5 py-1 rounded-lg text-xs shadow-sm">
+                  <i class="fa-solid fa-expand mr-1"></i>全螢幕放大投影
                 </button>
               </div>
 
-              <button onclick="clearWhiteboard()" class="px-3 h-9 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold text-xs sm:text-sm flex items-center gap-1">
-                <i class="fa-solid fa-trash-can"></i> 全部清除
-              </button>
-            </div>
-          </div>
+              <!-- 畫筆顏色、橡皮擦、清除工具列 -->
+              <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 p-2 rounded-xl border border-slate-200">
+                <div class="flex items-center gap-1.5">
+                  <button onclick="setPenColor('#0f172a', this)" class="pen-tool-btn w-7 h-7 rounded-full bg-slate-900 ring-4 ring-teal-400"></button>
+                  <button onclick="setPenColor('#e11d48', this)" class="pen-tool-btn w-7 h-7 rounded-full bg-rose-600"></button>
+                  <button onclick="setPenColor('#0284c7', this)" class="pen-tool-btn w-7 h-7 rounded-full bg-sky-600"></button>
+                  <button onclick="setEraser(this)" class="pen-tool-btn px-2 h-7 rounded-lg bg-white border border-slate-300 text-slate-700 font-bold text-xs">
+                    <i class="fa-solid fa-eraser"></i> 橡皮擦
+                  </button>
+                </div>
+                <button onclick="clearCanvas('skytree-wb-canvas')" class="px-2.5 h-7 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold text-xs">
+                  <i class="fa-solid fa-trash-can"></i> 清除
+                </button>
+              </div>
 
-          <!-- HTML5 Canvas 手寫區 -->
-          <div id="canvas-wrapper" class="relative flex-1 min-h-[340px] bg-white rounded-2xl border-2 border-dashed border-teal-300 overflow-hidden">
-            <!-- 方格底紋背景提示 -->
-            <div class="absolute inset-0 pointer-events-none opacity-25" style="background-image: linear-gradient(#0d9488 1px, transparent 1px), linear-gradient(90deg, #0d9488 1px, transparent 1px); background-size: 28px 28px;"></div>
-            <canvas id="whiteboard-canvas" class="relative z-10 w-full h-full block"></canvas>
+              <div id="skytree-wb-wrap" class="relative flex-1 min-h-[150px] border-2 border-dashed border-teal-300 rounded-xl overflow-hidden bg-slate-50/40">
+                <div class="absolute inset-0 pointer-events-none opacity-20" style="background-image: linear-gradient(#0d9488 1px, transparent 1px), linear-gradient(90deg, #0d9488 1px, transparent 1px); background-size: 22px 22px;"></div>
+                <canvas id="skytree-wb-canvas" class="wb-canvas relative z-10 w-full h-full block"></canvas>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         頁籤 3：【關卡三：迷思概念快問快答（即時診斷）】
+         關卡二：【課本 P139 例題 4｜澎湖跨海大橋雙地圖比較 ＆ 動態比例尺模擬器】
     ========================================================== -->
-    <section id="panel-stage3" class="hidden space-y-5">
-      <div class="bg-white rounded-3xl shadow-md border border-teal-100 p-4 sm:p-6">
-        <div class="border-b border-slate-100 pb-4 mb-5">
-          <span class="inline-block bg-amber-100 text-amber-900 text-xs font-black px-3 py-1 rounded-full mb-1">關卡三｜學習成效即時診斷</span>
-          <h2 class="text-xl sm:text-2xl font-black text-slate-800">迷思概念快問快答（共 3 題）</h2>
-          <p class="text-sm sm:text-base text-slate-600 mt-1">請仔細審題並點選最適合的答案，送出後將立即生成你的「比例尺學習診斷報告」！</p>
+    <section id="panel-stage2" class="hidden space-y-6">
+
+      <!-- 上半部：課本 P139 例題 4 澎湖跨海大橋雙地圖並列比較 -->
+      <div class="bg-white rounded-3xl shadow-md border-2 border-teal-100 p-4 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <span class="bg-teal-700 text-white text-xs font-black px-3 py-1 rounded-full">課本 P139 例題 4</span>
+            <h2 class="text-lg sm:text-2xl font-black text-slate-800 mt-1">澎湖跨海大橋的兩張地圖比較（甲圖 vs. 乙圖）</h2>
+          </div>
+          <span id="stage2-bridge-badge" class="text-xs font-black text-slate-400">尚未完成填空</span>
         </div>
 
-        <div class="space-y-5" id="quiz-container">
-          <!-- 第 1 題 -->
-          <div class="bg-slate-50 rounded-3xl p-5 border-2 border-slate-200 space-y-3" data-qindex="0">
-            <div class="flex items-center gap-2">
-              <span class="w-7 h-7 rounded-full bg-teal-600 text-white font-black text-sm flex items-center justify-center">1</span>
-              <span class="text-xs font-extrabold text-teal-700 bg-teal-100 px-2.5 py-0.5 rounded-full">指標：比例尺大小概念</span>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- 甲地圖（1 : 50000） -->
+          <div class="bg-sky-50/70 rounded-2xl border-2 border-teal-300 p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="bg-teal-700 text-white font-black px-3 py-1 rounded-xl text-sm">甲地圖</span>
+              <span class="font-math font-black text-teal-800 text-sm sm:text-base">比例尺 1 : 50000</span>
             </div>
-            <p class="font-black text-slate-800 text-base sm:text-lg">
-              同一座學校操場，分別畫在比例尺 <code class="bg-white px-2 py-0.5 rounded border text-teal-700">1 : 500</code> 和 <code class="bg-white px-2 py-0.5 rounded border text-teal-700">1 : 5000</code> 的地圖上，哪一張地圖畫出來的操場比較大？
+            <svg viewBox="0 0 320 135" class="w-full h-32 bg-sky-200 rounded-xl border border-teal-200">
+              <path d="M 210 0 Q 270 20 295 85 L 220 95 Q 205 55 210 0 Z" fill="#86efac" stroke="#16a34a" stroke-width="2" />
+              <path d="M 20 80 Q 75 65 110 95 L 85 135 L 15 135 Z" fill="#86efac" stroke="#16a34a" stroke-width="2" />
+              <!-- 甲圖橋長 5 公分（畫得較長） -->
+              <line x1="95" y1="88" x2="225" y2="38" stroke="#f59e0b" stroke-width="8" stroke-linecap="round" />
+              <line x1="95" y1="88" x2="225" y2="38" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="6,5" />
+              <text x="155" y="55" text-anchor="middle" font-size="12" font-weight="900" fill="#92400e">跨海大橋（5 公分）</text>
+              <!-- 圖示比例尺 -->
+              <g transform="translate(200, 108)">
+                <rect x="0" y="0" width="32" height="6" fill="#0f172a" />
+                <text x="0" y="18" font-size="10" font-weight="800">0</text>
+                <text x="32" y="18" font-size="10" font-weight="800">1(公里)</text>
+              </g>
+            </svg>
+            <p class="text-xs sm:text-sm font-bold text-slate-700">
+              • 甲圖上的跨海大橋長 <span class="font-math font-black text-rose-600">5 公分</span>，實際長度是：
+              <span class="font-math">50000 × 5 ＝</span>
+              <input id="bridge-actual-cm" type="number" placeholder="?" class="font-math w-24 text-center font-black border-2 border-teal-400 rounded-lg py-0.5 bg-white" />
+              公分 ＝
+              <input id="bridge-actual-km" type="number" step="0.1" placeholder="?" class="font-math w-16 text-center font-black border-2 border-teal-400 rounded-lg py-0.5 bg-white" />
+              公里。
             </p>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
-              <label class="quiz-option cursor-pointer flex items-center gap-3 bg-white p-3.5 rounded-2xl border-2 border-slate-200 hover:border-teal-400 font-bold">
-                <input type="radio" name="quiz0" value="A" class="w-5 h-5 accent-teal-600" />
-                <span>(A) 1 : 500 的地圖</span>
-              </label>
-              <label class="quiz-option cursor-pointer flex items-center gap-3 bg-white p-3.5 rounded-2xl border-2 border-slate-200 hover:border-teal-400 font-bold">
-                <input type="radio" name="quiz0" value="B" class="w-5 h-5 accent-teal-600" />
-                <span>(B) 1 : 5000 的地圖</span>
-              </label>
-              <label class="quiz-option cursor-pointer flex items-center gap-3 bg-white p-3.5 rounded-2xl border-2 border-slate-200 hover:border-teal-400 font-bold">
-                <input type="radio" name="quiz0" value="C" class="w-5 h-5 accent-teal-600" />
-                <span>(C) 兩張畫出來一樣大</span>
-              </label>
-            </div>
-            <div id="quiz-exp-0" class="hidden text-sm font-bold p-3.5 rounded-2xl"></div>
           </div>
 
-          <!-- 第 2 題 -->
-          <div class="bg-slate-50 rounded-3xl p-5 border-2 border-slate-200 space-y-3" data-qindex="1">
-            <div class="flex items-center gap-2">
-              <span class="w-7 h-7 rounded-full bg-sky-600 text-white font-black text-sm flex items-center justify-center">2</span>
-              <span class="text-xs font-extrabold text-sky-700 bg-sky-100 px-2.5 py-0.5 rounded-full">指標：單位換算準確度</span>
+          <!-- 乙地圖（1 : 250000） -->
+          <div class="bg-amber-50/60 rounded-2xl border-2 border-amber-300 p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="bg-amber-600 text-white font-black px-3 py-1 rounded-xl text-sm">乙地圖</span>
+              <span class="font-math font-black text-amber-900 text-sm sm:text-base">比例尺 1 : 250000</span>
             </div>
-            <p class="font-black text-slate-800 text-base sm:text-lg">
-              在比例尺 <code class="bg-white px-2 py-0.5 rounded border text-sky-700">1 : 20000</code> 的地圖上，量出兩地距離是 <strong>3 公分</strong>，這代表實際距離是幾公里？
+            <svg viewBox="0 0 320 135" class="w-full h-32 bg-sky-200 rounded-xl border border-amber-200">
+              <path d="M 195 10 Q 250 15 275 65 Q 285 110 235 125 Q 190 120 195 75 Z" fill="#86efac" stroke="#16a34a" stroke-width="2" />
+              <path d="M 95 72 Q 130 65 145 85 Q 140 120 105 128 Q 80 115 95 72 Z" fill="#86efac" stroke="#16a34a" stroke-width="2" />
+              <!-- 乙圖橋長 1 公分（縮小為 1/5） -->
+              <line x1="142" y1="80" x2="195" y2="60" stroke="#f59e0b" stroke-width="6" stroke-linecap="round" />
+              <text x="165" y="48" text-anchor="middle" font-size="12" font-weight="900" fill="#92400e">跨海大橋（1 公分）</text>
+              <!-- 圖示比例尺 -->
+              <g transform="translate(200, 108)">
+                <rect x="0" y="0" width="32" height="6" fill="#0f172a" />
+                <text x="0" y="18" font-size="10" font-weight="800">0</text>
+                <text x="32" y="18" font-size="10" font-weight="800">5(公里)</text>
+              </g>
+            </svg>
+            <p class="text-xs sm:text-sm font-bold text-slate-700">
+              • 同一座橋，在乙地圖上只畫了
+              <input id="bridge-yi-cm" type="number" placeholder="?" class="font-math w-16 text-center font-black border-2 border-amber-400 rounded-lg py-0.5 bg-white" />
+              公分！因為乙圖比例尺分母較大，看到的範圍
+              <select id="bridge-yi-scope" class="font-black border-2 border-amber-400 rounded-lg px-2 py-0.5 bg-white">
+                <option value="">請選擇</option>
+                <option value="large">較大、較簡略</option>
+                <option value="small">較小、較詳細</option>
+              </select>。
             </p>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
-              <label class="quiz-option cursor-pointer flex items-center gap-3 bg-white p-3.5 rounded-2xl border-2 border-slate-200 hover:border-sky-400 font-bold">
-                <input type="radio" name="quiz1" value="A" class="w-5 h-5 accent-sky-600" />
-                <span>(A) 60 公里</span>
-              </label>
-              <label class="quiz-option cursor-pointer flex items-center gap-3 bg-white p-3.5 rounded-2xl border-2 border-slate-200 hover:border-sky-400 font-bold">
-                <input type="radio" name="quiz1" value="B" class="w-5 h-5 accent-sky-600" />
-                <span>(B) 6 公里</span>
-              </label>
-              <label class="quiz-option cursor-pointer flex items-center gap-3 bg-white p-3.5 rounded-2xl border-2 border-slate-200 hover:border-sky-400 font-bold">
-                <input type="radio" name="quiz1" value="C" class="w-5 h-5 accent-sky-600" />
-                <span>(C) 0.6 公里</span>
-              </label>
-            </div>
-            <div id="quiz-exp-1" class="hidden text-sm font-bold p-3.5 rounded-2xl"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <button onclick="checkPenghuBridge()" class="px-6 py-2.5 bg-teal-600 hover:bg-teal-700 text-white font-black rounded-xl shadow text-sm sm:text-base transition">
+            <i class="fa-solid fa-check mr-1.5"></i>檢查跨海大橋比較
+          </button>
+          <div id="bridge-fb" class="hidden text-xs sm:text-sm font-black"></div>
+        </div>
+      </div>
+
+      <!-- 下半部：教師大屏＆學生平板互動「動態比例尺模擬器」（1:200 / 1:400 / 1:800 / 1:50000） -->
+      <div class="bg-white rounded-3xl shadow-md border-2 border-sky-200 p-4 sm:p-6 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+          <div>
+            <span class="bg-sky-600 text-white text-xs font-black px-3 py-1 rounded-full">大屏＆平板互動模擬器</span>
+            <h3 class="text-lg sm:text-2xl font-black text-slate-800 mt-1">學校操場跑道與周邊建築「動態比例尺縮放模擬器」</h3>
+            <p class="text-xs sm:text-sm text-slate-600 font-bold">點擊下方四種比例尺按鈕，觀察中央操場大小、涵蓋實際範圍與地圖詳細程度的即時變化！</p>
           </div>
 
-          <!-- 第 3 題 -->
-          <div class="bg-slate-50 rounded-3xl p-5 border-2 border-slate-200 space-y-3" data-qindex="2">
-            <div class="flex items-center gap-2">
-              <span class="w-7 h-7 rounded-full bg-amber-500 text-white font-black text-sm flex items-center justify-center">3</span>
-              <span class="text-xs font-extrabold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full">指標：圖示與比值轉換</span>
+          <!-- 四個指定比例尺切換按鈕 -->
+          <div class="flex flex-wrap gap-2">
+            <button onclick="setPlaygroundScale(200)" data-ps="200" class="ps-btn px-3.5 py-2.5 rounded-xl font-math font-black text-xs sm:text-sm border-2 border-slate-300 bg-white text-slate-700 transition">1 : 200（超詳細）</button>
+            <button onclick="setPlaygroundScale(400)" data-ps="400" class="ps-btn px-3.5 py-2.5 rounded-xl font-math font-black text-xs sm:text-sm border-2 border-teal-600 bg-teal-600 text-white shadow transition">1 : 400（動動腦基準）</button>
+            <button onclick="setPlaygroundScale(800)" data-ps="800" class="ps-btn px-3.5 py-2.5 rounded-xl font-math font-black text-xs sm:text-sm border-2 border-slate-300 bg-white text-slate-700 transition">1 : 800（較大範圍）</button>
+            <button onclick="setPlaygroundScale(50000)" data-ps="50000" class="ps-btn px-3.5 py-2.5 rounded-xl font-math font-black text-xs sm:text-sm border-2 border-slate-300 bg-white text-slate-700 transition">1 : 50000（全區概覽）</button>
+          </div>
+        </div>
+
+        <!-- 中央動態視窗：學校操場跑道與周邊建築等比例縮放 -->
+        <div class="relative w-full h-[330px] sm:h-[380px] bg-emerald-50 rounded-3xl border-4 border-sky-300 overflow-hidden shadow-inner">
+          <svg viewBox="0 0 640 360" class="w-full h-full">
+            <!-- 背景格線 -->
+            <defs>
+              <pattern id="sim-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+                <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#cbd5e1" stroke-width="1" />
+              </pattern>
+            </defs>
+            <rect width="640" height="360" fill="url(#sim-grid)" />
+
+            <!-- 可縮放的群組（以中心 320, 180 為基準縮放） -->
+            <g id="playground-zoom-group" transform="translate(320, 180) scale(1) translate(-320, -180)" style="transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);">
+              <!-- 全區概覽外圈地標（1:50000 縮小時才看得到整個臺東市區與太平洋） -->
+              <rect x="-1200" y="-800" width="3040" height="1960" fill="#f8fafc" opacity="0.7" />
+              <path d="M 1100 -800 L 1840 -800 L 1840 1160 L 1050 1160 Z" fill="#bae6fd" />
+              <text x="1350" y="180" font-size="90" font-weight="900" fill="#0369a1">太平洋</text>
+              <circle cx="-450" cy="-220" r="140" fill="#86efac" stroke="#16a34a" stroke-width="12" />
+              <text x="-450" y="-210" text-anchor="middle" font-size="65" font-weight="900" fill="#14532d">臺東森林公園</text>
+              <rect x="-520" y="420" width="260" height="140" rx="24" fill="#fed7aa" stroke="#ea580c" stroke-width="10" />
+              <text x="-390" y="505" text-anchor="middle" font-size="55" font-weight="900" fill="#9a3412">臺東火車站</text>
+
+              <!-- 社區街區與周邊建築（1:800 時看得到周邊商店、圖書館與馬路） -->
+              <line x1="-600" y1="315" x2="1240" y2="315" stroke="#94a3b8" stroke-width="28" />
+              <text x="320" y="322" text-anchor="middle" font-size="16" font-weight="900" fill="#ffffff">中華路一段</text>
+              <rect x="495" y="70" width="110" height="80" rx="12" fill="#fde68a" stroke="#d97706" stroke-width="3" />
+              <text x="550" y="115" text-anchor="middle" font-size="15" font-weight="900" fill="#92400e">社區圖書館</text>
+              <rect x="35" y="70" width="110" height="80" rx="12" fill="#bae6fd" stroke="#0284c7" stroke-width="3" />
+              <text x="90" y="115" text-anchor="middle" font-size="15" font-weight="900" fill="#0369a1">便利商店</text>
+
+              <!-- 核心校園圍牆與校舍（1:400 與 1:200 時清晰可見） -->
+              <rect x="165" y="55" width="310" height="235" rx="20" fill="#dcfce7" stroke="#16a34a" stroke-width="4" />
+              <!-- 教學大樓 -->
+              <rect x="190" y="70" width="260" height="45" rx="8" fill="#f97316" />
+              <text x="320" y="97" text-anchor="middle" font-size="15" font-weight="900" fill="#ffffff">仁愛教學大樓（教室、圖書室）</text>
+
+              <!-- 學校操場跑道（實際長 100 公尺 = 10,000 公分） -->
+              <rect x="200" y="130" width="240" height="135" rx="67" fill="#fb7185" stroke="#e11d48" stroke-width="4" />
+              <rect x="222" y="148" width="196" height="99" rx="49" fill="#4ade80" stroke="#ffffff" stroke-width="2.5" />
+              <!-- 1:200 放大時連跑道分道線與指令台都看得一清二楚 -->
+              <rect x="211" y="139" width="218" height="117" rx="58" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5,4" />
+              <text x="320" y="195" text-anchor="middle" font-size="16" font-weight="900" fill="#064e3b">學校操場（實際長 100m）</text>
+              <text x="320" y="215" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">6 線道標準跑道・中央草皮</text>
+            </g>
+
+            <!-- 左上角比例尺徽章 -->
+            <g transform="translate(16, 16)">
+              <rect width="190" height="54" rx="14" fill="rgba(255,255,255,0.95)" stroke="#0284c7" stroke-width="2" />
+              <text x="14" y="21" font-size="11" font-weight="800" fill="#64748b">目前模擬地圖比例尺</text>
+              <text x="14" y="43" font-size="18" font-weight="900" fill="#0369a1" id="ps-badge-text">1 : 400</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- 下方動態數據面板（即時更新操場長度、涵蓋實際範圍、地圖詳細/簡略程度） -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="bg-teal-50 rounded-2xl p-4 border-2 border-teal-200">
+            <div class="text-xs font-extrabold text-teal-700">① 圖上操場長度（實際 100 m）</div>
+            <div id="ps-stat-length" class="font-math text-xl sm:text-2xl font-black text-teal-950 mt-1">25 公分</div>
+            <p class="text-xs text-slate-600 mt-1">10,000 公分 ÷ 比例尺分母</p>
+          </div>
+
+          <div class="bg-sky-50 rounded-2xl p-4 border-2 border-sky-200">
+            <div class="text-xs font-extrabold text-sky-700">② 地圖涵蓋實際範圍大小</div>
+            <div id="ps-stat-scope" class="text-lg sm:text-xl font-black text-sky-950 mt-1">整座校園與校門口馬路</div>
+            <p class="text-xs text-slate-600 mt-1">分母越大，能裝進畫面裡的範圍越廣</p>
+          </div>
+
+          <div class="bg-amber-50 rounded-2xl p-4 border-2 border-amber-200">
+            <div class="text-xs font-extrabold text-amber-800">③ 地圖詳細 / 簡略程度標籤</div>
+            <div id="ps-stat-detail" class="text-lg sm:text-xl font-black text-rose-600 mt-1">中等詳細（看得見校舍與跑道）</div>
+            <p class="text-xs text-slate-600 mt-1">分母越小越詳細；分母越大越簡略</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         關卡三：【課本 P139 動動腦 ＆ 迷思診斷測驗（含錯題蘇格拉底引導＋同型類題即時補救）】
+    ========================================================== -->
+    <section id="panel-stage3" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl shadow-md border-2 border-teal-100 p-4 sm:p-6">
+        <div class="border-b border-slate-100 pb-4 mb-5">
+          <span class="inline-block bg-amber-100 text-amber-900 text-xs font-black px-3 py-1 rounded-full mb-1">課本 P139 動動腦 ＆ 迷思診斷測驗</span>
+          <h2 class="text-xl sm:text-2xl font-black text-slate-800">即時迷思診斷與同型類題補救系統</h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-1">完成以下 3 題，若有答錯，系統會立刻展開「蘇格拉底式引導提問」＋「習作 P105 同型類題」，答對類題即可補滿能力值！</p>
+        </div>
+
+        <div class="space-y-6">
+          <!-- 第 1 題：改編自課本 P139 動動腦（手機查詢 1:400 調整為範圍較小較詳細） -->
+          <div class="bg-slate-50 rounded-3xl p-5 border-2 border-slate-200 space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-full bg-teal-600 text-white font-black text-sm flex items-center justify-center">1</span>
+                <span class="text-xs font-extrabold text-teal-800 bg-teal-100 px-2.5 py-0.5 rounded-full">P139 動動腦①｜想要看「範圍較小、較詳細」</span>
+              </div>
+              <span id="qbadge-0" class="text-xs font-black text-slate-400">作答中</span>
             </div>
-            <p class="font-black text-slate-800 text-base sm:text-lg">
-              某張導覽地圖的線段比例尺標示「<strong>圖上 1 公分代表實際 500 公尺</strong>」，如果改用「比」來表示，應該寫成什麼？
+
+            <p class="font-black text-slate-800 text-base sm:text-lg leading-relaxed">
+              爸爸用手機查詢比例尺是 <code class="font-math bg-white px-2 py-0.5 rounded border text-teal-700">1 : 400</code> 的地圖，如果他想要看的<strong>「範圍較小、較詳細」</strong>，可以把比例尺調整到哪一個？
             </p>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
-              <label class="quiz-option cursor-pointer flex items-center gap-3 bg-white p-3.5 rounded-2xl border-2 border-slate-200 hover:border-amber-400 font-bold">
-                <input type="radio" name="quiz2" value="A" class="w-5 h-5 accent-amber-500" />
-                <span>(A) 1 : 500</span>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <label class="cursor-pointer flex items-center gap-3 bg-white p-3.5 rounded-2xl border-2 border-slate-200 hover:border-teal-400 font-bold">
+                <input type="radio" name="q0" value="A" class="w-5 h-5 accent-teal-600" />
+                <span class="font-math">(A) 1 : 200</span>
               </label>
-              <label class="quiz-option cursor-pointer flex items-center gap-3 bg-white p-3.5 rounded-2xl border-2 border-slate-200 hover:border-amber-400 font-bold">
-                <input type="radio" name="quiz2" value="B" class="w-5 h-5 accent-amber-500" />
-                <span>(B) 1 : 5000</span>
+              <label class="cursor-pointer flex items-center gap-3 bg-white p-3.5 rounded-2xl border-2 border-slate-200 hover:border-teal-400 font-bold">
+                <input type="radio" name="q0" value="B" class="w-5 h-5 accent-teal-600" />
+                <span class="font-math">(B) 1 : 800</span>
               </label>
-              <label class="quiz-option cursor-pointer flex items-center gap-3 bg-white p-3.5 rounded-2xl border-2 border-slate-200 hover:border-amber-400 font-bold">
-                <input type="radio" name="quiz2" value="C" class="w-5 h-5 accent-amber-500" />
-                <span>(C) 1 : 50000</span>
+              <label class="cursor-pointer flex items-center gap-3 bg-white p-3.5 rounded-2xl border-2 border-slate-200 hover:border-teal-400 font-bold">
+                <input type="radio" name="q0" value="C" class="w-5 h-5 accent-teal-600" />
+                <span>(C) 兩者範圍一樣大</span>
               </label>
             </div>
-            <div id="quiz-exp-2" class="hidden text-sm font-bold p-3.5 rounded-2xl"></div>
+
+            <!-- 錯題自動展開：蘇格拉底式引導提問 ＋ 習作 P105 同型類題 -->
+            <div id="scaffold-quiz-0" class="hidden scaffold-box bg-rose-50 border-2 border-rose-300 rounded-2xl p-4 space-y-3">
+              <div class="flex items-start gap-2.5 text-rose-900 font-bold text-sm sm:text-base">
+                <i class="fa-solid fa-hand-holding-heart text-rose-500 text-xl mt-0.5"></i>
+                <div>
+                  <p class="font-black text-rose-700">💡 蘇格拉底式引導提問：</p>
+                  <p class="mt-1">想一想：比例尺 <code class="font-math bg-white px-1.5 rounded">1 : 200</code> 只把實際地圖縮小 200 倍；<code class="font-math bg-white px-1.5 rounded">1 : 800</code> 卻縮小了 800 倍！</p>
+                  <p class="mt-1 text-teal-900">如果你拿放大鏡想看清楚<strong>教室裡的課桌椅（較詳細）</strong>，應該縮小少一點（分母變小），還是縮小很多倍（分母變大）呢？</p>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-2xl p-3.5 border-2 border-amber-300 space-y-2.5">
+                <span class="inline-block bg-amber-400 text-teal-950 text-xs font-black px-2.5 py-0.5 rounded-full">🔄 同型類題再挑戰（習作 P105 第 5 題）</span>
+                <p class="font-black text-slate-800 text-sm sm:text-base">
+                  媽媽在網路上查詢地圖，將地圖縮放成比例尺 <code class="font-math bg-slate-100 px-1.5 rounded">1 : 100</code> 和 <code class="font-math bg-slate-100 px-1.5 rounded">1 : 500</code> 的大小，哪一張地圖看的<strong>範圍較小、較詳細</strong>？
+                </p>
+                <div class="flex flex-wrap gap-2">
+                  <button onclick="checkRemedial(0, '1:100')" class="font-math px-4 py-2 rounded-xl border-2 border-slate-300 hover:border-teal-500 font-black text-sm">1 : 100</button>
+                  <button onclick="checkRemedial(0, '1:500')" class="font-math px-4 py-2 rounded-xl border-2 border-slate-300 hover:border-teal-500 font-black text-sm">1 : 500</button>
+                </div>
+                <div id="remedial-fb-0" class="hidden text-xs sm:text-sm font-black"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 第 2 題：改編自課本 P139 動動腦（手機查詢 1:400 調整為範圍較大較簡略） -->
+          <div class="bg-slate-50 rounded-3xl p-5 border-2 border-slate-200 space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-full bg-sky-600 text-white font-black text-sm flex items-center justify-center">2</span>
+                <span class="text-xs font-extrabold text-sky-800 bg-sky-100 px-2.5 py-0.5 rounded-full">P139 動動腦②｜想要看「範圍較大、較簡略」</span>
+              </div>
+              <span id="qbadge-1" class="text-xs font-black text-slate-400">作答中</span>
+            </div>
+
+            <p class="font-black text-slate-800 text-base sm:text-lg leading-relaxed">
+              承上題，爸爸用手機查詢比例尺 <code class="font-math bg-white px-2 py-0.5 rounded border text-sky-700">1 : 400</code> 的地圖，如果他想看<strong>「範圍較大、較簡略」</strong>（一次看到整個社區周邊道路），可以把比例尺調整到哪一個？
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <label class="cursor-pointer flex items-center gap-3 bg-white p-3.5 rounded-2xl border-2 border-slate-200 hover:border-sky-400 font-bold">
+                <input type="radio" name="q1" value="A" class="w-5 h-5 accent-sky-600" />
+                <span class="font-math">(A) 1 : 200</span>
+              </label>
+              <label class="cursor-pointer flex items-center gap-3 bg-white p-3.5 rounded-2xl border-2 border-slate-200 hover:border-sky-400 font-bold">
+                <input type="radio" name="q1" value="B" class="w-5 h-5 accent-sky-600" />
+                <span class="font-math">(B) 1 : 800</span>
+              </label>
+              <label class="cursor-pointer flex items-center gap-3 bg-white p-3.5 rounded-2xl border-2 border-slate-200 hover:border-sky-400 font-bold">
+                <input type="radio" name="q1" value="C" class="w-5 h-5 accent-sky-600" />
+                <span>(C) 兩者一樣簡略</span>
+              </label>
+            </div>
+
+            <div id="scaffold-quiz-1" class="hidden scaffold-box bg-rose-50 border-2 border-rose-300 rounded-2xl p-4 space-y-3">
+              <div class="flex items-start gap-2.5 text-rose-900 font-bold text-sm sm:text-base">
+                <i class="fa-solid fa-hand-holding-heart text-rose-500 text-xl mt-0.5"></i>
+                <div>
+                  <p class="font-black text-rose-700">💡 蘇格拉底式引導提問：</p>
+                  <p class="mt-1">想在同一個手機螢幕裡塞進<strong>更大的範圍</strong>（例如整個臺東市區），每棟房子是不是得縮得更小？</p>
+                  <p class="mt-1 text-teal-900">把實際物體縮小 800 倍（<code class="font-math bg-white px-1.5 rounded">1 : 800</code>），是不是比縮小 200 倍能容納更廣的範圍呢？</p>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-2xl p-3.5 border-2 border-amber-300 space-y-2.5">
+                <span class="inline-block bg-amber-400 text-teal-950 text-xs font-black px-2.5 py-0.5 rounded-full">🔄 同型類題再挑戰（習作 P105 第 5 題）</span>
+                <p class="font-black text-slate-800 text-sm sm:text-base">
+                  媽媽查詢比例尺 <code class="font-math bg-slate-100 px-1.5 rounded">1 : 100</code> 和 <code class="font-math bg-slate-100 px-1.5 rounded">1 : 500</code> 的兩張地圖，哪一張看的<strong>範圍較大、較簡略</strong>？
+                </p>
+                <div class="flex flex-wrap gap-2">
+                  <button onclick="checkRemedial(1, '1:100')" class="font-math px-4 py-2 rounded-xl border-2 border-slate-300 hover:border-teal-500 font-black text-sm">1 : 100</button>
+                  <button onclick="checkRemedial(1, '1:500')" class="font-math px-4 py-2 rounded-xl border-2 border-slate-300 hover:border-teal-500 font-black text-sm">1 : 500</button>
+                </div>
+                <div id="remedial-fb-1" class="hidden text-xs sm:text-sm font-black"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 第 3 題：課本 P138 做做看②（圖上 3 公分代表實際 1.5 公里，判讀圖示比例尺） -->
+          <div class="bg-slate-50 rounded-3xl p-5 border-2 border-slate-200 space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-full bg-amber-500 text-white font-black text-sm flex items-center justify-center">3</span>
+                <span class="text-xs font-extrabold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full">P138 做做看②｜圖示比例尺判讀</span>
+              </div>
+              <span id="qbadge-2" class="text-xs font-black text-slate-400">作答中</span>
+            </div>
+
+            <p class="font-black text-slate-800 text-base sm:text-lg leading-relaxed">
+              在地圖上，一條筆直的道路長是 <strong>3 公分</strong>，實際長度是 <strong>1.5 公里</strong>。這張地圖的比例尺圖示（1 格為 1 公分）應該標示成哪一個？
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <label class="cursor-pointer flex items-center gap-3 bg-white p-3.5 rounded-2xl border-2 border-slate-200 hover:border-amber-400 font-bold">
+                <input type="radio" name="q2" value="A" class="w-5 h-5 accent-amber-500" />
+                <span class="font-math">(A) 0 —— 5 —— 10 公里</span>
+              </label>
+              <label class="cursor-pointer flex items-center gap-3 bg-white p-3.5 rounded-2xl border-2 border-slate-200 hover:border-amber-400 font-bold">
+                <input type="radio" name="q2" value="B" class="w-5 h-5 accent-amber-500" />
+                <span class="font-math">(B) 0 —— 1 —— 2 公里</span>
+              </label>
+              <label class="cursor-pointer flex items-center gap-3 bg-white p-3.5 rounded-2xl border-2 border-slate-200 hover:border-amber-400 font-bold">
+                <input type="radio" name="q2" value="C" class="w-5 h-5 accent-amber-500" />
+                <span class="font-math">(C) 0 —— 0.5 —— 1 公里</span>
+              </label>
+            </div>
+
+            <div id="scaffold-quiz-2" class="hidden scaffold-box bg-rose-50 border-2 border-rose-300 rounded-2xl p-4 space-y-3">
+              <div class="flex items-start gap-2.5 text-rose-900 font-bold text-sm sm:text-base">
+                <i class="fa-solid fa-hand-holding-heart text-rose-500 text-xl mt-0.5"></i>
+                <div>
+                  <p class="font-black text-rose-700">💡 蘇格拉底式引導提問：</p>
+                  <p class="mt-1">比例尺圖示的 <strong>1 格</strong>代表圖上 <strong>1 公分</strong>。</p>
+                  <p class="mt-1 text-teal-900">題目說「<strong>3 公分</strong>代表實際 <strong>1.5 公里</strong>」，那把 1.5 公里平分成 3 份（<code class="font-math bg-white px-1.5 rounded">1.5 ÷ 3</code>），1 公分會代表幾公里呢？</p>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-2xl p-3.5 border-2 border-amber-300 space-y-2.5">
+                <span class="inline-block bg-amber-400 text-teal-950 text-xs font-black px-2.5 py-0.5 rounded-full">🔄 同型類題再挑戰（習作 P105 第 3 題）</span>
+                <p class="font-black text-slate-800 text-sm sm:text-base">
+                  某路線圖的比例尺是 <code class="font-math bg-slate-100 px-1.5 rounded">1 : 200000</code>（即圖上 1 公分代表實際 2 公里），從學校到公園圖上長 <strong>4 公分</strong>，實際距離是多少公里？
+                </p>
+                <div class="flex flex-wrap gap-2">
+                  <button onclick="checkRemedial(2, '8公里')" class="font-math px-4 py-2 rounded-xl border-2 border-slate-300 hover:border-teal-500 font-black text-sm">8 公里</button>
+                  <button onclick="checkRemedial(2, '80公里')" class="font-math px-4 py-2 rounded-xl border-2 border-slate-300 hover:border-teal-500 font-black text-sm">80 公里</button>
+                </div>
+                <div id="remedial-fb-2" class="hidden text-xs sm:text-sm font-black"></div>
+              </div>
+            </div>
           </div>
         </div>
 
         <div class="mt-6 flex flex-wrap gap-3">
-          <button onclick="submitQuiz()" class="flex-1 sm:flex-none px-8 py-3.5 bg-gradient-to-r from-teal-600 to-sky-600 hover:from-teal-700 hover:to-sky-700 text-white font-black rounded-2xl shadow-lg text-base sm:text-lg transition">
-            <i class="fa-solid fa-paper-plane mr-2"></i> 送出測驗並查看診斷報告
+          <button onclick="submitStage3Quiz()" class="flex-1 sm:flex-none px-8 py-3.5 bg-gradient-to-r from-teal-600 to-sky-600 hover:from-teal-700 hover:to-sky-700 text-white font-black rounded-2xl shadow-lg text-base sm:text-lg transition">
+            <i class="fa-solid fa-paper-plane mr-2"></i> 送出測驗（檢視診斷報告卡）
           </button>
-          <button onclick="resetQuiz()" class="px-5 py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-2xl text-sm sm:text-base transition">
+          <button onclick="resetStage3Quiz()" class="px-5 py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-2xl text-sm sm:text-base transition">
             重新作答
           </button>
         </div>
 
-        <!-- 學習診斷分析卡（送出後展開，供截圖或師生檢核） -->
+        <!-- 學習診斷進度報告卡（三大核心能力長條圖，答對類題即時補滿 100%） -->
         <div id="diagnosis-report" class="hidden mt-6 bg-gradient-to-br from-teal-50 via-white to-amber-50 rounded-3xl border-4 border-teal-400 p-5 sm:p-6 shadow-xl">
           <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-teal-100 pb-4 mb-5">
             <div class="flex items-center gap-3">
@@ -807,49 +991,51 @@
                 <i class="fa-solid fa-award"></i>
               </div>
               <div>
-                <h3 class="text-xl font-black text-teal-900">臺東比例尺探險家・學習診斷報告</h3>
-                <p class="text-xs sm:text-sm text-slate-600 font-bold">可截圖上傳學習單或舉手請老師檢核！</p>
+                <h3 class="text-xl font-black text-teal-900">9-3 比例尺（P136～139）學習診斷進度報告卡</h3>
+                <p class="text-xs sm:text-sm text-slate-600 font-bold">三大核心能力雷達指標（完成錯題同型類題挑戰後，該項能力會立即補滿為 100%！）</p>
               </div>
             </div>
             <div class="bg-teal-700 text-white px-5 py-2.5 rounded-2xl text-center">
-              <div class="text-xs text-teal-200 font-bold">測驗總分</div>
-              <div class="text-2xl sm:text-3xl font-black" id="quiz-total-score">100 分</div>
+              <div class="text-xs text-teal-200 font-bold">綜合精熟度</div>
+              <div class="font-math text-2xl sm:text-3xl font-black" id="quiz-total-score">100%</div>
             </div>
           </div>
 
-          <!-- 三項核心能力指標長條分析 -->
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div class="bg-white rounded-2xl p-4 border border-teal-200 shadow-sm">
-              <div class="flex justify-between items-center mb-2">
-                <span class="font-black text-slate-800 text-sm">1. 比例尺大小概念</span>
+            <!-- 能力 1 -->
+            <div class="bg-white rounded-2xl p-4 border border-teal-200 shadow-sm space-y-2">
+              <div class="flex justify-between items-center gap-1">
+                <span class="font-black text-slate-800 text-sm">1. 比例尺表示與換算</span>
                 <span id="skill-bar-0-label" class="text-xs font-black px-2 py-0.5 rounded-full bg-slate-100">待檢測</span>
               </div>
               <div class="w-full bg-slate-200 h-3.5 rounded-full overflow-hidden">
                 <div id="skill-bar-0" class="h-full bg-teal-500 transition-all duration-700" style="width: 0%"></div>
               </div>
-              <p class="text-xs text-slate-500 mt-2">理解分母越大、縮小倍數越多，地圖圖形越小的反比關係。</p>
+              <p class="text-xs text-slate-500">精熟比、比值、圖示法與單位換算規則。</p>
             </div>
 
-            <div class="bg-white rounded-2xl p-4 border border-sky-200 shadow-sm">
-              <div class="flex justify-between items-center mb-2">
-                <span class="font-black text-slate-800 text-sm">2. 單位換算準確度</span>
+            <!-- 能力 2 -->
+            <div class="bg-white rounded-2xl p-4 border border-sky-200 shadow-sm space-y-2">
+              <div class="flex justify-between items-center gap-1">
+                <span class="font-black text-slate-800 text-sm">2. 列式求實際長度</span>
                 <span id="skill-bar-1-label" class="text-xs font-black px-2 py-0.5 rounded-full bg-slate-100">待檢測</span>
               </div>
               <div class="w-full bg-slate-200 h-3.5 rounded-full overflow-hidden">
                 <div id="skill-bar-1" class="h-full bg-sky-500 transition-all duration-700" style="width: 0%"></div>
               </div>
-              <p class="text-xs text-slate-500 mt-2">掌握 1 公里 ＝ 100,000 公分（5 個 0）的進位與退位換算。</p>
+              <p class="text-xs text-slate-500">能正確列出相等的比並換算為公尺或公里。</p>
             </div>
 
-            <div class="bg-white rounded-2xl p-4 border border-amber-200 shadow-sm">
-              <div class="flex justify-between items-center mb-2">
-                <span class="font-black text-slate-800 text-sm">3. 圖示與比值轉換</span>
+            <!-- 能力 3 -->
+            <div class="bg-white rounded-2xl p-4 border border-amber-200 shadow-sm space-y-2">
+              <div class="flex justify-between items-center gap-1">
+                <span class="font-black text-slate-800 text-sm">3. 分母大小與範圍判讀</span>
                 <span id="skill-bar-2-label" class="text-xs font-black px-2 py-0.5 rounded-full bg-slate-100">待檢測</span>
               </div>
               <div class="w-full bg-slate-200 h-3.5 rounded-full overflow-hidden">
                 <div id="skill-bar-2" class="h-full bg-amber-500 transition-all duration-700" style="width: 0%"></div>
               </div>
-              <p class="text-xs text-slate-500 mt-2">能將線段圖示（公尺／公里）統一單位後寫成標準比。</p>
+              <p class="text-xs text-slate-500">破除迷思，掌握分母越大範圍越大越簡略之規律。</p>
             </div>
           </div>
         </div>
@@ -859,79 +1045,77 @@
   </main>
 
   <!-- 頁尾資訊 -->
-  <footer class="bg-teal-900 text-teal-200 text-xs sm:text-sm py-3.5 px-4 text-center mt-8">
-    <p>康軒版國小數學六上 第 9 單元〈9-3 認識比例尺〉數位公開觀課互動教材｜臺東在地情境設計</p>
+  <footer class="bg-teal-950 text-teal-200 text-xs sm:text-sm py-3.5 px-4 text-center mt-8">
+    <p>康軒版國小數學六上 第 9 單元〈9-3 認識比例尺｜P136～139 完整探究版〉數位公開觀課互動網站</p>
   </footer>
 
   <!-- =========================================================
-       JavaScript 互動邏輯（含錯誤處理、觸控拖曳、Canvas 繪圖）
+       JavaScript 互動與錯題分層鷹架核心邏輯
   ========================================================== -->
   <script>
-    // 全域狀態管理
     const appState = {
-      currentTab: 'demo',
-      stage1Q1Done: false,
-      stage1Q2Done: false,
-      stage2Q1Done: false,
-      stage2Q2Done: false,
-      stage3Done: false,
+      currentTab: 'stage0',
+      stage0Done: false,
+      stage1_101Done: false,
+      stage1_skytreeDone: false,
+      stage2_bridgeDone: false,
+      stage2_simVisited: false,
+      stage3_quizDone: false,
+      skytreeAttempts: 0,
       ruler: {
-        x: 60,
-        y: 330,
+        x: 25,
+        y: 55,
         angle: 0,
         isDragging: false,
-        startPointerX: 0,
-        startPointerY: 0,
-        startRulerX: 60,
-        startRulerY: 330
+        startX: 0,
+        startY: 0
       },
       whiteboard: {
-        isDrawing: false,
         color: '#0f172a',
         isEraser: false,
         lineWidth: 4,
-        isFullscreen: false
-      }
+        fullscreenTarget: null
+      },
+      skillScores: [0, 0, 0]
     };
 
-    // 1. 頁面載入初始化
     window.addEventListener('DOMContentLoaded', () => {
       try {
-        drawRulerTicks();
+        buildRulerTicks();
         initRulerDrag();
-        initWhiteboard();
+        setPlaygroundScale(400);
+        setupCanvas('skytree-wb-canvas', 'skytree-wb-wrap');
       } catch (err) {
         console.error('初始化錯誤:', err);
       }
     });
 
-    // 2. 頁籤切換功能
+    // =========================================================
+    // 1. 頂部頁籤切換與進度統計
+    // =========================================================
     function switchTab(tabName) {
-      try {
-        appState.currentTab = tabName;
-        const tabs = ['demo', 'stage1', 'stage2', 'stage3'];
-        tabs.forEach(t => {
-          const btn = document.getElementById(`tab-${t}`);
-          const panel = document.getElementById(`panel-${t}`);
-          if (t === tabName) {
-            btn.classList.add('active');
-            panel.classList.remove('hidden');
-          } else {
-            btn.classList.remove('active');
-            panel.classList.add('hidden');
-          }
-        });
-
-        // 切換到關卡二時重新調整 Canvas 解析度，避免隱藏狀態下寬高為 0
-        if (tabName === 'stage2') {
-          setTimeout(resizeWhiteboardCanvas, 50);
+      appState.currentTab = tabName;
+      ['stage0', 'stage1', 'stage2', 'stage3'].forEach(t => {
+        const btn = document.getElementById(`tab-${t}`);
+        const panel = document.getElementById(`panel-${t}`);
+        if (t === tabName) {
+          btn.classList.add('active');
+          panel.classList.remove('hidden');
+        } else {
+          btn.classList.remove('active');
+          panel.classList.add('hidden');
         }
-      } catch (e) {
-        console.error('切換頁籤失敗:', e);
+      });
+
+      if (tabName === 'stage1') {
+        setTimeout(() => resizeCanvas('skytree-wb-canvas', 'skytree-wb-wrap'), 50);
+      }
+      if (tabName === 'stage2') {
+        appState.stage2_simVisited = true;
+        updateCompletedBadges();
       }
     }
 
-    // 3. 單位換算小幫手展開/收合
     function toggleHelperCard() {
       const card = document.getElementById('helper-card');
       const chevron = document.getElementById('helper-chevron');
@@ -945,7 +1129,6 @@
       }
     }
 
-    // 4. 自訂友善提示訊息（取代 alert）
     let toastTimer = null;
     function showToast(msg, type = 'info') {
       const box = document.getElementById('toast-box');
@@ -963,148 +1146,104 @@
 
       box.classList.remove('hidden');
       if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        box.classList.add('hidden');
-      }, 3600);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 3800);
     }
 
-    // 更新頂部闖關完成徽章數
     function updateCompletedBadges() {
       let count = 0;
-      if (appState.stage1Q1Done && appState.stage1Q2Done) count++;
-      if (appState.stage2Q1Done && appState.stage2Q2Done) count++;
-      if (appState.stage3Done) count++;
+      if (appState.stage0Done) count++;
+      if (appState.stage1_101Done && appState.stage1_skytreeDone) count++;
+      if (appState.stage2_bridgeDone || appState.stage2_simVisited) count++;
+      if (appState.stage3_quizDone) count++;
       document.getElementById('completed-count').textContent = count;
     }
 
     // =========================================================
-    // 教師示範：動態比例尺模擬器邏輯
+    // 2. 階段零：15 cm 半透明數位直尺繪製、拖曳與旋轉
     // =========================================================
-    function setDemoScale(denom) {
-      // 基準 1:5,000 為 scale(1)
-      const scaleFactor = 5000 / denom;
-      const zoomGroup = document.getElementById('demo-zoom-group');
-      zoomGroup.setAttribute(
-        'transform',
-        `translate(300, 200) scale(${scaleFactor}) translate(-300, -200)`
-      );
-
-      // 更新按鈕樣式
-      document.querySelectorAll('.demo-scale-btn').forEach(btn => {
-        const btnScale = Number(btn.getAttribute('data-scale'));
-        if (btnScale === denom) {
-          btn.className = 'demo-scale-btn px-4 py-3 rounded-2xl font-black text-sm sm:text-base border-2 border-teal-600 bg-teal-600 text-white shadow-md transition';
-        } else {
-          btn.className = 'demo-scale-btn px-4 py-3 rounded-2xl font-black text-sm sm:text-base border-2 border-slate-200 bg-slate-50 text-slate-700 hover:border-teal-400 transition';
-        }
-      });
-
-      // 更新文字資訊與右下角線段比例尺（圖上 2 cm 代表距離）
-      const oneCmMeters = denom / 100; // 1 cm 代表幾公尺
-      const twoCmMeters = oneCmMeters * 2;
-      document.getElementById('demo-scale-label').textContent = `1 : ${denom.toLocaleString()}`;
-      document.getElementById('demo-ratio-label').textContent =
-        `比值：1 / ${denom}（圖上 1 cm ＝ 實際 ${oneCmMeters >= 1000 ? (oneCmMeters / 1000) + ' km' : oneCmMeters + ' m'}）`;
-
-      document.getElementById('demo-bar-mid').textContent =
-        oneCmMeters >= 1000 ? `${oneCmMeters / 1000}km` : `${oneCmMeters}m`;
-      document.getElementById('demo-bar-max').textContent =
-        twoCmMeters >= 1000 ? `${twoCmMeters / 1000} 公里` : `${twoCmMeters} 公尺`;
-    }
-
-    // =========================================================
-    // 關卡一：數位直尺生成刻度與觸控/滑鼠拖曳旋轉
-    // =========================================================
-    function drawRulerTicks() {
-      const svg = document.getElementById('ruler-ticks-svg');
-      // 0 cm 起點在 x = 20px，每 1 cm = 40px（共 15 cm -> 到 620px）
+    function buildRulerTicks() {
+      const svg = document.getElementById('ruler-svg');
+      const pxPerCm = 36; // 1 cm = 36 px（與地圖比例尺嚴格同步）
+      const startOffset = 20;
       let html = '';
+
+      // 0 刻度紅色基準圓點
+      html += `<circle cx="${startOffset}" cy="27" r="4.5" fill="#dc2626" />`;
+
       for (let mm = 0; mm <= 150; mm++) {
-        const x = 20 + mm * 4;
+        const x = startOffset + (mm / 10) * pxPerCm;
         const isCm = mm % 10 === 0;
         const isHalfCm = mm % 5 === 0 && !isCm;
-        const tickHeight = isCm ? 20 : isHalfCm ? 13 : 8;
+        const tickHeight = isCm ? 18 : isHalfCm ? 12 : 7;
+        const strokeColor = isCm ? '#0f172a' : '#475569';
         const strokeWidth = isCm ? 2 : 1;
-        html += `<line x1="${x}" y1="0" x2="${x}" y2="${tickHeight}" stroke="#1e293b" stroke-width="${strokeWidth}" />`;
+
+        html += `<line x1="${x}" y1="0" x2="${x}" y2="${tickHeight}" stroke="${strokeColor}" stroke-width="${strokeWidth}" />`;
+
         if (isCm) {
           const cmVal = mm / 10;
-          const label = cmVal === 0 ? '0 cm' : `${cmVal}`;
-          const color = cmVal === 0 ? '#be123c' : '#0f172a';
-          html += `<text x="${x}" y="38" text-anchor="middle" font-size="12" font-weight="900" fill="${color}">${label}</text>`;
+          html += `<text x="${x}" y="34" text-anchor="middle" font-size="12" font-weight="900" fill="#0f172a" font-family="JetBrains Mono, monospace">${cmVal}</text>`;
         }
       }
+      html += `<text x="546" y="47" text-anchor="end" font-size="10" font-weight="900" fill="#92400e">cm</text>`;
       svg.innerHTML = html;
     }
 
     function initRulerDrag() {
       const ruler = document.getElementById('digital-ruler');
 
-      const onStart = (clientX, clientY) => {
+      const onDown = (e) => {
         appState.ruler.isDragging = true;
-        appState.ruler.startPointerX = clientX;
-        appState.ruler.startPointerY = clientY;
-        appState.ruler.startRulerX = appState.ruler.x;
-        appState.ruler.startRulerY = appState.ruler.y;
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        appState.ruler.startX = clientX - appState.ruler.x;
+        appState.ruler.startY = clientY - appState.ruler.y;
       };
 
-      const onMove = (clientX, clientY) => {
+      const onMove = (e) => {
         if (!appState.ruler.isDragging) return;
-        const dx = clientX - appState.ruler.startPointerX;
-        const dy = clientY - appState.ruler.startPointerY;
-        appState.ruler.x = appState.ruler.startRulerX + dx;
-        appState.ruler.y = appState.ruler.startRulerY + dy;
+        e.preventDefault();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        appState.ruler.x = clientX - appState.ruler.startX;
+        appState.ruler.y = clientY - appState.ruler.startY;
         applyRulerTransform();
       };
 
-      const onEnd = () => {
+      const onUp = () => {
         appState.ruler.isDragging = false;
       };
 
-      // 滑鼠事件
-      ruler.addEventListener('mousedown', (e) => {
-        e.preventDefault();
-        onStart(e.clientX, e.clientY);
-      });
-      window.addEventListener('mousemove', (e) => onMove(e.clientX, e.clientY));
-      window.addEventListener('mouseup', onEnd);
+      ruler.addEventListener('mousedown', onDown);
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', onUp);
 
-      // 觸控事件（支援 iPad / Chromebook 觸控螢幕）
-      ruler.addEventListener('touchstart', (e) => {
-        if (e.touches.length === 1) {
-          e.preventDefault();
-          onStart(e.touches[0].clientX, e.touches[0].clientY);
-        }
-      }, { passive: false });
-
-      window.addEventListener('touchmove', (e) => {
-        if (appState.ruler.isDragging && e.touches.length === 1) {
-          e.preventDefault();
-          onMove(e.touches[0].clientX, e.touches[0].clientY);
-        }
-      }, { passive: false });
-
-      window.addEventListener('touchend', onEnd);
+      ruler.addEventListener('touchstart', onDown, { passive: false });
+      window.addEventListener('touchmove', onMove, { passive: false });
+      window.addEventListener('touchend', onUp);
     }
 
     function setRulerAngle(deg) {
       appState.ruler.angle = Number(deg);
-      document.getElementById('ruler-angle-slider').value = appState.ruler.angle;
-      document.getElementById('ruler-angle-text').textContent = `${appState.ruler.angle}°`;
+      document.getElementById('ruler-angle-slider').value = deg;
+      document.getElementById('ruler-angle-label').textContent = `${deg}°`;
       applyRulerTransform();
     }
 
-    function rotateRuler(delta) {
-      let next = appState.ruler.angle + delta;
-      if (next > 180) next = 180;
-      if (next < -180) next = -180;
-      setRulerAngle(next);
+    function resetRulerHorizontal() {
+      setRulerAngle(0);
     }
 
-    function resetRuler() {
-      appState.ruler.x = 60;
-      appState.ruler.y = 330;
+    function snapRulerToForest() {
+      const container = document.getElementById('taitung-map-container');
+      const rect = container.getBoundingClientRect();
+      // 地圖 viewBox 為 600x420，學校起點在 (132, 185)，直尺 0 刻度在左側 20px 處
+      const scaleX = rect.width / 600;
+      const scaleY = rect.height / 420;
+      appState.ruler.x = Math.round(132 * scaleX - 20);
+      appState.ruler.y = Math.round(185 * scaleY - 6);
       setRulerAngle(0);
-      showToast('數位直尺已回到初始位置！', 'info');
+      showToast('數位直尺 0 刻度已對齊「學校起點」，看看「森林公園」剛好對到幾公分！', 'info');
     }
 
     function applyRulerTransform() {
@@ -1114,351 +1253,429 @@
       ruler.style.transform = `rotate(${appState.ruler.angle}deg)`;
     }
 
-    // 關卡一：題目 1 批改（學校 -> 臺東森林公園：8 cm -> 200,000 cm -> 2 km）
-    function checkStage1Q1() {
-      const cm = parseFloat(document.getElementById('q1-cm').value);
-      const actualCm = parseFloat(document.getElementById('q1-actual-cm').value);
-      const km = parseFloat(document.getElementById('q1-km').value);
-      const fb = document.getElementById('q1-feedback');
-      const status = document.getElementById('q1-status');
+    // 階段零驗證：銜接 P136-137 三步驟填空 + Google Maps 實測驗證動畫
+    function verifyStage0() {
+      const m = parseFloat(document.getElementById('s0-m').value);
+      const cm = parseFloat(document.getElementById('s0-cm').value);
+      const frac = document.getElementById('s0-frac').value;
+      const ratio = parseFloat(document.getElementById('s0-ratio').value);
+      const val = parseFloat(document.getElementById('s0-val').value);
+      const distCm = parseFloat(document.getElementById('s0-dist-cm').value);
+      const distM = parseFloat(document.getElementById('s0-dist-m').value);
+      const distKm = parseFloat(document.getElementById('s0-dist-km').value);
+      const fb = document.getElementById('stage0-feedback');
 
-      if (isNaN(cm) || isNaN(actualCm) || isNaN(km)) {
-        showToast('請把三個空格都填寫完整再送出喔！', 'warn');
+      if ([m, cm, ratio, val, distCm, distM, distKm].some(isNaN) || !frac) {
+        showToast('請先把步驟 ①、②、③ 的空格都填寫完整喔！', 'warn');
         return;
       }
 
       fb.classList.remove('hidden');
 
-      // 允許直尺測量微幅誤差 7.8 ~ 8.2 cm
-      if (cm < 7.8 || cm > 8.2) {
-        fb.className = 'rounded-2xl p-3.5 text-sm font-bold bg-amber-100 text-amber-900 border border-amber-300';
-        fb.innerHTML = '📏 <strong>圖上距離再量一次看看：</strong>請把直尺紅點（0 cm）對準「我們的學校」，旋轉到「臺東森林公園」，大約是 <strong>8 公分</strong> 喔！';
-        return;
-      }
-
-      if (actualCm !== 200000) {
-        fb.className = 'rounded-2xl p-3.5 text-sm font-bold bg-amber-100 text-amber-900 border border-amber-300';
-        fb.innerHTML = '🧮 <strong>算算看實際公分數：</strong>8 × 25,000 ＝ <strong>200,000 公分</strong>（記得數清楚有幾個 0）。';
-        return;
-      }
-
-      if (km === 2000 || km === 200 || km === 20) {
-        fb.className = 'rounded-2xl p-3.5 text-sm font-bold bg-rose-100 text-rose-900 border border-rose-300';
-        fb.innerHTML = '⚠️ <strong>迷思提醒（單位換算）：</strong>你是不是少去掉幾個 0 了？1 公里 ＝ 100,000 公分，要把 200,000 往左 <strong>去掉 5 個 0</strong> 才是公里喔！';
-        return;
-      }
-
-      if (km === 2) {
-        fb.className = 'rounded-2xl p-3.5 text-sm font-bold bg-emerald-100 text-emerald-900 border border-emerald-300';
-        fb.innerHTML = '🎉 <strong>太棒了，完全正確！</strong>8 × 25,000 ＝ 200,000 公分 ＝ <strong>2 公里</strong>。';
-        status.textContent = '已完成 ✔';
-        status.className = 'text-xs font-black text-emerald-600';
-        appState.stage1Q1Done = true;
+      if (m === 250 && cm === 25000 && frac === '1/25000' && ratio === 25000 && val === 25000 && distCm === 8 && distM === 2000 && distKm === 2) {
+        document.getElementById('google-verify-overlay').classList.remove('hidden');
+        document.getElementById('stage0-badge').textContent = '已完成 ✔';
+        document.getElementById('stage0-badge').className = 'text-xs font-black text-emerald-600';
+        appState.stage0Done = true;
         updateCompletedBadges();
-        showToast('路線一答對了！繼續挑戰路線二吧！', 'success');
+
+        fb.className = 'rounded-2xl p-4 text-xs sm:text-sm font-bold space-y-3 bg-emerald-100 text-emerald-950 border-2 border-emerald-400';
+        fb.innerHTML = `
+          <div>🎉 <strong>Google Maps 實測驗證：2.0 公里（2,000 公尺）完全吻合！</strong><br>你已經完全掌握 P136～137 的比例尺三種表示法與換算了！</div>
+          <button onclick="switchTab('stage1')" class="w-full py-2.5 bg-teal-700 hover:bg-teal-800 text-white font-black rounded-xl shadow flex items-center justify-center gap-2 transition">
+            <span>進入課本 P138 挑戰：臺北 101 高度</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>`;
+        showToast('Google Maps 實測驗證完全吻合！', 'success');
       } else {
-        fb.className = 'rounded-2xl p-3.5 text-sm font-bold bg-rose-100 text-rose-900 border border-rose-300';
-        fb.innerHTML = '❌ 公里數還差一點點！提示：200,000 ÷ 100,000 ＝ ？';
-      }
-    }
-
-    // 關卡一：題目 2 批改（學校 -> 臺東火車站：12 cm -> 300,000 cm -> 3 km）
-    function checkStage1Q2() {
-      const cm = parseFloat(document.getElementById('q2-cm').value);
-      const actualCm = parseFloat(document.getElementById('q2-actual-cm').value);
-      const km = parseFloat(document.getElementById('q2-km').value);
-      const fb = document.getElementById('q2-feedback');
-      const status = document.getElementById('q2-status');
-
-      if (isNaN(cm) || isNaN(actualCm) || isNaN(km)) {
-        showToast('請把三個空格都填寫完整再送出喔！', 'warn');
-        return;
-      }
-
-      fb.classList.remove('hidden');
-
-      if (cm < 11.8 || cm > 12.2) {
-        fb.className = 'rounded-2xl p-3.5 text-sm font-bold bg-amber-100 text-amber-900 border border-amber-300';
-        fb.innerHTML = '📏 <strong>圖上距離再對齊看看：</strong>從「我們的學校」到「臺東火車站」，直尺量起來剛好是 <strong>12 公分</strong> 喔！';
-        return;
-      }
-
-      if (actualCm !== 300000) {
-        fb.className = 'rounded-2xl p-3.5 text-sm font-bold bg-amber-100 text-amber-900 border border-amber-300';
-        fb.innerHTML = '🧮 <strong>乘積再確認一下：</strong>12 × 25,000 ＝ <strong>300,000 公分</strong>。';
-        return;
-      }
-
-      if (km === 3000 || km === 300 || km === 30) {
-        fb.className = 'rounded-2xl p-3.5 text-sm font-bold bg-rose-100 text-rose-900 border border-rose-300';
-        fb.innerHTML = '⚠️ <strong>迷思提醒（忘記去 5 個 0）：</strong>300,000 是「公分」，換成「公里」要除以 100,000（去掉 5 個 0），所以是 <strong>3 公里</strong>！';
-        return;
-      }
-
-      if (km === 3) {
-        fb.className = 'rounded-2xl p-3.5 text-sm font-bold bg-emerald-100 text-emerald-900 border border-emerald-300';
-        fb.innerHTML = '🎉 <strong>全對通關！</strong>12 × 25,000 ＝ 300,000 公分 ＝ <strong>3 公里</strong>。你已經掌握圖上距離換實際距離了！';
-        status.textContent = '已完成 ✔';
-        status.className = 'text-xs font-black text-emerald-600';
-        appState.stage1Q2Done = true;
-        updateCompletedBadges();
-        showToast('恭喜完成關卡一全部實測任務！', 'success');
-      } else {
-        fb.className = 'rounded-2xl p-3.5 text-sm font-bold bg-rose-100 text-rose-900 border border-rose-300';
-        fb.innerHTML = '❌ 公里數不正確喔！請將 300,000 公分去掉 5 個 0。';
+        fb.className = 'rounded-2xl p-3.5 text-xs sm:text-sm font-bold bg-amber-100 text-amber-950 border-2 border-amber-400';
+        if (m !== 250 || cm !== 25000 || ratio !== 25000 || val !== 25000 || frac !== '1/25000') {
+          fb.innerHTML = '💡 <strong>步驟 ①② 提示：</strong>看地圖左下角圖示，1 格（1 公分）是 <strong>250 公尺</strong>，換成公分加 2 個 0 是 <strong>25000 公分</strong>，所以比例尺比是 <code>1 : 25000</code>、比值是 <code>1 / 25000</code>！';
+        } else {
+          fb.innerHTML = '💡 <strong>步驟 ③ 提示：</strong>用數位直尺量學校到臺東森林公園是 <strong>8 公分</strong>，250 公尺 × 8 ＝ <strong>2000 公尺</strong> ＝ <strong>2 公里</strong>喔！';
+        }
       }
     }
 
     // =========================================================
-    // 關卡二：逆推計算批改與 HTML5 手寫計算白板
+    // 3. 關卡一：課本 P138 臺北 101 互動填空 ＋ 東京晴空塔三層錯題鷹架
     // =========================================================
-    function checkStage2Q1() {
-      const actualCm = parseFloat(document.getElementById('s2-q1-cm').value);
-      const ans = parseFloat(document.getElementById('s2-q1-ans').value);
-      const fb = document.getElementById('s2-q1-feedback');
-      const status = document.getElementById('s2-q1-status');
+    function checkTaipei101() {
+      const mul = parseFloat(document.getElementById('p138-101-mul').value);
+      const cm = parseFloat(document.getElementById('p138-101-cm').value);
+      const m = parseFloat(document.getElementById('p138-101-m').value);
+      const unit = parseFloat(document.getElementById('p138-101-unit').value);
+      const b1 = parseFloat(document.getElementById('p138-bar-1').value);
+      const b2 = parseFloat(document.getElementById('p138-bar-2').value);
+      const b3 = parseFloat(document.getElementById('p138-bar-3').value);
+      const fb = document.getElementById('p138-101-fb');
 
-      if (isNaN(actualCm) || isNaN(ans)) {
-        showToast('請先填寫步驟 1 與步驟 2 的答案喔！', 'warn');
+      if ([mul, cm, m, unit, b1, b2, b3].some(isNaN)) {
+        showToast('請先把臺北 101 的空格與圖示刻度填完喔！', 'warn');
         return;
       }
 
       fb.classList.remove('hidden');
-
-      if (actualCm !== 150000) {
-        fb.className = 'rounded-2xl p-3.5 text-sm font-bold bg-rose-100 text-rose-900 border border-rose-300';
-        fb.innerHTML = '⚠️ <strong>單位要先統一：</strong>1 公里 ＝ 100,000 公分，所以 1.5 公里往右加 5 個 0（小數點往右移 5 位）是 <strong>150,000 公分</strong>！';
-        return;
-      }
-
-      if (ans === 5) {
-        fb.className = 'rounded-2xl p-3.5 text-sm font-bold bg-emerald-100 text-emerald-900 border border-emerald-300';
-        fb.innerHTML = '🎉 <strong>回答正確！</strong>150,000 ÷ 30,000 ＝ <strong>5 公分</strong>。記得也在右邊手寫白板寫出算式喔！';
-        status.textContent = '已完成 ✔';
-        status.className = 'text-xs font-black text-emerald-600';
-        appState.stage2Q1Done = true;
+      if (mul === 8.5 && cm === 51000 && m === 510 && unit === 60 && b1 === 60 && b2 === 120 && b3 === 180) {
+        fb.className = 'text-xs sm:text-sm font-black text-emerald-700 bg-emerald-50 px-3 py-2 rounded-xl border border-emerald-300';
+        fb.textContent = '🎉 臺北 101 實際高 510 公尺、圖示刻度 0-60-120-180 完全正確！接著挑戰下方東京晴空塔吧！';
+        appState.stage1_101Done = true;
         updateCompletedBadges();
-        showToast('基礎挑戰答對了！', 'success');
+        showToast('課本 P138 例題 3 臺北 101 全部答對！', 'success');
       } else {
-        fb.className = 'rounded-2xl p-3.5 text-sm font-bold bg-amber-100 text-amber-900 border border-amber-300';
-        fb.innerHTML = '🧮 除法再算一次：150,000 ÷ 30,000（可以先同時消掉 4 個 0，變成 15 ÷ 3）。';
+        fb.className = 'text-xs sm:text-sm font-black text-rose-700 bg-rose-50 px-3 py-2 rounded-xl border border-rose-300';
+        fb.textContent = '💡 檢查一下：6000 × 8.5 ＝ 51000 公分 ＝ 510 公尺；而 6000 公分 ＝ 60 公尺，圖示刻度依序是 60、120、180！';
       }
     }
 
-    function checkStage2Q2() {
-      const actualCm = parseFloat(document.getElementById('s2-q2-cm').value);
-      const ans = parseFloat(document.getElementById('s2-q2-ans').value);
-      const fb = document.getElementById('s2-q2-feedback');
-      const status = document.getElementById('s2-q2-status');
+    // 東京晴空塔「三層自動錯題鷹架系統」
+    function checkSkytreeAnswer() {
+      const mVal = parseFloat(document.getElementById('skytree-actual-m').value);
+      const container = document.getElementById('skytree-scaffold-container');
+      const msgBox = document.getElementById('skytree-scaffold-msg');
+      const tier3Panel = document.getElementById('skytree-tier3-panel');
+      const status = document.getElementById('skytree-status');
 
-      if (isNaN(actualCm) || isNaN(ans)) {
-        showToast('請先填寫步驟 1 與步驟 2 的答案喔！', 'warn');
+      if (isNaN(mVal)) {
+        showToast('請先輸入東京晴空塔的實際高度（公尺）再送出喔！', 'warn');
+        return;
+      }
+
+      container.classList.remove('hidden');
+
+      // 完全答對：636 公尺
+      if (mVal === 636) {
+        msgBox.className = 'scaffold-box rounded-2xl p-4 border-2 text-sm sm:text-base font-bold bg-emerald-100 text-emerald-950 border-emerald-400';
+        msgBox.innerHTML = '🎉 <strong>太棒了，完全正確！</strong><br><code class="font-math bg-white px-2 py-0.5 rounded">1 : 2400 ＝ 26.5 : 63600</code>，實際高度 63,600 公分 ＝ <strong>636 公尺</strong>！';
+        status.textContent = '已完成 ✔';
+        status.className = 'text-xs font-black text-emerald-600';
+        appState.stage1_skytreeDone = true;
+        updateCompletedBadges();
+        showToast('P138 做做看① 東京晴空塔答對了！', 'success');
+        return;
+      }
+
+      appState.skytreeAttempts++;
+
+      // 第 1 層精準診斷：輸入 63600（算對公分但忘記換公尺）
+      if (mVal === 63600) {
+        msgBox.className = 'scaffold-box rounded-2xl p-4 border-2 text-sm sm:text-base font-bold bg-amber-100 text-amber-950 border-amber-400';
+        msgBox.innerHTML = `
+          <div class="flex items-start gap-2.5">
+            <span class="bg-amber-500 text-white text-xs font-black px-2.5 py-1 rounded-lg shrink-0 mt-0.5">第 1 層鷹架｜單位換算提醒</span>
+            <p>太棒了！你算對 <code class="font-math bg-white px-1.5 rounded">2400 × 26.5 = 63600</code> 公分，但題目問的是<strong>『公尺』</strong>喔！1 公尺＝100 公分，請把小數點往左移兩位（<strong>去掉 2 個 0</strong>）！</p>
+          </div>`;
+      } else if (mVal < 100) {
+        // 第 1 層精準診斷：輸入小於 100（誤用除法 2400 ÷ 26.5）
+        msgBox.className = 'scaffold-box rounded-2xl p-4 border-2 text-sm sm:text-base font-bold bg-rose-100 text-rose-950 border-rose-400';
+        msgBox.innerHTML = `
+          <div class="flex items-start gap-2.5">
+            <span class="bg-rose-600 text-white text-xs font-black px-2.5 py-1 rounded-lg shrink-0 mt-0.5">第 1 層鷹架｜算式方向引導</span>
+            <p>模型變真實建築會變大很多倍，所以要用<strong>『乘法』</strong>：<code class="font-math bg-white px-1.5 rounded">2400 × 26.5</code> 喔！算出公分後再去掉 2 個 0 變成公尺！</p>
+          </div>`;
+      } else {
+        // 其他計算錯誤提示
+        msgBox.className = 'scaffold-box rounded-2xl p-4 border-2 text-sm sm:text-base font-bold bg-rose-100 text-rose-950 border-rose-400';
+        msgBox.innerHTML = `
+          <div class="flex items-start gap-2.5">
+            <span class="bg-rose-600 text-white text-xs font-black px-2.5 py-1 rounded-lg shrink-0 mt-0.5">第 1 層鷹架｜列式步驟提示</span>
+            <p>請先算 <code class="font-math bg-white px-1.5 rounded">2400 × 26.5</code> 得到實際公分數，再去掉 2 個 0 換算成<strong>公尺</strong>試試看！</p>
+          </div>`;
+      }
+
+      // 第 2、3 層鷹架：若學生連續答錯 2 次，自動展開「視覺比例倍數圖解卡」與「小組手寫直式計算白板」
+      if (appState.skytreeAttempts >= 2) {
+        tier3Panel.classList.remove('hidden');
+        setTimeout(() => resizeCanvas('skytree-wb-canvas', 'skytree-wb-wrap'), 50);
+      }
+    }
+
+    // =========================================================
+    // 4. 關卡二：課本 P139 澎湖跨海大橋 ＆ 動態比例尺模擬器
+    // =========================================================
+    function checkPenghuBridge() {
+      const cm = parseFloat(document.getElementById('bridge-actual-cm').value);
+      const km = parseFloat(document.getElementById('bridge-actual-km').value);
+      const yiCm = parseFloat(document.getElementById('bridge-yi-cm').value);
+      const scope = document.getElementById('bridge-yi-scope').value;
+      const fb = document.getElementById('bridge-fb');
+
+      if ([cm, km, yiCm].some(isNaN) || !scope) {
+        showToast('請先把甲地圖與乙地圖的比較空格填完整喔！', 'warn');
         return;
       }
 
       fb.classList.remove('hidden');
-
-      if (actualCm !== 240000) {
-        fb.className = 'rounded-2xl p-3.5 text-sm font-bold bg-rose-100 text-rose-900 border border-rose-300';
-        fb.innerHTML = '⚠️ <strong>單位換算提醒：</strong>2.4 公里 × 100,000 ＝ <strong>240,000 公分</strong>。';
-        return;
-      }
-
-      if (ans === 6) {
-        fb.className = 'rounded-2xl p-3.5 text-sm font-bold bg-emerald-100 text-emerald-900 border border-emerald-300';
-        fb.innerHTML = '🎉 <strong>太厲害了，進階挑戰成功！</strong>240,000 ÷ 40,000 ＝ <strong>6 公分</strong>。';
-        status.textContent = '已完成 ✔';
-        status.className = 'text-xs font-black text-emerald-600';
-        appState.stage2Q2Done = true;
+      if (cm === 250000 && km === 2.5 && yiCm === 1 && scope === 'large') {
+        fb.className = 'text-xs sm:text-sm font-black text-emerald-700 bg-emerald-50 px-3 py-2 rounded-xl border border-emerald-300';
+        fb.textContent = '🎉 完全正確！實際長 250000 公分（2.5 公里），乙圖只畫 1 公分，範圍較大、較簡略！';
+        document.getElementById('stage2-bridge-badge').textContent = '已完成 ✔';
+        document.getElementById('stage2-bridge-badge').className = 'text-xs font-black text-emerald-600';
+        appState.stage2_bridgeDone = true;
         updateCompletedBadges();
-        showToast('恭喜完成關卡二全部挑戰！', 'success');
+        showToast('P139 例題 4 雙地圖比較答對了！', 'success');
       } else {
-        fb.className = 'rounded-2xl p-3.5 text-sm font-bold bg-amber-100 text-amber-900 border border-amber-300';
-        fb.innerHTML = '🧮 再算算看：240,000 ÷ 40,000 ＝ 24 ÷ 4 ＝ ？';
+        fb.className = 'text-xs sm:text-sm font-black text-rose-700 bg-rose-50 px-3 py-2 rounded-xl border border-rose-300';
+        fb.textContent = '💡 提示：50000 × 5 ＝ 250000 公分 ＝ 2.5 公里；乙地圖上橋長 1 公分，分母較大所以範圍「較大、較簡略」！';
       }
     }
 
-    // HTML5 手寫計算白板實作
-    let wbCanvas = null;
-    let wbCtx = null;
+    // 動態比例尺模擬器（1:200, 1:400, 1:800, 1:50000）
+    function setPlaygroundScale(denom) {
+      // 以 1:400 為基準 scale = 1；1:200 為 1.8；1:800 為 0.55；1:50000 為 0.16（視覺對數映射確保畫面清晰）
+      const scaleMap = {
+        200: 1.75,
+        400: 1.0,
+        800: 0.55,
+        50000: 0.16
+      };
+      const factor = scaleMap[denom] || 1;
+      document.getElementById('playground-zoom-group').setAttribute(
+        'transform',
+        `translate(320, 180) scale(${factor}) translate(-320, -180)`
+      );
 
-    function initWhiteboard() {
-      wbCanvas = document.getElementById('whiteboard-canvas');
-      wbCtx = wbCanvas.getContext('2d');
-      resizeWhiteboardCanvas();
+      document.getElementById('ps-badge-text').textContent = `1 : ${denom.toLocaleString()}`;
 
-      window.addEventListener('resize', () => {
-        if (!document.getElementById('panel-stage2').classList.contains('hidden')) {
-          resizeWhiteboardCanvas();
+      // 實際操場長 100 m = 10,000 cm
+      const cmOnMap = (10000 / denom).toFixed(1).replace('.0', '');
+      document.getElementById('ps-stat-length').textContent = `${cmOnMap} 公分`;
+
+      const scopeInfo = {
+        200: ['僅校園操場與局部跑道', '超級詳細（連跑道分道線都看得見）'],
+        400: ['整座校園與校門口馬路', '中等詳細（看得見校舍與完整操場）'],
+        800: ['學校與周邊圖書館、便利商店', '範圍較大、較簡略（跑道細節變小）'],
+        50000: ['整個臺東市區、森林公園與太平洋', '範圍最大、最簡略（操場縮小成一個點）']
+      };
+
+      document.getElementById('ps-stat-scope').textContent = scopeInfo[denom][0];
+      document.getElementById('ps-stat-detail').textContent = scopeInfo[denom][1];
+
+      document.querySelectorAll('.ps-btn').forEach(btn => {
+        const s = Number(btn.getAttribute('data-ps'));
+        if (s === denom) {
+          btn.className = 'ps-btn px-3.5 py-2.5 rounded-xl font-math font-black text-xs sm:text-sm border-2 border-teal-600 bg-teal-600 text-white shadow transition';
+        } else {
+          btn.className = 'ps-btn px-3.5 py-2.5 rounded-xl font-math font-black text-xs sm:text-sm border-2 border-slate-300 bg-white text-slate-700 hover:border-teal-400 transition';
         }
       });
+    }
+
+    // =========================================================
+    // 5. 小組手寫白板（Canvas 繪圖、擦子、全螢幕放大）
+    // =========================================================
+    const canvases = {};
+
+    function setupCanvas(canvasId, wrapId) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvases[canvasId] = { canvas, ctx, isDrawing: false };
+      resizeCanvas(canvasId, wrapId);
+
+      window.addEventListener('resize', () => resizeCanvas(canvasId, wrapId));
 
       const getPos = (e) => {
-        const rect = wbCanvas.getBoundingClientRect();
+        const rect = canvas.getBoundingClientRect();
         const clientX = e.touches ? e.touches[0].clientX : e.clientX;
         const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-        return {
-          x: clientX - rect.left,
-          y: clientY - rect.top
-        };
+        return { x: clientX - rect.left, y: clientY - rect.top };
       };
 
-      const startDraw = (e) => {
+      const start = (e) => {
         e.preventDefault();
-        appState.whiteboard.isDrawing = true;
-        const pos = getPos(e);
-        wbCtx.beginPath();
-        wbCtx.moveTo(pos.x, pos.y);
+        canvases[canvasId].isDrawing = true;
+        const p = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
       };
 
-      const draw = (e) => {
-        if (!appState.whiteboard.isDrawing) return;
+      const move = (e) => {
+        if (!canvases[canvasId].isDrawing) return;
         e.preventDefault();
-        const pos = getPos(e);
-        wbCtx.lineCap = 'round';
-        wbCtx.lineJoin = 'round';
+        const p = getPos(e);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
         if (appState.whiteboard.isEraser) {
-          wbCtx.globalCompositeOperation = 'destination-out';
-          wbCtx.lineWidth = 24;
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.lineWidth = 22;
         } else {
-          wbCtx.globalCompositeOperation = 'source-over';
-          wbCtx.strokeStyle = appState.whiteboard.color;
-          wbCtx.lineWidth = appState.whiteboard.lineWidth;
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.strokeStyle = appState.whiteboard.color;
+          ctx.lineWidth = appState.whiteboard.lineWidth;
         }
-        wbCtx.lineTo(pos.x, pos.y);
-        wbCtx.stroke();
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
       };
 
-      const endDraw = () => {
-        appState.whiteboard.isDrawing = false;
+      const end = () => {
+        canvases[canvasId].isDrawing = false;
       };
 
-      wbCanvas.addEventListener('mousedown', startDraw);
-      wbCanvas.addEventListener('mousemove', draw);
-      window.addEventListener('mouseup', endDraw);
+      canvas.addEventListener('mousedown', start);
+      canvas.addEventListener('mousemove', move);
+      window.addEventListener('mouseup', end);
 
-      wbCanvas.addEventListener('touchstart', startDraw, { passive: false });
-      wbCanvas.addEventListener('touchmove', draw, { passive: false });
-      window.addEventListener('touchend', endDraw);
+      canvas.addEventListener('touchstart', start, { passive: false });
+      canvas.addEventListener('touchmove', move, { passive: false });
+      window.addEventListener('touchend', end);
     }
 
-    function resizeWhiteboardCanvas() {
-      if (!wbCanvas) return;
-      const wrapper = document.getElementById('canvas-wrapper');
-      const rect = wrapper.getBoundingClientRect();
+    function resizeCanvas(canvasId, wrapId) {
+      const entry = canvases[canvasId];
+      const wrap = document.getElementById(wrapId);
+      if (!entry || !wrap) return;
+      const rect = wrap.getBoundingClientRect();
       if (rect.width === 0 || rect.height === 0) return;
-
-      // 保留現有筆跡
-      const tempImage = wbCtx.getImageData(0, 0, wbCanvas.width || 1, wbCanvas.height || 1);
-      wbCanvas.width = rect.width;
-      wbCanvas.height = rect.height;
-      wbCtx.putImageData(tempImage, 0, 0);
+      const img = entry.ctx.getImageData(0, 0, entry.canvas.width || 1, entry.canvas.height || 1);
+      entry.canvas.width = rect.width;
+      entry.canvas.height = rect.height;
+      entry.ctx.putImageData(img, 0, 0);
     }
 
-    function setPenColor(hexColor, btnEl) {
+    function setPenColor(hex, btn) {
       appState.whiteboard.isEraser = false;
-      appState.whiteboard.color = hexColor;
-      document.querySelectorAll('.pen-tool-btn').forEach(b => {
-        b.classList.remove('ring-4', 'ring-teal-400');
-      });
-      btnEl.classList.add('ring-4', 'ring-teal-400');
+      appState.whiteboard.color = hex;
+      document.querySelectorAll('.pen-tool-btn').forEach(b => b.classList.remove('ring-4', 'ring-teal-400'));
+      btn.classList.add('ring-4', 'ring-teal-400');
     }
 
-    function setEraser(btnEl) {
+    function setEraser(btn) {
       appState.whiteboard.isEraser = true;
-      document.querySelectorAll('.pen-tool-btn').forEach(b => {
-        b.classList.remove('ring-4', 'ring-teal-400');
-      });
-      btnEl.classList.add('ring-4', 'ring-teal-400');
+      document.querySelectorAll('.pen-tool-btn').forEach(b => b.classList.remove('ring-4', 'ring-teal-400'));
+      btn.classList.add('ring-4', 'ring-teal-400');
     }
 
-    function clearWhiteboard() {
-      if (!wbCanvas || !wbCtx) return;
-      wbCtx.clearRect(0, 0, wbCanvas.width, wbCanvas.height);
-      showToast('手寫白板已清除乾淨！', 'info');
+    function clearCanvas(canvasId) {
+      const entry = canvases[canvasId];
+      if (entry) entry.ctx.clearRect(0, 0, entry.canvas.width, entry.canvas.height);
     }
 
-    function toggleFullscreenBoard() {
-      const card = document.getElementById('whiteboard-card');
-      const btnText = document.getElementById('expand-board-text');
-      const btnIcon = document.getElementById('expand-board-icon');
-
-      appState.whiteboard.isFullscreen = !appState.whiteboard.isFullscreen;
-      if (appState.whiteboard.isFullscreen) {
-        card.classList.add('fullscreen-board');
-        btnText.textContent = '縮小返回題目';
-        btnIcon.className = 'fa-solid fa-down-left-and-up-right-to-center';
-      } else {
+    function toggleFullscreenBoard(cardId, canvasId, wrapId) {
+      const card = document.getElementById(cardId);
+      if (appState.whiteboard.fullscreenTarget === cardId) {
         card.classList.remove('fullscreen-board');
-        btnText.textContent = '放大檢視算式';
-        btnIcon.className = 'fa-solid fa-up-right-and-down-left-from-center';
+        appState.whiteboard.fullscreenTarget = null;
+      } else {
+        card.classList.add('fullscreen-board');
+        appState.whiteboard.fullscreenTarget = cardId;
       }
-      setTimeout(resizeWhiteboardCanvas, 60);
+      setTimeout(() => resizeCanvas(canvasId, wrapId), 60);
     }
 
     // =========================================================
-    // 關卡三：迷思概念快問快答與學習診斷報告
+    // 6. 關卡三：課本 P139 動動腦 ＆ 迷思診斷＋同型類題補救
     // =========================================================
-    const quizAnswers = ['A', 'C', 'C'];
-    const quizExplanations = [
-      '✅ 正解為 (A) 1 : 500！比例尺分母越小，代表縮小的倍數越少，所以同一座操場在 1 : 500 地圖上畫出來會比 1 : 5000 大 10 倍。',
-      '✅ 正解為 (C) 0.6 公里！3 × 20,000 ＝ 60,000 公分；換成公里要去掉 5 個 0（60,000 ÷ 100,000 ＝ 0.6 公里）。',
-      '✅ 正解為 (C) 1 : 50000！寫成「比」時前後項單位必須相同，先把 500 公尺換成 50,000 公分，因此是 1 : 50000。'
-    ];
+    // 第 1 題正解 A (1:200)，第 2 題正解 B (1:800)，第 3 題正解 C (0 - 0.5 - 1 公里)
+    const stage3Answers = ['A', 'B', 'C'];
+    // 同型類題（習作 P105）正解
+    const remedialAnswers = ['1:100', '1:500', '8公里'];
+    // 三題對應到報告卡的能力指標索引（第 3 題對應能力 0，第 1、2 題對應能力 2，並連動能力 1）
+    const questionSkillMap = [2, 2, 0];
 
-    function submitQuiz() {
-      const userAns = [];
+    function submitStage3Quiz() {
+      const chosen = [];
       for (let i = 0; i < 3; i++) {
-        const checked = document.querySelector(`input[name="quiz${i}"]:checked`);
-        if (!checked) {
-          showToast(`第 ${i + 1} 題還沒作答喔，請選一個答案！`, 'warn');
+        const el = document.querySelector(`input[name="q${i}"]:checked`);
+        if (!el) {
+          showToast(`第 ${i + 1} 題還沒選擇答案喔！`, 'warn');
           return;
         }
-        userAns.push(checked.value);
+        chosen.push(el.value);
       }
 
-      let correctCount = 0;
-      for (let i = 0; i < 3; i++) {
-        const isCorrect = userAns[i] === quizAnswers[i];
-        const expBox = document.getElementById(`quiz-exp-${i}`);
-        const bar = document.getElementById(`skill-bar-${i}`);
-        const barLabel = document.getElementById(`skill-bar-${i}-label`);
+      // 基礎分從已完成的前面關卡計算能力 0 與能力 1
+      let s0 = (appState.stage0Done ? 50 : 20);
+      let s1 = (appState.stage1_101Done && appState.stage1_skytreeDone) ? 100 : (appState.stage1_101Done || appState.stage1_skytreeDone ? 60 : 30);
+      let s2 = 0;
 
-        expBox.classList.remove('hidden');
-        if (isCorrect) {
-          correctCount++;
-          expBox.className = 'text-sm font-bold p-3.5 rounded-2xl bg-emerald-100 text-emerald-900 border border-emerald-300';
-          expBox.textContent = quizExplanations[i];
-          bar.style.width = '100%';
-          barLabel.textContent = '精熟達成 ✔';
-          barLabel.className = 'text-xs font-black px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+      for (let i = 0; i < 3; i++) {
+        const isRight = chosen[i] === stage3Answers[i];
+        const badge = document.getElementById(`qbadge-${i}`);
+        const scaffold = document.getElementById(`scaffold-quiz-${i}`);
+
+        if (isRight) {
+          badge.textContent = '一次答對 ✔';
+          badge.className = 'text-xs font-black text-emerald-600';
+          scaffold.classList.add('hidden');
+          if (i === 2) s0 = 100;
+          if (i === 0 || i === 1) s2 += 50;
         } else {
-          expBox.className = 'text-sm font-bold p-3.5 rounded-2xl bg-rose-100 text-rose-900 border border-rose-300';
-          expBox.textContent = `❌ 你選了 (${userAns[i]})。${quizExplanations[i]}`;
-          bar.style.width = '40%';
-          barLabel.textContent = '需再複習 ⚠';
-          barLabel.className = 'text-xs font-black px-2 py-0.5 rounded-full bg-rose-100 text-rose-800';
+          badge.textContent = '已啟動蘇格拉底鷹架 ⚠';
+          badge.className = 'text-xs font-black text-rose-600';
+          scaffold.classList.remove('hidden');
+          if (i === 2) s0 = Math.max(s0, 50);
+          if (i === 0 || i === 1) s2 += 20;
         }
       }
 
-      const score = Math.round((correctCount / 3) * 100);
-      document.getElementById('quiz-total-score').textContent = `${score} 分`;
+      appState.skillScores = [Math.min(100, s0), Math.min(100, s1), Math.min(100, s2)];
+      refreshDiagnosisReport();
+
       const report = document.getElementById('diagnosis-report');
       report.classList.remove('hidden');
       report.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 
-      appState.stage3Done = true;
+      appState.stage3_quizDone = true;
       updateCompletedBadges();
-      showToast(`診斷報告已生成！你的得分是 ${score} 分`, 'success');
+      showToast('測驗診斷完成！若有錯題請完成「同型類題再挑戰」補滿能力值喔！', 'info');
     }
 
-    function resetQuiz() {
-      for (let i = 0; i < 3; i++) {
-        document.querySelectorAll(`input[name="quiz${i}"]`).forEach(el => (el.checked = false));
-        document.getElementById(`quiz-exp-${i}`).classList.add('hidden');
+    function checkRemedial(qIndex, selectedVal) {
+      const fb = document.getElementById(`remedial-fb-${qIndex}`);
+      const badge = document.getElementById(`qbadge-${qIndex}`);
+      fb.classList.remove('hidden');
+
+      if (selectedVal === remedialAnswers[qIndex]) {
+        fb.className = 'text-xs sm:text-sm font-black text-emerald-700 bg-emerald-50 p-2.5 rounded-xl border border-emerald-300';
+        fb.innerHTML = '🎉 已透過鷹架補救成功！該項能力指標已立即補滿為 100%！';
+        badge.textContent = '已透過鷹架補救成功 ✔';
+        badge.className = 'text-xs font-black text-emerald-600';
+
+        if (qIndex === 2) {
+          appState.skillScores[0] = 100;
+        } else {
+          appState.skillScores[2] = Math.min(100, appState.skillScores[2] + 30);
+        }
+        refreshDiagnosisReport();
+        showToast('已透過鷹架補救成功！能力值已補滿 100%！', 'success');
+      } else {
+        fb.className = 'text-xs sm:text-sm font-black text-rose-700 bg-rose-50 p-2.5 rounded-xl border border-rose-300';
+        fb.innerHTML = '❌ 再讀一次上面的蘇格拉底引導提問喔！選另一個試試看！';
       }
+    }
+
+    function refreshDiagnosisReport() {
+      const avg = Math.round((appState.skillScores[0] + appState.skillScores[1] + appState.skillScores[2]) / 3);
+      document.getElementById('quiz-total-score').textContent = `${avg}%`;
+
+      for (let i = 0; i < 3; i++) {
+        const s = appState.skillScores[i];
+        const bar = document.getElementById(`skill-bar-${i}`);
+        const label = document.getElementById(`skill-bar-${i}-label`);
+        bar.style.width = `${s}%`;
+        if (s === 100) {
+          label.textContent = '100% 精熟 ✔';
+          label.className = 'text-xs font-black px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+        } else {
+          label.textContent = `${s}% 補救中`;
+          label.className = 'text-xs font-black px-2 py-0.5 rounded-full bg-amber-100 text-amber-800';
+        }
+      }
+    }
+
+    function resetStage3Quiz() {
+      for (let i = 0; i < 3; i++) {
+        document.querySelectorAll(`input[name="q${i}"]`).forEach(el => (el.checked = false));
+        document.getElementById(`scaffold-quiz-${i}`).classList.add('hidden');
+        document.getElementById(`remedial-fb-${i}`).classList.add('hidden');
+        const badge = document.getElementById(`qbadge-${i}`);
+        badge.textContent = '作答中';
+        badge.className = 'text-xs font-black text-slate-400';
+      }
+      appState.skillScores = [0, 0, 0];
       document.getElementById('diagnosis-report').classList.add('hidden');
-      showToast('已清除作答紀錄，可以重新挑戰！', 'info');
+      showToast('測驗已重置！', 'info');
     }
   </script>
 </body>
