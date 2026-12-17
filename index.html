@@ -1351,6 +1351,117 @@
     input.onkeydown = e => { if (e.key === 'Enter') tryCode(); };
   });
 
+  // 學習紀錄回傳：把 Apps Script 網址貼在引號裡
+  const SHEET_URL = 'https://script.google.com/macros/s/AKfycbxxV5Tq6gJOVddEj-yj9TXP8HCMHTPWH1gd2ooqJpfQMsDK-UzJHPQxQGlx5ovVvw16IA/exec';
+  // 報到與進度（只存在這台裝置）
+  let seat = '';
+  const fields = [...document.querySelectorAll('.lesson-panel input[type=text], .lesson-panel input[type=number], .lesson-panel select')];
+  const load = k => { try { return JSON.parse(localStorage.getItem(k)) || []; } catch (e) { return []; } };
+  const save = () => { if (seat) try { localStorage.setItem('p_' + seat, JSON.stringify(fields.map(e => e.value))); } catch (e) {} };
+  const enter = id => {
+    seat = id;
+    try { sessionStorage.setItem('seat', id); } catch (e) {}
+    load('p_' + id).forEach((v, i) => { if (v && fields[i]) fields[i].value = v; });
+    const out = document.createElement('button');
+    out.type = 'button'; out.className = 'helper-btn'; out.textContent = '👤 ' + id + '（換人）';
+    out.onclick = () => { save(); try { sessionStorage.removeItem('seat'); } catch (e) {} location.reload(); };
+    document.querySelector('header .helper-btn').before(out);
+  };
+  document.addEventListener('input', save);
+  document.addEventListener('change', save);
+  let last = '';
+  try { last = sessionStorage.getItem('seat') || ''; } catch (e) {}
+  if (last) enter(last);
+  else {
+    const ask = document.createElement('div');
+    ask.style.cssText = 'position:fixed;inset:0;z-index:999;background:#134e4a;display:flex;align-items:center;justify-content:center';
+    ask.innerHTML = '<div class="card" style="text-align:center"><h2>探險報到</h2><p>班級 <input maxlength="6" placeholder="例如 6A" autocomplete="off" aria-label="班級"></p><p>座號 <input inputmode="numeric" maxlength="2" aria-label="座號"></p><button type="button" class="btn">開始</button><p role="status">同一台裝置再次報到，會接續上次填的答案</p></div>';
+    document.body.append(ask);
+    ask.querySelector('button').onclick = () => {
+      const [c, num] = [...ask.querySelectorAll('input')].map(e => e.value.normalize('NFKC').trim().toUpperCase()), n = Number(num);
+      if (!/^[0-9A-Z甲乙丙丁年]{1,6}$/.test(c) || !Number.isInteger(n) || n < 1 || n > 50) { ask.querySelector('[role=status]').textContent = '請填班級（例如 6A）和座號（1～50）'; return; }
+      ask.remove();
+      enter(c.replace(/班$/, '') + '班' + n + '號');
+    };
+  }
+
+  // 答錯時的分步引導
+  const STEPS = {
+    '找出放大圖': ['數甲圖的底和高各幾格。', '找底和高都乘上同一個倍數的圖。'],
+    '哪兩個圖': ['數每個圖左右最寬幾格、上下最高幾格。', '寬和高都要剛好是 2 倍，圖形轉向也可以。'],
+    '對應點、對應邊': ['先看兩圖形狀，左下角的 A 對到哪一點？', '依相同順序繞一圈：A、B、C、D。', '邊和角的名稱，用對應點換掉字母。'],
+    '三角形 DEF': ['找一組對應邊：AB 對到哪一邊？', '用大圖的邊長 ÷ 小圖的邊長，得到倍數。', '角度不變；求小圖邊長要除以倍數。'],
+    '甲圖是乙圖': ['先分清楚哪個圖比較大。', '對應角一樣大。', '甲圖的邊長是乙圖對應邊的 2 倍。'],
+    '梯形面積': ['看格子，找出上底、下底和高。', '梯形面積 ＝（上底＋下底）× 高 ÷ 2。', '放大圖面積 ÷ 原圖面積。'],
+    '不看圖': ['底、高、股長都要乘上倍數。', '三角形面積 ＝ 底 × 高 ÷ 2。', '用新面積和原面積相比。'],
+    '鋪色部分': ['邊長 5 倍，面積是幾倍？', '先算大三角形 ABC 的面積。', '鋪色 ＝ 大三角形 − 小三角形。'],
+    '平行四邊形面積': ['看格子找原圖的底和高。', '平行四邊形面積 ＝ 底 × 高。', '底和高都乘 1/2 再算一次。'],
+    '平行四邊形縮小': ['縮小後角度不變。', '平行四邊形相鄰兩角合起來是 180 度。', '底和高都乘 1/3，面積倍數是兩個 1/3 相乘。'],
+    '用比表示': ['先把公尺換成公分。', '寫成「圖上：實際」。', '兩邊同除以圖上長度。'],
+    '比和比值': ['1 公里 ＝ 100000 公分。', '寫成「圖上：實際」。', '兩邊同除以 20。'],
+    '圓形場地': ['半徑和直徑不能直接比，先換成同一種。', '把公尺換成公分。', '化成 1：□。'],
+    '臺北 101': ['實際長度 ＝ 圖上長度 × 6000。', '算出來是公分，÷ 100 才是公尺。'],
+    '澎湖': ['實際長度 ＝ 圖上長度 × 比例尺的後項。', '同一座橋，兩張圖的實際長度相同。', '乙圖：實際公分 ÷ 250000。']
+  };
+  const baseCheck = checkCard;
+  checkCard = btn => {
+    baseCheck(btn);
+    const card = btn.closest('.card'), fb = btn.nextElementSibling;
+    const key = Object.keys(STEPS).find(k => card.querySelector('h2').textContent.includes(k));
+    let box = card.querySelector('.steps');
+    if (!fb.classList.contains('err') || !key) { box?.remove(); return; }
+    if (!box) {
+      box = document.createElement('div');
+      box.className = 'steps feedback-box warn';
+      box.innerHTML = '<ol style="padding-left:1.4em"></ol><button type="button" class="btn secondary">下一步提示</button>';
+      fb.after(box);
+      const more = () => {
+        const list = box.querySelector('ol'), next = STEPS[key][list.children.length];
+        if (next) list.insertAdjacentHTML('beforeend', `<li>${next}</li>`);
+        box.querySelector('button').hidden = list.children.length >= STEPS[key].length;
+      };
+      box.querySelector('button').onclick = more;
+      more();
+    }
+  };
+
+  if (SHEET_URL) {
+    const queue = [];
+    let busy = false;
+    const flush = async () => {
+      if (busy) return;
+      busy = true;
+      try {
+        while (queue.length) {
+          await fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', body: queue[0] });
+          queue.shift();
+        }
+      } catch (e) {}
+      busy = false;
+    };
+    window.addEventListener('online', flush);
+    document.addEventListener('click', ev => {
+      const btn = ev.target.closest('button');
+      if (!btn || !/檢查|檢核|驗證|送出|確認|核對|^\s*\([ABC]\)/.test(btn.textContent)) return;
+      setTimeout(() => {
+        let box = btn.parentElement, fb;
+        while (box && !(fb = box.querySelector('.feedback-box.ok, .feedback-box.err')) && !box.matches('.card')) box = box.parentElement;
+        if (!fb) return;
+        const card = btn.closest('.card');
+        const title = card?.querySelector('h2, h3')?.textContent.trim() || '';
+        const answers = [...box.querySelectorAll('input[type=text], input[type=number], select')].map(e => e.value).join('、');
+        queue.push(JSON.stringify({
+          seat,
+          unit: document.querySelector('.tab-btn.active small')?.textContent || '',
+          item: title + '｜' + btn.textContent.trim(),
+          answers,
+          result: fb.classList.contains('ok') ? '答對' : '再想想'
+        }));
+        flush();
+      }, 50);
+    });
+  }
+
   // Initialize
   drawGridBase();
   initRuler();
